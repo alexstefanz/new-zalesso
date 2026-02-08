@@ -6,6 +6,13 @@ import lacimpoesuImg from "@/assets/portfolio/lacimpoesu.png";
 import lgbtSundhedImg from "@/assets/portfolio/lgbt_sundhed.png";
 import awrImg from "@/assets/portfolio/awr.png";
 import evansImg from "@/assets/portfolio/evans.png";
+import topSteelImg from "@/assets/portfolio/top_steel.png";
+import magnitudeImg from "@/assets/portfolio/magnitude.png";
+import oManaImg from "@/assets/portfolio/o_mana_pentru_tine.png";
+import oneStarImg from "@/assets/portfolio/one_star.png";
+import primaImg from "@/assets/portfolio/prima.png";
+import reloadImg from "@/assets/portfolio/reload.png";
+import tazuDanceImg from "@/assets/portfolio/tazu_dance.png";
 
 const projects = [
   { name: "LGBT Sundhed", location: "Aarhus, DK", image: lgbtSundhedImg },
@@ -13,6 +20,13 @@ const projects = [
   { name: "Fire Stopping", location: "Iasi, RO", image: fireStoppingImg },
   { name: "AWR Lease Services", location: "Timisoara, RO", image: awrImg },
   { name: "Evans Battlefield Tours", location: "UK", image: evansImg },
+  { name: "Top Steel Center", location: "Iasi, RO", image: topSteelImg },
+  { name: "Magnitude Dance", location: "Iasi, RO", image: magnitudeImg },
+  { name: "O Mana Pentru Tine", location: "Iasi, RO", image: oManaImg },
+  { name: "One Star", location: "Iasi, RO", image: oneStarImg },
+  { name: "Prima Construct", location: "Iasi, RO", image: primaImg },
+  { name: "Reload Media", location: "Timisoara, RO", image: reloadImg },
+  { name: "Tazu Dance", location: "Iasi, RO", image: tazuDanceImg },
 ];
 
 const ProjectsSection = () => {

@@ -15,7 +15,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-[0.08em] gradient-text mb-6"
+            className="text-6xl md:text-8xl lg:text-9xl font-wild-world tracking-[0.08em] gradient-text-animated mb-6"
           >
             ZALESSO
           </motion.h1>
