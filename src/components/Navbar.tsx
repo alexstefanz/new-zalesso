@@ -29,18 +29,18 @@ const Navbar = () => {
         scrolled ? "glass shadow-lg shadow-black/20" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
         <a href="#" className="flex items-center">
-          <img src="/logo.png" alt="ZALESSO" className="h-10 w-auto" />
+          <img src="/logo.png" alt="ZALESSO" className="h-8 sm:h-10 w-auto" />
         </a>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-4 lg:gap-8">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors duration-300"
+              className="text-xs lg:text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors duration-300"
             >
               {link.label}
             </a>
@@ -49,10 +49,10 @@ const Navbar = () => {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-foreground"
+          className="md:hidden text-foreground p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
@@ -65,13 +65,13 @@ const Navbar = () => {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden glass overflow-hidden"
           >
-            <div className="px-6 py-8 flex flex-col gap-6">
+            <div className="px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-4 sm:gap-6">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="text-lg tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-base sm:text-lg tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {link.label}
                 </a>
