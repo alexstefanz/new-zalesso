@@ -1,17 +1,18 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
+import fireStoppingImg from "@/assets/portfolio/fire_stopping.png";
+import lacimpoesuImg from "@/assets/portfolio/lacimpoesu.png";
+import lgbtSundhedImg from "@/assets/portfolio/lgbt_sundhed.png";
+import awrImg from "@/assets/portfolio/awr.png";
+import evansImg from "@/assets/portfolio/evans.png";
+
 const projects = [
-  { name: "LGBT Sundhed", location: "Aarhus, DK", image: "https://zalesso.ro/wp-content/uploads/2025/02/LGBT-Sunhed-768x359.png" },
-  { name: "La Cimpoesu", location: "Iasi, RO", image: "https://zalesso.ro/wp-content/uploads/2025/02/La-Cimpoesu-768x359.png" },
-  { name: "Prima Construct", location: "Iasi, RO", image: "https://zalesso.ro/wp-content/uploads/2025/02/Prima-Construct-1-768x359.png" },
-  { name: "Top Steel Center", location: "Iasi, RO", image: "https://zalesso.ro/wp-content/uploads/2025/02/Top-Steel-Center-768x359.png" },
-  { name: "Tazu Dance", location: "Iasi, RO", image: "https://zalesso.ro/wp-content/uploads/2025/02/Tazu-Dance-768x359.png" },
-  { name: "O Mana Pentru Tine", location: "Iasi, RO", image: "https://zalesso.ro/wp-content/uploads/2025/02/O-mana-pentru-tine-768x359.png" },
-  { name: "Reload Media", location: "Timisoara, RO", image: "https://zalesso.ro/wp-content/uploads/2025/02/Reload-Media-768x359.png" },
-  { name: "Fire Stopping", location: "Iasi, RO", image: "https://zalesso.ro/wp-content/uploads/2025/02/Fire-Stopping-768x359.png" },
-  { name: "Magnitude Dance", location: "Iasi, RO", image: "https://zalesso.ro/wp-content/uploads/2025/10/Magnitude-1-768x359.png" },
-  { name: "One Star", location: "Iasi, RO", image: "https://zalesso.ro/wp-content/uploads/2025/10/one-star-768x359.png" },
+  { name: "LGBT Sundhed", location: "Aarhus, DK", image: lgbtSundhedImg },
+  { name: "La Cimpoesu", location: "Iasi, RO", image: lacimpoesuImg },
+  { name: "Fire Stopping", location: "Iasi, RO", image: fireStoppingImg },
+  { name: "AWR Lease Services", location: "Timisoara, RO", image: awrImg },
+  { name: "Evans Battlefield Tours", location: "UK", image: evansImg },
 ];
 
 const ProjectsSection = () => {

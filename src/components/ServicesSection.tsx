@@ -38,7 +38,7 @@ const ServicesSection = () => {
               className="glass rounded-3xl p-8 group hover:-translate-y-2 transition-all duration-500 cursor-pointer"
             >
               <div className="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/20 transition-all duration-500">
-                <service.icon size={24} className="text-primary-foreground" />
+                <service.icon size={24} className="text-foreground" />
               </div>
               <p className="text-sm font-medium leading-relaxed text-secondary-foreground group-hover:text-foreground transition-colors">
                 {service.title}
