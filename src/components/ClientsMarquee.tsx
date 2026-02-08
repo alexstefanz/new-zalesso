@@ -42,7 +42,7 @@ const ClientsMarquee = () => {
           {[...clients, ...clients].map((client, i) => (
             <div
               key={`${client.name}-${i}`}
-              className="flex-shrink-0 mx-8 flex items-center justify-center h-16 w-40 opacity-50 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
+              className="flex-shrink-0 px-6 flex items-center justify-center h-20 w-[calc(25vw-3rem)] max-w-[200px] opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
             >
               <img
                 src={client.logo}
