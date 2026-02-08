@@ -9,7 +9,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-3xl px-10 py-16 md:px-20 md:py-24 max-w-4xl mx-auto border border-border"
+          className="rounded-3xl px-10 py-16 md:px-20 md:py-24 max-w-[1300px] mx-auto border border-border"
         >
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
