@@ -22,33 +22,33 @@ const ClientsMarquee = () => {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section className="py-24 md:py-32 overflow-hidden">
-      <div ref={ref} className="max-w-7xl mx-auto px-6 lg:px-8 mb-12">
+    <section className="py-12 sm:py-16 md:py-20 overflow-hidden">
+      <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8 md:mb-12">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-4xl md:text-5xl font-bold"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold"
         >
           Clients <span className="gradient-text">I worked with</span>
         </motion.h2>
       </div>
 
       {/* Marquee - Boxed */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="relative rounded-2xl border border-border bg-card/50 p-8 overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-card/80 to-transparent z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-card/80 to-transparent z-10" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative rounded-xl sm:rounded-2xl border border-border bg-card/50 p-4 sm:p-6 md:p-8 overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-card/80 to-transparent z-10" />
+          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-card/80 to-transparent z-10" />
           <div className="flex animate-marquee">
             {[...clients, ...clients].map((client, i) => (
               <div
                 key={`${client.name}-${i}`}
-                className="flex-shrink-0 px-10 flex items-center justify-center h-32 w-[25vw] opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
+                className="flex-shrink-0 px-4 sm:px-6 md:px-10 flex items-center justify-center h-20 sm:h-24 md:h-32 w-[40vw] sm:w-[30vw] md:w-[25vw] opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
               >
                 <img
                   src={client.logo}
                   alt={client.name}
-                  className="max-h-[120%] max-w-[120%] object-contain scale-[1.2]"
+                  className="max-h-[100%] sm:max-h-[120%] max-w-[100%] sm:max-w-[120%] object-contain scale-100 sm:scale-[1.2]"
                   loading="lazy"
                 />
               </div>

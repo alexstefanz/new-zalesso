@@ -11,13 +11,13 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 noise">
-      <div ref={ref} className="max-w-3xl mx-auto px-6 lg:px-8">
+    <section id="contact" className="py-12 sm:py-16 md:py-20 noise">
+      <div ref={ref} className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-4xl md:text-5xl font-bold mb-16 text-center"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 md:mb-16 text-center"
         >
           Say <span className="gradient-text">Hello</span>
         </motion.h2>
@@ -26,11 +26,11 @@ const ContactSection = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="glass rounded-3xl p-8 md:p-12"
+          className="glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12"
         >
-          <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
+          <form onSubmit={(e) => e.preventDefault()} className="space-y-4 sm:space-y-6">
             <div>
-              <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-3">
+              <label className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
                 Your Name
               </label>
               <input
@@ -38,12 +38,12 @@ const ContactSection = () => {
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                className="w-full bg-secondary/50 border border-border rounded-2xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                className="w-full bg-secondary/50 border border-border rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
                 placeholder="John Doe"
               />
             </div>
             <div>
-              <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-3">
+              <label className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
                 Email
               </label>
               <input
@@ -51,26 +51,26 @@ const ContactSection = () => {
                 name="email"
                 value={form.email}
                 onChange={handleChange}
-                className="w-full bg-secondary/50 border border-border rounded-2xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+                className="w-full bg-secondary/50 border border-border rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
                 placeholder="john@example.com"
               />
             </div>
             <div>
-              <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-3">
+              <label className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
                 Your Message
               </label>
               <textarea
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                rows={5}
-                className="w-full bg-secondary/50 border border-border rounded-2xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all resize-none"
+                rows={4}
+                className="w-full bg-secondary/50 border border-border rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all resize-none"
                 placeholder="Tell me about your project..."
               />
             </div>
             <button
               type="submit"
-              className="w-full btn-glow text-foreground font-semibold px-8 py-4 tracking-wider uppercase text-sm"
+              className="w-full btn-glow text-foreground font-semibold px-6 sm:px-8 py-3 sm:py-4 tracking-wider uppercase text-xs sm:text-sm"
             >
               Send Message
             </button>
