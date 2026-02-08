@@ -1,119 +1,91 @@
 
-# Banner & Global Design Update Plan
+# Banner & UI Refinements
 
-This plan addresses all the design updates requested based on the reference image:
+This plan addresses the following updates:
 
 ---
 
 ## Summary of Changes
 
-1. **Hero Banner Redesign** - Match the reference image style with gradient text instead of animated background
-2. **Website Background** - Change to #0B0B0B with noise texture
-3. **Typography** - Update to Helvetica Now font family
-4. **Button Styling** - Dark background with blurry border glow on hover
-5. **Color Palette** - Update green (#36CF6C) and purple (#5E1895)
+1. **Banner width** - Set max-width to 1300px
+2. **ZALESSO title** - Already correctly says "ZALESSO" in code (no change needed)
+3. **Gradient animation** - Update to 3 second loop duration
+4. **Portfolio images** - Change to object-contain so images are fully visible
+5. **Clients marquee** - Bigger logos and 4 brands per visible slide
 
 ---
 
-## 1. Hero Banner Redesign
+## 1. Hero Banner Width
 
-The hero will be redesigned to match the reference image:
+Update the Hero component container to have a max-width of 1300px:
 
-- Remove the animated gradient mesh background
-- Keep the dark background (#0B0B0B)
-- Add a rounded container with subtle gray border
-- "ZALESSO" text with horizontal gradient (green to purple, left to right)
-- Bold, condensed styling for the title
-- Tagline "BRINGING YOUR IDEAS TO LIFE." in white
-- Button with dark background and purple glowing border on hover
+**File:** `src/components/Hero.tsx`
+- Change `max-w-4xl` to `max-w-[1300px]` on the inner container
 
 ---
 
-## 2. Global Background & Noise
+## 2. Gradient Animation Speed
 
-- Change the main background color to #0B0B0B (very dark, not pure black)
-- Apply subtle noise texture overlay across the entire site
-- Update all section backgrounds to maintain consistency
+Update the gradient animation duration from 4s to 3s:
 
----
-
-## 3. Typography Update
-
-- Replace Inter font with Helvetica Now
-- Add Helvetica Now font import (using Google Fonts alternative or system fallback since Helvetica Now is a premium font, will use Helvetica/system sans-serif stack)
-- Apply throughout all text elements
+**File:** `src/index.css`
+- Change `.gradient-text-animated` animation from `4s` to `3s`
 
 ---
 
-## 4. Button Styling
+## 3. Portfolio Images - Object Contain
 
-All buttons will be updated with:
-- Background: #0B0B0B (matching site background)
-- Border with subtle gradient
-- On hover: Blurry purple glow effect around the border
-- Smooth transition animations
+Make portfolio images fully visible by using contain instead of cover:
 
-Affected components:
-- Hero CTA button
-- Contact form submit button
-- Any other interactive buttons
+**File:** `src/components/ProjectsSection.tsx`
+- Change image class from `object-cover` to `object-contain`
+- Add a subtle background color to the image container so the project cards look consistent
 
 ---
 
-## 5. Color Palette Update
+## 4. Clients Marquee - Bigger Logos & 4 per Slide
 
-Update CSS custom properties:
-- Primary green: #36CF6C (HSL: 142 64% 51%)
-- Accent purple: #5E1895 (HSL: 270 76% 34%)
-- These will flow through to all gradient-text, gradient-bg, and accent uses
+Update the clients section with larger logos and exactly 4 visible per slide:
+
+**File:** `src/components/ClientsMarquee.tsx`
+- Increase logo container height from `h-20` to `h-28` (bigger logos)
+- Update width calculation to exactly 25% of viewport (`w-[25vw]`) for 4 brands per slide
+- Remove the max-width constraint to allow larger logos
+- Increase image max-height for bigger visibility
 
 ---
 
 ## Technical Details
 
-### Files to Modify
-
-**src/index.css:**
+### Hero.tsx Changes
 ```text
-- Update --background to #0B0B0B
-- Update --primary (green) to #36CF6C 
-- Update --accent (purple) to #5E1895
-- Update --gradient-start and --gradient-end
-- Add new .btn-glow utility class for hover effect
-- Update .gradient-text to use 90deg (horizontal) gradient
+Line 12: Change max-w-4xl to max-w-[1300px]
 ```
 
-**index.html:**
+### index.css Changes
 ```text
-- Update font import to Helvetica Now (or system Helvetica stack)
+Line 71: Change animation duration from 4s to 3s
 ```
 
-**src/components/Hero.tsx:**
+### ProjectsSection.tsx Changes
 ```text
-- Remove animated gradient mesh background divs
-- Simplify to dark background with noise texture only
-- Update container styling with subtle border
-- Change button to use new glow effect
-- Update gradient-text to horizontal direction
+Line 56: Add background color to image container
+Line 60: Change object-cover to object-contain
 ```
 
-**src/components/ContactSection.tsx:**
+### ClientsMarquee.tsx Changes
 ```text
-- Update submit button to new dark + glow style
-```
-
-**src/components/ui/button.tsx (if used):**
-```text
-- Add glow variant for consistent button styling
+Line 45: Update classes for bigger logos and 4 per slide
+- h-20 -> h-28
+- w-[calc(25vw-3rem)] -> w-[25vw]
+- Remove max-w-[200px]
 ```
 
 ---
 
 ## Visual Outcome
 
-The final hero will look like:
-- Dark #0B0B0B background with subtle noise
-- Centered content with rounded container and thin border
-- "ZALESSO" in large bold text with green-to-purple horizontal gradient
-- White tagline text below
-- Dark button with purple glow border on hover
+- Hero banner will be wider (1300px max) for a more cinematic feel
+- ZALESSO text gradient will animate smoothly every 3 seconds
+- Portfolio project images will be fully visible (no cropping)
+- Client logos will be larger and exactly 4 will be visible per slide in the marquee
