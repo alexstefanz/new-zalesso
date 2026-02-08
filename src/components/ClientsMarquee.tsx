@@ -34,24 +34,26 @@ const ClientsMarquee = () => {
         </motion.h2>
       </div>
 
-      {/* Marquee */}
-      <div className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background to-transparent z-10" />
-        <div className="flex animate-marquee">
-          {[...clients, ...clients].map((client, i) => (
-            <div
-              key={`${client.name}-${i}`}
-              className="flex-shrink-0 px-8 flex items-center justify-center h-28 w-[25vw] opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
-            >
-              <img
-                src={client.logo}
-                alt={client.name}
-                className="max-h-full max-w-full object-contain"
-                loading="lazy"
-              />
-            </div>
-          ))}
+      {/* Marquee - Boxed */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="relative rounded-2xl border border-border bg-card/50 p-8 overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-card/80 to-transparent z-10" />
+          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-card/80 to-transparent z-10" />
+          <div className="flex animate-marquee">
+            {[...clients, ...clients].map((client, i) => (
+              <div
+                key={`${client.name}-${i}`}
+                className="flex-shrink-0 px-10 flex items-center justify-center h-32 w-[25vw] opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
+              >
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  className="max-h-[120%] max-w-[120%] object-contain scale-[1.2]"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
