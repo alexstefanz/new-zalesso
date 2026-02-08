@@ -30,8 +30,8 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
-        <a href="#" className="text-2xl font-bold tracking-[0.2em] gradient-text">
-          ZALESSO
+        <a href="#" className="flex items-center">
+          <img src="/logo.png" alt="ZALESSO" className="h-10 w-auto" />
         </a>
 
         {/* Desktop */}
