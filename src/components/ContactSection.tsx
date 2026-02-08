@@ -70,7 +70,7 @@ const ContactSection = () => {
             </div>
             <button
               type="submit"
-              className="w-full gradient-bg text-primary-foreground font-semibold px-8 py-4 rounded-2xl tracking-wider uppercase text-sm hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:scale-[1.02]"
+              className="w-full btn-glow text-foreground font-semibold px-8 py-4 tracking-wider uppercase text-sm"
             >
               Send Message
             </button>
