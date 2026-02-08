@@ -2,14 +2,14 @@ import { motion } from "framer-motion";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[90vh] md:min-h-screen flex items-center justify-center overflow-hidden noise pt-20">
+    <section className="relative min-h-[70vh] sm:min-h-[80vh] md:min-h-screen flex items-center justify-center overflow-hidden noise pt-16 sm:pt-20">
       {/* Content */}
       <div className="relative z-10 text-center px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl sm:rounded-3xl px-6 py-10 sm:px-10 sm:py-16 md:px-20 md:py-24 max-w-[1300px] mx-auto border border-border"
+          className="rounded-2xl sm:rounded-3xl px-5 py-8 sm:px-10 sm:py-12 md:px-20 md:py-24 max-w-[1300px] mx-auto border border-border"
         >
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
