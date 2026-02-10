@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState } from "react";
+import Lottie from "lottie-react";
+import waveHandAnimation from "@/assets/wave-hand.json";
 
 const ContactSection = () => {
   const { ref, isVisible } = useScrollReveal();
@@ -17,8 +19,13 @@ const ContactSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 md:mb-16 text-center"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 md:mb-16 flex items-center justify-center gap-2 sm:gap-3"
         >
+          <Lottie
+            animationData={waveHandAnimation}
+            loop
+            className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14"
+          />
           Say <span className="gradient-text">Hello</span>
         </motion.h2>
 
