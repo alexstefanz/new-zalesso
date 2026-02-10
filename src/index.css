@@ -1,7 +1,12 @@
-@property --angle {
+@property --gradient-angle {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
+}
+
+@keyframes rotation {
+  0% { --gradient-angle: 0deg; }
+  100% { --gradient-angle: 360deg; }
 }
 
 @tailwind base;
@@ -134,28 +139,29 @@
     background: hsl(var(--background));
     border: none;
     border-radius: 1rem;
-    overflow: hidden;
-    isolation: isolate;
     transition: box-shadow 0.3s ease;
   }
 
-  .btn-glow::before {
+  .btn-glow::before,
+  .btn-glow::after {
     content: '';
     position: absolute;
     inset: -2px;
     border-radius: inherit;
-    background: conic-gradient(from var(--angle), hsl(var(--gradient-start)), hsl(var(--gradient-end)), hsl(var(--gradient-start)));
-    animation: border-rotate 2.5s linear infinite;
-    z-index: -2;
+    background: conic-gradient(
+      from var(--gradient-angle),
+      hsl(var(--background)),
+      hsl(var(--gradient-start)),
+      hsl(var(--gradient-end)),
+      hsl(var(--gradient-start)),
+      hsl(var(--background))
+    );
+    animation: rotation 2.5s linear infinite;
+    z-index: -1;
   }
 
   .btn-glow::after {
-    content: '';
-    position: absolute;
-    inset: 2px;
-    border-radius: inherit;
-    background: hsl(var(--background));
-    z-index: -1;
+    filter: blur(3rem);
   }
 
   .btn-glow:hover {
