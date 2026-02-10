@@ -59,16 +59,13 @@ const ClientsMarquee = () => {
                   key={client.name}
                   className="pl-2 basis-1/2 sm:basis-1/3 md:basis-1/4"
                 >
-                  <div className="flex flex-col items-center justify-center gap-3 h-36 sm:h-40 md:h-44 px-2 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                  <div className="flex items-center justify-center h-36 sm:h-40 md:h-44 px-2 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
                     <img
                       src={client.logo}
                       alt={client.name}
                       className="max-h-[85%] max-w-[100%] object-contain"
                       loading="lazy"
                     />
-                    <span className="text-xs text-muted-foreground text-center truncate w-full">
-                      {client.name}
-                    </span>
                   </div>
                 </CarouselItem>
               ))}
