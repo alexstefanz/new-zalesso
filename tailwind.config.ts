@@ -84,6 +84,9 @@ export default {
           "66%": { transform: "translate(10%, -15%) scale(0.85)" },
           "100%": { transform: "translate(0%, 0%) scale(1)" },
         },
+        "border-rotate": {
+          to: { "--angle": "360deg" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -92,6 +95,7 @@ export default {
         "gradient-shift": "gradient-shift 8s ease infinite",
         "beam-1": "beam-1 10s ease-in-out infinite",
         "beam-2": "beam-2 12s ease-in-out infinite",
+        "border-rotate": "border-rotate 3s linear infinite",
       },
     },
   },
