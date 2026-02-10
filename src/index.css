@@ -156,7 +156,7 @@
       hsl(var(--gradient-start)),
       hsl(var(--background))
     );
-    animation: rotation 2.5s linear infinite;
+    animation: rotation 5s linear infinite;
     z-index: -1;
   }
 
