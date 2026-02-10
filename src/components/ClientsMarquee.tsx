@@ -5,6 +5,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 const clients = [
   { name: "Magnitude Dance", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Magnitude-Dance.png" },
@@ -47,6 +48,9 @@ const ClientsMarquee = () => {
               loop: true,
               align: "start",
             }}
+            plugins={[
+              Autoplay({ delay: 3000, stopOnInteraction: false }),
+            ]}
             className="w-full"
           >
             <CarouselContent className="-ml-2">
@@ -55,11 +59,11 @@ const ClientsMarquee = () => {
                   key={client.name}
                   className="pl-2 basis-1/2 sm:basis-1/3 md:basis-1/4"
                 >
-                  <div className="flex flex-col items-center justify-center gap-3 h-28 sm:h-32 md:h-36 px-2 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                  <div className="flex flex-col items-center justify-center gap-3 h-36 sm:h-40 md:h-44 px-2 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
                     <img
                       src={client.logo}
                       alt={client.name}
-                      className="max-h-[70%] max-w-[90%] object-contain"
+                      className="max-h-[85%] max-w-[100%] object-contain"
                       loading="lazy"
                     />
                     <span className="text-xs text-muted-foreground text-center truncate w-full">
