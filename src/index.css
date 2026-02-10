@@ -145,7 +145,7 @@
     inset: -2px;
     border-radius: inherit;
     background: conic-gradient(from var(--angle), hsl(var(--gradient-start)), hsl(var(--gradient-end)), hsl(var(--gradient-start)));
-    animation: border-rotate 3s linear infinite;
+    animation: border-rotate 2.5s linear infinite;
     z-index: -2;
   }
 
