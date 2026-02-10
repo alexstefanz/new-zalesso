@@ -1,38 +1,36 @@
 
 
-## Plan: Animated Glowing Border Effect on All Buttons
+## Plan: Fix Button Border Animation
 
-### What Changes
+### Problem
+The rotating gradient border isn't animating because the `@keyframes border-rotate` is defined in `tailwind.config.ts` as a JS object, which can't properly animate a CSS `@property`-registered custom property. The `overflow: hidden` on `.btn-glow` is also clipping the pseudo-elements.
 
-Update the `.btn-glow` CSS class to feature a continuously animated rotating gradient border glow effect (inspired by the CodePen reference), using red-to-purple colors. The glow will always be visible and animate in a loop -- not just on hover.
+### Solution
 
-### Visual Effect
+**File: `src/index.css`**
 
-- A gradient border that rotates around the button continuously using a `@keyframes` animation with `conic-gradient`
-- Colors: red (`hsl(350, 80%, 55%)`) transitioning to purple (`hsl(270, 76%, 45%)`)
-- Soft outer glow blur that follows the gradient
-- The effect is always active (not hover-only), with a subtle intensity increase on hover
+1. Replace `@property --angle` with `@property --gradient-angle` to match the reference pattern
+2. Add a proper CSS `@keyframes rotation` block directly in the CSS file (not in Tailwind config)
+3. Update `.btn-glow`:
+   - Remove `overflow: hidden` and `isolation: isolate` (these clip/contain the pseudo-elements)
+   - Set `z-index` on the element itself so pseudo-elements with negative z-index render behind
+4. Update `.btn-glow::before`:
+   - Use `conic-gradient(from var(--gradient-angle), ...)` with the green/purple brand colors
+   - Reference the new `rotation` keyframe animation at 2.5s
+5. Add `.btn-glow::after` with `filter: blur(3rem)` for the soft ambient glow (matching the reference's second pseudo-element pattern)
 
-### Technical Details
-
-**File: `src/index.css`** -- Rewrite the `.btn-glow` class:
-- Use a pseudo-element (`::before`) with a spinning `conic-gradient` (red to purple to red) that rotates via a CSS custom property `--angle` animated with `@property`
-- Apply `filter: blur(8px)` on the glow layer for the soft blurred edge
-- Add a second pseudo-element (`::after`) or use box styling for the solid button background that masks the inner area, leaving only the border glow visible
-- The rotation animation will loop infinitely over ~3 seconds
-
-**File: `tailwind.config.ts`** -- Add the `border-rotate` keyframe animation:
-- Keyframe from `0deg` to `360deg` rotation for the `--angle` custom property
-
-**No other files need changes** -- the two buttons (Hero CTA and Contact submit) already use the `.btn-glow` class.
-
-### CSS Approach (since `@property` has broad support now)
+### CSS Changes
 
 ```css
-@property --angle {
+@property --gradient-angle {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
+}
+
+@keyframes rotation {
+  0% { --gradient-angle: 0deg; }
+  100% { --gradient-angle: 360deg; }
 }
 
 .btn-glow {
@@ -40,32 +38,30 @@ Update the `.btn-glow` CSS class to feature a continuously animated rotating gra
   background: hsl(var(--background));
   border: none;
   border-radius: 1rem;
-  overflow: hidden;
-  isolation: isolate;
+  transition: box-shadow 0.3s ease;
 }
 
-.btn-glow::before {
+.btn-glow::before,
+.btn-glow::after {
   content: '';
   position: absolute;
   inset: -2px;
   border-radius: inherit;
-  background: conic-gradient(from var(--angle), hsl(350 80% 55%), hsl(270 76% 45%), hsl(350 80% 55%));
-  animation: border-rotate 3s linear infinite;
-  z-index: -2;
-}
-
-.btn-glow::after {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border-radius: inherit;
-  background: hsl(var(--background));
+  background: conic-gradient(
+    from var(--gradient-angle),
+    hsl(var(--background)),
+    hsl(var(--gradient-start)),
+    hsl(var(--gradient-end)),
+    hsl(var(--gradient-start)),
+    hsl(var(--background))
+  );
+  animation: rotation 2.5s linear infinite;
   z-index: -1;
 }
 
-@keyframes border-rotate {
-  to { --angle: 360deg; }
+.btn-glow::after {
+  filter: blur(3rem);
 }
 ```
 
-- On hover: increase the blur/glow intensity and add a subtle box-shadow
+No other files need changes.
