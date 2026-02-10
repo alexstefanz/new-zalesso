@@ -1,91 +1,42 @@
 
-# Banner & UI Refinements
 
-This plan addresses the following updates:
+## Plan: Header Full-Width, Bigger Logo, Animated Beam, and Liquid Glass Banner
 
----
+### Changes Overview
 
-## Summary of Changes
+**1. Navbar - Full Width and Bigger Logo**
+- Remove the `max-w-7xl mx-auto` constraint from the inner container so the header content spans the full width
+- Increase logo height by ~30% (from `h-8 sm:h-10` to `h-10 sm:h-13`)
 
-1. **Banner width** - Set max-width to 1300px
-2. **ZALESSO title** - Already correctly says "ZALESSO" in code (no change needed)
-3. **Gradient animation** - Update to 3 second loop duration
-4. **Portfolio images** - Change to object-contain so images are fully visible
-5. **Clients marquee** - Bigger logos and 4 brands per visible slide
+**2. Hero - Animated Blurry Beam**
+- Add a large, blurred gradient blob (green-to-purple) behind the hero content that slowly animates in a loop
+- Use CSS keyframes for a smooth, cinematic orbital/shifting motion
+- The beam will use absolute positioning with large blur radius (~100-150px) and reduced opacity for a soft, ambient glow
 
----
+**3. Hero - Liquid Glass Banner Container**
+- Restyle the hero content card to feel like "liquid glass" sitting in front of the beam:
+  - Semi-transparent background with strong backdrop blur
+  - Subtle gradient border that catches light
+  - Soft inner shadow/glow to create depth and refraction feel
+  - Slight transparency so the animated beam bleeds through softly
 
-## 1. Hero Banner Width
+### Technical Details
 
-Update the Hero component container to have a max-width of 1300px:
+**Files to modify:**
 
-**File:** `src/components/Hero.tsx`
-- Change `max-w-4xl` to `max-w-[1300px]` on the inner container
+- `src/components/Navbar.tsx` -- Remove max-width constraint, increase logo size
+- `src/components/Hero.tsx` -- Add animated beam divs and liquid glass styling
+- `src/index.css` -- Add the beam animation keyframes and liquid-glass utility class
+- `tailwind.config.ts` -- Register the new beam animation keyframe
 
----
+**Beam animation approach:**
+- Two overlapping gradient circles (one green-dominant, one purple-dominant) that orbit/drift slowly using CSS `@keyframes` with translate and scale transforms
+- ~8-12 second loop, smooth easing
+- Large `filter: blur(80-120px)` for the soft beam effect
 
-## 2. Gradient Animation Speed
+**Liquid glass approach:**
+- `background: hsl(var(--glass-bg) / 0.3)` (more transparent than current glass)
+- `backdrop-filter: blur(30px)` (stronger blur)
+- Gradient border using the existing `gradient-border` pattern but with higher opacity
+- Subtle box-shadow with colored glow
 
-Update the gradient animation duration from 4s to 3s:
-
-**File:** `src/index.css`
-- Change `.gradient-text-animated` animation from `4s` to `3s`
-
----
-
-## 3. Portfolio Images - Object Contain
-
-Make portfolio images fully visible by using contain instead of cover:
-
-**File:** `src/components/ProjectsSection.tsx`
-- Change image class from `object-cover` to `object-contain`
-- Add a subtle background color to the image container so the project cards look consistent
-
----
-
-## 4. Clients Marquee - Bigger Logos & 4 per Slide
-
-Update the clients section with larger logos and exactly 4 visible per slide:
-
-**File:** `src/components/ClientsMarquee.tsx`
-- Increase logo container height from `h-20` to `h-28` (bigger logos)
-- Update width calculation to exactly 25% of viewport (`w-[25vw]`) for 4 brands per slide
-- Remove the max-width constraint to allow larger logos
-- Increase image max-height for bigger visibility
-
----
-
-## Technical Details
-
-### Hero.tsx Changes
-```text
-Line 12: Change max-w-4xl to max-w-[1300px]
-```
-
-### index.css Changes
-```text
-Line 71: Change animation duration from 4s to 3s
-```
-
-### ProjectsSection.tsx Changes
-```text
-Line 56: Add background color to image container
-Line 60: Change object-cover to object-contain
-```
-
-### ClientsMarquee.tsx Changes
-```text
-Line 45: Update classes for bigger logos and 4 per slide
-- h-20 -> h-28
-- w-[calc(25vw-3rem)] -> w-[25vw]
-- Remove max-w-[200px]
-```
-
----
-
-## Visual Outcome
-
-- Hero banner will be wider (1300px max) for a more cinematic feel
-- ZALESSO text gradient will animate smoothly every 3 seconds
-- Portfolio project images will be fully visible (no cropping)
-- Client logos will be larger and exactly 4 will be visible per slide in the marquee
