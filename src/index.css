@@ -1,3 +1,9 @@
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -124,7 +130,13 @@
   }
 
   .btn-glow {
-    @apply relative bg-background border border-border rounded-2xl transition-all duration-300;
+    position: relative;
+    background: hsl(var(--background));
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+    isolation: isolate;
+    transition: box-shadow 0.3s ease;
   }
 
   .btn-glow::before {
@@ -132,20 +144,22 @@
     position: absolute;
     inset: -2px;
     border-radius: inherit;
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-    opacity: 0;
-    filter: blur(8px);
-    transition: opacity 0.3s ease;
+    background: conic-gradient(from var(--angle), hsl(350 80% 55%), hsl(270 76% 45%), hsl(350 80% 55%));
+    animation: border-rotate 3s linear infinite;
+    z-index: -2;
+  }
+
+  .btn-glow::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: inherit;
+    background: hsl(var(--background));
     z-index: -1;
   }
 
-  .btn-glow:hover::before {
-    opacity: 0.6;
-  }
-
   .btn-glow:hover {
-    border-color: hsl(var(--accent) / 0.5);
-    box-shadow: 0 0 20px hsl(var(--accent) / 0.3);
+    box-shadow: 0 0 25px hsl(350 80% 55% / 0.4), 0 0 50px hsl(270 76% 45% / 0.2);
   }
 
   .liquid-glass {
