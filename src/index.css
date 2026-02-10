@@ -144,7 +144,7 @@
     position: absolute;
     inset: -2px;
     border-radius: inherit;
-    background: conic-gradient(from var(--angle), hsl(350 80% 55%), hsl(270 76% 45%), hsl(350 80% 55%));
+    background: conic-gradient(from var(--angle), hsl(var(--gradient-start)), hsl(var(--gradient-end)), hsl(var(--gradient-start)));
     animation: border-rotate 3s linear infinite;
     z-index: -2;
   }
@@ -159,7 +159,7 @@
   }
 
   .btn-glow:hover {
-    box-shadow: 0 0 25px hsl(350 80% 55% / 0.4), 0 0 50px hsl(270 76% 45% / 0.2);
+    box-shadow: 0 0 25px hsl(var(--gradient-start) / 0.4), 0 0 50px hsl(var(--gradient-end) / 0.2);
   }
 
   .liquid-glass {
