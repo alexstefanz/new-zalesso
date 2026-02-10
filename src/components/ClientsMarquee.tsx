@@ -1,5 +1,10 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { motion } from "framer-motion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
 
 const clients = [
   { name: "Magnitude Dance", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Magnitude-Dance.png" },
@@ -34,26 +39,37 @@ const ClientsMarquee = () => {
         </motion.h2>
       </div>
 
-      {/* Marquee - Boxed */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-xl sm:rounded-2xl border border-border bg-card/50 p-4 sm:p-6 md:p-8 overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-card/80 to-transparent z-10" />
-          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-card/80 to-transparent z-10" />
-          <div className="flex animate-marquee">
-            {[...clients, ...clients].map((client, i) => (
-              <div
-                key={`${client.name}-${i}`}
-                className="flex-shrink-0 px-4 sm:px-6 md:px-10 flex items-center justify-center h-20 sm:h-24 md:h-32 w-[40vw] sm:w-[30vw] md:w-[25vw] opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0"
-              >
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  className="max-h-[100%] sm:max-h-[120%] max-w-[100%] sm:max-w-[120%] object-contain scale-100 sm:scale-[1.2]"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
+        <div className="rounded-xl sm:rounded-2xl border border-border bg-card/50 p-4 sm:p-6 md:p-8">
+          <Carousel
+            opts={{
+              dragFree: true,
+              loop: true,
+              align: "start",
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-2">
+              {clients.map((client) => (
+                <CarouselItem
+                  key={client.name}
+                  className="pl-2 basis-1/2 sm:basis-1/3 md:basis-1/4"
+                >
+                  <div className="flex flex-col items-center justify-center gap-3 h-28 sm:h-32 md:h-36 px-2 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+                    <img
+                      src={client.logo}
+                      alt={client.name}
+                      className="max-h-[70%] max-w-[90%] object-contain"
+                      loading="lazy"
+                    />
+                    <span className="text-xs text-muted-foreground text-center truncate w-full">
+                      {client.name}
+                    </span>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         </div>
       </div>
     </section>
