@@ -29,9 +29,9 @@ const Navbar = () => {
         scrolled ? "glass shadow-lg shadow-black/20" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
+      <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
         <a href="#" className="flex items-center">
-          <img src="/logo.png" alt="ZALESSO" className="h-8 sm:h-10 w-auto" />
+          <img src="/logo.png" alt="ZALESSO" className="h-10 sm:h-[3.25rem] w-auto" />
         </a>
 
         {/* Desktop */}
