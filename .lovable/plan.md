@@ -1,67 +1,18 @@
 
 
-## Plan: Fix Button Border Animation
+## Plan: Fix Button Flash on First Load
 
 ### Problem
-The rotating gradient border isn't animating because the `@keyframes border-rotate` is defined in `tailwind.config.ts` as a JS object, which can't properly animate a CSS `@property`-registered custom property. The `overflow: hidden` on `.btn-glow` is also clipping the pseudo-elements.
+On first paint, the rotating gradient pseudo-elements briefly cover the button's black interior because `.btn-glow` doesn't establish a stacking context. The pseudos use `z-index: -1`, which escapes upward until layout settles, causing the "no black background" flash the user sees for a moment after load.
 
-### Solution
+### Fix
 
-**File: `src/index.css`**
+**File: `src/index.css`** — single small change to `.btn-glow`:
 
-1. Replace `@property --angle` with `@property --gradient-angle` to match the reference pattern
-2. Add a proper CSS `@keyframes rotation` block directly in the CSS file (not in Tailwind config)
-3. Update `.btn-glow`:
-   - Remove `overflow: hidden` and `isolation: isolate` (these clip/contain the pseudo-elements)
-   - Set `z-index` on the element itself so pseudo-elements with negative z-index render behind
-4. Update `.btn-glow::before`:
-   - Use `conic-gradient(from var(--gradient-angle), ...)` with the green/purple brand colors
-   - Reference the new `rotation` keyframe animation at 2.5s
-5. Add `.btn-glow::after` with `filter: blur(3rem)` for the soft ambient glow (matching the reference's second pseudo-element pattern)
+1. Add `isolation: isolate` to `.btn-glow` so the `z-index: -1` on the pseudo-elements is contained inside the button's stacking context. The black background of the button then sits reliably above the rotating conic gradient from the very first paint.
+2. This does **not** clip the blurred `::after` glow (only `overflow: hidden` would clip it), so the soft ambient halo around the button is preserved.
+3. No changes to the gradient, animation duration (5s), colors, or any other component — purely a stacking-context fix.
 
-### CSS Changes
+### Result
+The button renders exactly like the uploaded reference image immediately on first load: solid black interior, crisp animated green/purple border, soft outer glow — no flash, no delay.
 
-```css
-@property --gradient-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes rotation {
-  0% { --gradient-angle: 0deg; }
-  100% { --gradient-angle: 360deg; }
-}
-
-.btn-glow {
-  position: relative;
-  background: hsl(var(--background));
-  border: none;
-  border-radius: 1rem;
-  transition: box-shadow 0.3s ease;
-}
-
-.btn-glow::before,
-.btn-glow::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--gradient-angle),
-    hsl(var(--background)),
-    hsl(var(--gradient-start)),
-    hsl(var(--gradient-end)),
-    hsl(var(--gradient-start)),
-    hsl(var(--background))
-  );
-  animation: rotation 2.5s linear infinite;
-  z-index: -1;
-}
-
-.btn-glow::after {
-  filter: blur(3rem);
-}
-```
-
-No other files need changes.
