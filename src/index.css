@@ -136,7 +136,6 @@
 
   .btn-glow {
     position: relative;
-    isolation: isolate;
     background: hsl(var(--background));
     border: none;
     border-radius: 1rem;
