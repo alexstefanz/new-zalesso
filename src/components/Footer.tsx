@@ -6,8 +6,8 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
           <div>
-            <a href="#" className="text-xl sm:text-2xl font-bold tracking-[0.2em] gradient-text">
-              ZALESSO
+            <a href="#" className="inline-block">
+              <img src="/logo.png" alt="ZALESSO" className="h-8 sm:h-10 w-auto" />
             </a>
           </div>
 
