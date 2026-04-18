@@ -31,7 +31,7 @@ const Navbar = () => {
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
         <a href="#" className="flex items-center">
-          <img src="/logo.png" alt="ZALESSO" className="h-10 sm:h-[3.25rem] w-auto" />
+          <img src="/logo.png?v=2" alt="ZALESSO" className="h-10 sm:h-[3.25rem] w-auto" />
         </a>
 
         {/* Desktop */}
