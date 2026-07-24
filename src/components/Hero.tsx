@@ -12,20 +12,20 @@ type SkillDef = {
 
 const skillDefs: SkillDef[] = [
   { icon: Globe,        label: "Website Design",           angle: 250, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               angle: 222, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           angle: 194, floatDelay: 0.4 },
-  { icon: Zap,          label: "Performance Optimisation", angle: 166, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            angle: 138, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              angle: 110, floatDelay: 1.0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 224, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 198, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 172, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            angle: 146, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 120, floatDelay: 1.0 },
 ];
 
 // The gradient circle behind the portrait is centered at the image middle and
 // spans roughly the image width (portrait is taller than wide, so it is
-// letterboxed in the square container). R = 42% keeps the icon tiles just on
-// the outside of the visible purple/green ring.
+// letterboxed in the square container). R = 45% sits the icon tiles just
+// outside the visible purple/green ring, following its curvature.
 const CENTER_X = 50;
 const CENTER_Y = 50;
-const RADIUS_PCT = 42;
+const RADIUS_PCT = 45;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
