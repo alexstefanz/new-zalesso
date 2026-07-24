@@ -11,16 +11,16 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe,        label: "Website Design",           angle: 120, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               angle: 144, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           angle: 168, floatDelay: 0.4 },
-  { icon: Zap,          label: "Performance Optimisation", angle: 192, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            angle: 216, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              angle: 240, floatDelay: 1.0 },
+  { icon: Globe,        label: "Website Design",           angle: 140, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 156, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 172, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 188, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            angle: 204, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 220, floatDelay: 1.0 },
 ];
 
 // Radius as % of portrait container. Icons sit on a semicircle to the left of the portrait.
-const RADIUS_PCT = 66;
+const RADIUS_PCT = 62;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
@@ -62,7 +62,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto aspect-square w-[min(90vh,90vw)] sm:w-[min(90vh,60vw)] lg:w-[min(95vh,50vw)]"
+            className="relative mx-auto aspect-square w-[min(68vh,85vw)] sm:w-[min(68vh,55vw)] lg:w-[min(72vh,42vw)]"
           >
 
             {/* Portrait */}
