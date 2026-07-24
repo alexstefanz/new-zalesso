@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Plus, TrendingUp, ArrowUpRight } from "lucide-react";
-import aboutPortraitAsset from "@/assets/about-portrait.png.asset.json";
+import { Plus, TrendingUp } from "lucide-react";
 
 const stats = [
   { value: "150+", label: "websites" },
@@ -26,13 +25,18 @@ const AboutSection = () => {
     transition: { duration: 0.8, delay, ease },
   });
 
+  const scrollToContact = () => {
+    const el = document.getElementById("contact");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section id="about" className="py-12 sm:py-16 md:py-20 noise bg-background">
       <div
         ref={ref}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6"
       >
-        {/* Left: About Me title + bullets */}
+        {/* Left: About Me title + intro copy + CTA */}
         <motion.div
           {...reveal(0)}
           className="lg:col-span-4 h-full"
@@ -41,20 +45,19 @@ const AboutSection = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
               About Me
             </h2>
-            {bullets.map((text, index) => (
-              <div key={index} className="flex items-start gap-3 sm:gap-4">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full liquid-glass flex items-center justify-center shrink-0 mt-0.5">
-                  <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" strokeWidth={2} />
-                </div>
-                <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed">
-                  {text}
-                </p>
-              </div>
-            ))}
+            <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed">
+              I'm specialize in turning complex problems into elegant solutions. My approach blends creativity with strategic thinking to deliver designs that not only look great but work seamlessly. Ready to start your next project?
+            </p>
+            <button
+              onClick={scrollToContact}
+              className="self-start liquid-glass rounded-full px-6 py-3 text-sm sm:text-base font-medium text-white transition-transform duration-300 hover:scale-[1.03]"
+            >
+              Book a consultation
+            </button>
           </div>
         </motion.div>
 
-        {/* Center: stats + main photo */}
+        {/* Center: stats */}
         <div className="lg:col-span-5 grid grid-cols-1 gap-4 sm:gap-6">
           <motion.div
             {...reveal(0.15)}
@@ -83,25 +86,24 @@ const AboutSection = () => {
               </div>
             </div>
           </motion.div>
-
         </div>
 
-        {/* Right: uploaded photo */}
+        {/* Right: experience bullets */}
         <motion.div
           {...reveal(0.35)}
           className="lg:col-span-3 h-full"
         >
-          <div className="glass rounded-2xl sm:rounded-3xl overflow-hidden relative group h-full min-h-[360px] sm:min-h-[480px] lg:min-h-full">
-            <div className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full liquid-glass flex items-center justify-center">
-              <ArrowUpRight className="w-4 h-4 text-white" strokeWidth={2} />
-            </div>
-            <div className="absolute inset-0 gradient-bg opacity-20 group-hover:opacity-30 transition-opacity duration-500 z-10" />
-            <img
-              src={aboutPortraitAsset.url}
-              alt="Zorilă Alexandru Ștefan — portrait"
-              className="w-full h-full object-cover"
-              loading="lazy"
-            />
+          <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8">
+            {bullets.map((text, index) => (
+              <div key={index} className="flex items-start gap-3 sm:gap-4">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full liquid-glass flex items-center justify-center shrink-0 mt-0.5">
+                  <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" strokeWidth={2} />
+                </div>
+                <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed">
+                  {text}
+                </p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>
