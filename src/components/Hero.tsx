@@ -64,12 +64,20 @@ const Hero = () => {
 
             {/* Desktop skill icons — hugging the circle */}
             <div className="hidden sm:block">
-              {skillDefs.map(({ icon: Icon, label, side, top, offset }) => {
+              {skillDefs.map(({ icon: Icon, label, side, top, offset }, index) => {
                 const position = side === "left" ? { left: offset } : { right: offset };
+                const delay = 0.4 + index * 0.1;
                 return (
-                  <div
+                  <motion.div
                     key={label}
                     style={{ top, ...position, transform: "translateY(-50%)" }}
+                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
+                    transition={{
+                      opacity: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+                      scale: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+                      y: { duration: 3.5 + index * 0.2, repeat: Infinity, ease: "easeInOut", delay: delay + 0.3 },
+                    }}
                     className="absolute z-30 flex flex-col items-center gap-1.5 group cursor-default"
                   >
                     <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
@@ -78,7 +86,7 @@ const Hero = () => {
                     <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-white text-center leading-tight max-w-[80px] lg:max-w-[90px]">
                       {label}
                     </span>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
@@ -96,16 +104,19 @@ const Hero = () => {
             </p>
           </div>
           <div className="grid grid-cols-3 gap-3 pt-2 pb-4">
-            {skillDefs.map(({ icon: Icon, label }) => (
-              <div
+            {skillDefs.map(({ icon: Icon, label }, index) => (
+              <motion.div
                 key={label}
+                initial={{ opacity: 0, y: 16, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.3 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="liquid-glass rounded-xl p-3 flex flex-col items-center gap-1.5 text-center"
               >
                 <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
                 <span className="text-[9px] tracking-wider uppercase text-white leading-tight">
                   {label}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
