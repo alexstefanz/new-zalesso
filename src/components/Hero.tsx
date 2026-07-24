@@ -52,7 +52,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[520px] lg:h-[520px] xl:w-[600px] xl:h-[600px]"
+            className="relative mx-auto lg:mx-0 lg:ml-auto w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[520px] lg:h-[520px] xl:w-[600px] xl:h-[600px]"
           >
 
             {/* Portrait */}
