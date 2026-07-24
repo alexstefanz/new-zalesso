@@ -1,24 +1,19 @@
-# Fix Navbar centering + Hero sizing
+# Mărește hero-ul să umple spațiul pe FHD
 
-## 1. Navbar — centrare sus
+Pe 1920px, hero-ul pare mic pentru că portretul e 420px, iconițele stau lipite de el, iar textul e proporțional cu ele. Rezultatul: mult gol sus/jos și în lateral.
 
-Fișier: `src/components/Navbar.tsx`
+## Modificări în `src/components/Hero.tsx`
 
-Pastila e deja `fixed top-4/6 left-1/2 -translate-x-1/2`, dar poate apărea deplasată din cauza `overflow-x-hidden` de pe `<div>`-ul din `Index.tsx` combinat cu transform. O fixez să fie garantat centrată:
-
-- Wrap pastila într-un container full-width `fixed top-0 left-0 right-0` cu `flex justify-center` + `pt-4 sm:pt-6`, în loc de `left-1/2 -translate-x-1/2`. Elimină orice offset cauzat de scrollbar/overflow.
-- Aplic același pattern și pentru varianta mobile.
-
-## 2. Hero — width 1250px, height 100vh, centrat
-
-Fișier: `src/components/Hero.tsx`
-
-- Secțiunea: `min-h-screen` → `h-screen` (exact 100vh), păstrez `flex items-center justify-center`.
-- Containerul intern: `max-w-7xl` → `max-w-[1250px]`, `w-full`, `mx-auto`.
-- Reduc padding-ul vertical (`pt-24 pb-16`) la ceva care să încapă în 100vh fără scroll pe desktop: `pt-20` doar (fără pb), sau folosesc `py-0` cu conținutul centrat vertical de `items-center`.
-- Verific ca grid-ul cu 2 coloane să rămână perfect centrat orizontal în 1250px.
+- **Portret**: `lg:w-[420px]` → `lg:w-[560px] xl:w-[620px]` (înălțime identică). Umple pe verticală mai bine.
+- **Iconițe orbitale**: dimensiune de la `lg:w-16 h-16` → `lg:w-20 h-20`, iconul de la `w-6` → `w-7`, label `text-[11px]` → `text-xs`. Poziționările `-14% / -22% / -24%` devin `-18% / -28% / -30%` ca să iasă mai mult în afară și să folosească lățimea coloanei.
+- **Container extern**: `max-w-[1250px]` rămâne (respectă cererea anterioară), dar adaug `lg:gap-16 xl:gap-24` între cele două coloane și `lg:px-16` ca portret + text să se distribuie natural pe toată lățimea.
+- **Textul din dreapta**:
+  - `Alex Ștefan Z.` de la `lg:text-6xl xl:text-7xl` → `lg:text-7xl xl:text-8xl`.
+  - Subtitle de la `lg:text-lg` → `lg:text-xl xl:text-2xl`, tracking păstrat.
+  - Buton CTA `lg:px-10 lg:py-5 lg:text-base` pentru proporție.
+- **Secțiune**: elimin `pt-20` din containerul interior (deja `h-screen` cu `items-center` centrează vertical) — momentan padding-ul acela împinge conținutul în jos și lasă gol dedesubt. Nav-ul fiind fixed peste, portretul poate ocupa liber centrul verticalei.
+- **`min-h-[720px]`** rămâne pentru siguranță pe display-uri mici.
 
 ## Fișiere afectate
 
-- `src/components/Navbar.tsx` — wrapper flex centrat în locul translate.
-- `src/components/Hero.tsx` — `h-screen`, `max-w-[1250px]`, ajustare padding.
+- `src/components/Hero.tsx` — dimensiuni portret/iconițe/tipografie + spacing coloane.
