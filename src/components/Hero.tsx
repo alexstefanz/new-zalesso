@@ -7,15 +7,16 @@ type SkillDef = {
   label: string;
   side: "left" | "right";
   top: string;
+  offset: string;
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe, label: "Website Design", side: "left", top: "18%" },
-  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "50%" },
-  { icon: Palette, label: "Graphic Design", side: "left", top: "82%" },
-  { icon: Zap, label: "Performance Optimisation", side: "right", top: "18%" },
-  { icon: Film, label: "Video Editing", side: "right", top: "50%" },
-  { icon: Code2, label: "Vibe Coding", side: "right", top: "82%" },
+  { icon: Globe, label: "Website Design", side: "left", top: "18%", offset: "0%" },
+  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "50%", offset: "-8%" },
+  { icon: Palette, label: "Graphic Design", side: "left", top: "82%", offset: "0%" },
+  { icon: Zap, label: "Performance Optimisation", side: "right", top: "18%", offset: "0%" },
+  { icon: Film, label: "Video Editing", side: "right", top: "50%", offset: "-8%" },
+  { icon: Code2, label: "Vibe Coding", side: "right", top: "82%", offset: "0%" },
 ];
 
 const Hero = () => {
