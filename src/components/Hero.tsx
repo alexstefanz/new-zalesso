@@ -11,12 +11,12 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe, label: "Website Design", side: "left", top: "18%", offset: "0%" },
+  { icon: Globe, label: "Website Design", side: "left", top: "26%", offset: "0%" },
   { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "50%", offset: "-8%" },
-  { icon: Palette, label: "Graphic Design", side: "left", top: "82%", offset: "0%" },
-  { icon: Zap, label: "Performance Optimisation", side: "right", top: "18%", offset: "0%" },
+  { icon: Palette, label: "Graphic Design", side: "left", top: "74%", offset: "0%" },
+  { icon: Zap, label: "Performance Optimisation", side: "right", top: "26%", offset: "0%" },
   { icon: Film, label: "Video Editing", side: "right", top: "50%", offset: "-8%" },
-  { icon: Code2, label: "Vibe Coding", side: "right", top: "82%", offset: "0%" },
+  { icon: Code2, label: "Vibe Coding", side: "right", top: "74%", offset: "0%" },
 ];
 
 const Hero = () => {
@@ -75,7 +75,7 @@ const Hero = () => {
                     <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
                       <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
                     </div>
-                    <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-muted-foreground text-center leading-tight max-w-[80px] lg:max-w-[90px]">
+                    <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-white text-center leading-tight max-w-[80px] lg:max-w-[90px]">
                       {label}
                     </span>
                   </div>
@@ -102,7 +102,7 @@ const Hero = () => {
                 className="liquid-glass rounded-xl p-3 flex flex-col items-center gap-1.5 text-center"
               >
                 <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
-                <span className="text-[9px] tracking-wider uppercase text-muted-foreground leading-tight">
+                <span className="text-[9px] tracking-wider uppercase text-white leading-tight">
                   {label}
                 </span>
               </div>
