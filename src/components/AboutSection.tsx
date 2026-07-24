@@ -38,7 +38,7 @@ const AboutSection = () => {
           {...reveal(0)}
           className="lg:col-span-4 h-full"
         >
-          <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-center gap-6 sm:gap-8">
+          <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
               About Me
             </h2>
