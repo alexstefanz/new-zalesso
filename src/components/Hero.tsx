@@ -55,7 +55,7 @@ const Hero = () => {
             className="relative w-[min(70vh,52vw)] max-w-[720px] aspect-[1274/1517]"
           >
             {/* Inner wrapper shifted down to clear the fixed navbar */}
-            <div className="absolute inset-0 translate-y-[30px]">
+            <div className="absolute inset-0 translate-y-[220px]">
               {/* Portrait */}
               <img
                 src={alexAsset.url}
