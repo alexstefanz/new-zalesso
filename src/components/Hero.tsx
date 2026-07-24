@@ -10,14 +10,31 @@ type Skill = {
   floatDelay: number;
 };
 
-const skills: Skill[] = [
-  { icon: Globe,        label: "Website Design",           pos: { top: "-6%",  left: "-12%" }, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               pos: { top: "18%",  left: "-32%" }, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           pos: { top: "36%",  left: "-32%" }, floatDelay: 0.4 },
-  { icon: Zap,          label: "Performance Optimisation", pos: { top: "54%",  left: "-12%" }, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            pos: { bottom: "-6%",left: "-12%" }, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              pos: { bottom: "18%",left: "-32%" }, floatDelay: 1.0 },
+type SkillDef = {
+  icon: LucideIcon;
+  label: string;
+  angle: number; // degrees, 180 = far left, 90 = top, 270 = bottom
+  floatDelay: number;
+};
+
+const skillDefs: SkillDef[] = [
+  { icon: Globe,        label: "Website Design",           angle: 120, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 144, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 168, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 192, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            angle: 216, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 240, floatDelay: 1.0 },
 ];
+
+// Radius as % of portrait container. Icons sit on a semicircle to the left of the portrait.
+const RADIUS_PCT = 66;
+
+const skills = skillDefs.map((s) => {
+  const rad = (s.angle * Math.PI) / 180;
+  const left = 50 + Math.cos(rad) * RADIUS_PCT;
+  const top = 50 + Math.sin(rad) * RADIUS_PCT;
+  return { ...s, left, top };
+});
 
 
 const Hero = () => {
