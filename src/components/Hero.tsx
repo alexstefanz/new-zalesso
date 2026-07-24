@@ -55,7 +55,7 @@ const Hero = () => {
           >
             <img
               src={alexAsset.url}
-              alt="Alex Ștefan Z. — Web & Graphic Designer"
+              alt="Zorilă Alexandru Ștefan — Web & Graphic Designer"
               className="w-full h-full object-cover relative z-10"
               style={{
                 filter: "drop-shadow(0 20px 60px hsl(142 64% 51% / 0.25)) drop-shadow(0 -10px 60px hsl(270 76% 34% / 0.2))",
@@ -89,7 +89,7 @@ const Hero = () => {
         <div className="sm:hidden w-full">
           <div className="text-center pb-3">
             <h1 className="text-4xl font-semibold tracking-tight gradient-text-animated">
-              Alex Ștefan
+              Zorilă Alexandru Ștefan
             </h1>
             <p className="text-[10px] tracking-normal uppercase text-muted-foreground mt-1">
               Web &amp; Graphic Designer based in Iași, Romania
@@ -119,7 +119,7 @@ const Hero = () => {
         className="hidden sm:block absolute z-20 right-6 lg:right-12 bottom-6 lg:bottom-10 text-right"
       >
         <h1 className="text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight gradient-text-animated leading-none">
-          Alex Ștefan
+          Zorilă Alexandru Ștefan
         </h1>
         <p className="mt-3 text-xs lg:text-sm text-muted-foreground tracking-normal uppercase">
           Web &amp; Graphic Designer based in Iași, Romania
