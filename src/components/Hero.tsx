@@ -131,7 +131,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6"
+              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6 whitespace-nowrap"
             >
               Alex Ștefan Z.
             </motion.h1>
