@@ -111,7 +111,7 @@ const Hero = () => {
                 <span className="text-[9px] tracking-wider uppercase text-muted-foreground leading-tight">
                   {label}
                 </span>
-              </motion.div>
+              </div>
             ))}
           </div>
 
