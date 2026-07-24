@@ -69,7 +69,7 @@ const AboutSection = () => {
                   <TrendingUp className="w-5 h-5 text-primary-foreground" strokeWidth={1.5} />
                 </div>
                 <span className="text-xs sm:text-sm text-muted-foreground tracking-widest uppercase">
-                  By the numbers
+                  Personal stats
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
