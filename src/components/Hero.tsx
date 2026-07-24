@@ -39,7 +39,8 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-wild-world tracking-[0.08em] gradient-text-animated mb-4 sm:mb-6"
           >
-            ZALESSO
+            <span aria-hidden="true">ZALESSO</span>
+            <span className="sr-only">ZALESSO — Web & Graphic Design</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
