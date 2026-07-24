@@ -81,20 +81,9 @@ const Hero = () => {
 
             {/* Skill icons — semicircle to the left of the portrait */}
             <div className="hidden sm:block">
-              {skills.map(({ icon: Icon, label, left, top, floatDelay }, i) => (
-                <motion.div
+              {skills.map(({ icon: Icon, label, left, top }) => (
+                <div
                   key={label}
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                    y: [0, -6, 0],
-                  }}
-                  transition={{
-                    opacity: { duration: 0.6, delay: 0.5 + i * 0.08, ease: [0.22, 1, 0.36, 1] },
-                    scale:   { duration: 0.6, delay: 0.5 + i * 0.08, ease: [0.22, 1, 0.36, 1] },
-                    y:       { duration: 4, delay: floatDelay, repeat: Infinity, ease: "easeInOut" },
-                  }}
                   style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, calc(-50% - 100px))" }}
                   className="absolute z-20 flex flex-col items-center gap-1.5 group cursor-default"
                 >
@@ -105,7 +94,7 @@ const Hero = () => {
                     {label}
                   </span>
 
-                </motion.div>
+                </div>
               ))}
             </div>
           </motion.div>
@@ -113,12 +102,9 @@ const Hero = () => {
 
           {/* Mobile skills grid */}
           <div className="sm:hidden -mt-4 grid grid-cols-3 gap-3">
-            {skills.map(({ icon: Icon, label }, i) => (
-              <motion.div
+            {skills.map(({ icon: Icon, label }) => (
+              <div
                 key={label}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 + i * 0.06 }}
                 className="liquid-glass rounded-xl p-3 flex flex-col items-center gap-1.5 text-center"
               >
                 <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
