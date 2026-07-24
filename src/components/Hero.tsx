@@ -11,12 +11,12 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe, label: "Website Design", side: "left", top: "16%", offset: "0%" },
-  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "40%", offset: "-8%" },
-  { icon: Palette, label: "Graphic Design", side: "left", top: "64%", offset: "3%" },
-  { icon: Zap, label: "Performance Optimisation", side: "right", top: "16%", offset: "0%" },
-  { icon: Film, label: "Video Editing", side: "right", top: "40%", offset: "-8%" },
-  { icon: Code2, label: "Vibe Coding", side: "right", top: "64%", offset: "3%" },
+  { icon: Globe, label: "Website Design", side: "left", top: "21%", offset: "0%" },
+  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "45%", offset: "-8%" },
+  { icon: Palette, label: "Graphic Design", side: "left", top: "69%", offset: "3%" },
+  { icon: Zap, label: "Performance Optimisation", side: "right", top: "21%", offset: "0%" },
+  { icon: Film, label: "Video Editing", side: "right", top: "45%", offset: "-8%" },
+  { icon: Code2, label: "Vibe Coding", side: "right", top: "69%", offset: "3%" },
 ];
 
 const Hero = () => {
