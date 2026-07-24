@@ -7,15 +7,16 @@ type SkillDef = {
   label: string;
   side: "left" | "right";
   top: string;
+  offset: string;
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe, label: "Website Design", side: "left", top: "18%" },
-  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "50%" },
-  { icon: Palette, label: "Graphic Design", side: "left", top: "82%" },
-  { icon: Zap, label: "Performance Optimisation", side: "right", top: "18%" },
-  { icon: Film, label: "Video Editing", side: "right", top: "50%" },
-  { icon: Code2, label: "Vibe Coding", side: "right", top: "82%" },
+  { icon: Globe, label: "Website Design", side: "left", top: "18%", offset: "0%" },
+  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "50%", offset: "-8%" },
+  { icon: Palette, label: "Graphic Design", side: "left", top: "82%", offset: "0%" },
+  { icon: Zap, label: "Performance Optimisation", side: "right", top: "18%", offset: "0%" },
+  { icon: Film, label: "Video Editing", side: "right", top: "50%", offset: "-8%" },
+  { icon: Code2, label: "Vibe Coding", side: "right", top: "82%", offset: "0%" },
 ];
 
 const Hero = () => {
@@ -50,7 +51,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative w-[min(88vh,60vw)] max-w-[900px] aspect-[1274/1517]"
+            className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1517] translate-y-[80px]"
           >
             <img
               src={alexAsset.url}
@@ -63,8 +64,8 @@ const Hero = () => {
 
             {/* Desktop skill icons — hugging the circle */}
             <div className="hidden sm:block">
-              {skillDefs.map(({ icon: Icon, label, side, top }) => {
-                const position = side === "left" ? { left: "-2%" } : { right: "-2%" };
+              {skillDefs.map(({ icon: Icon, label, side, top, offset }) => {
+                const position = side === "left" ? { left: offset } : { right: offset };
                 return (
                   <div
                     key={label}
