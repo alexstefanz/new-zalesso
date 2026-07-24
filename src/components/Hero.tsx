@@ -11,21 +11,24 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Code2,        label: "Vibe Coding",              angle: 150, floatDelay: 0 },
-  { icon: Film,         label: "Video Editing",            angle: 165, floatDelay: 0.2 },
-  { icon: Zap,          label: "Performance Optimisation", angle: 180, floatDelay: 0.4 },
-  { icon: Palette,      label: "Graphic Design",           angle: 195, floatDelay: 0.6 },
-  { icon: ShoppingBag,  label: "E-Commerce",               angle: 210, floatDelay: 0.8 },
-  { icon: Globe,        label: "Website Design",           angle: 225, floatDelay: 1.0 },
+  { icon: Globe,        label: "Website Design",           angle: 232, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 211, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 190, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 169, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            angle: 149, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 128, floatDelay: 1.0 },
 ];
 
-// Radius as % of portrait container. Closer to the circle for a tighter arc.
+// The gradient circle in the portrait is vertically centered slightly above the
+// square container's middle because the source image is taller than wide.
+const CENTER_X = 50;
+const CENTER_Y = 44;
 const RADIUS_PCT = 52;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
-  const left = 50 + Math.cos(rad) * RADIUS_PCT;
-  const top = 50 + Math.sin(rad) * RADIUS_PCT;
+  const left = CENTER_X + Math.cos(rad) * RADIUS_PCT;
+  const top = CENTER_Y + Math.sin(rad) * RADIUS_PCT;
   return { ...s, left, top };
 });
 
