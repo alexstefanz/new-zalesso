@@ -23,7 +23,7 @@ const skillDefs: SkillDef[] = [
 // Icon arc centred on the circle, with tiles just outside the purple/green ring.
 const CENTER_X = 50;
 const CENTER_Y = 50;
-const RADIUS_PCT = 48;
+const RADIUS_PCT = 52;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
