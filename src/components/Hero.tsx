@@ -74,7 +74,7 @@ const Hero = () => {
                     <div
                       key={label}
                       style={{ top, ...position }}
-                      className="absolute z-20 flex flex-col items-center gap-1.5 group cursor-default"
+                      className="absolute z-30 flex flex-col items-center gap-1.5 group cursor-default"
                     >
                       <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
                         <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
