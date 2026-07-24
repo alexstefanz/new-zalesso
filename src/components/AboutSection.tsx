@@ -98,14 +98,12 @@ const AboutSection = () => {
               9+ years of experience
             </h3>
             {bullets.map((text, index) => (
-              <div key={index} className="flex items-start gap-3 sm:gap-4">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full liquid-glass flex items-center justify-center shrink-0 mt-0.5">
-                  <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" strokeWidth={2} />
-                </div>
-                <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed">
-                  {text}
-                </p>
-              </div>
+              <p
+                key={index}
+                className="text-sm sm:text-base text-secondary-foreground leading-relaxed"
+              >
+                {text}
+              </p>
             ))}
           </div>
         </motion.div>
