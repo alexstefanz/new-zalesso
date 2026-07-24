@@ -10,9 +10,10 @@ const stats = [
 ];
 
 const bullets = [
-  "With years of experience, I specialize in creating intuitive, user-focused designs that solve real-world problems and deliver seamless digital experiences.",
-  "I thrive on working closely with clients, blending creativity with strategy to bring their vision to life through thoughtful, impactful design solutions.",
+  "Over the years, I've delivered hundreds of projects across web design, e-commerce, branding, and video — each one crafted to help brands stand out and perform.",
+  "From launching modern websites and online stores to designing graphic assets and optimizing performance, my work focuses on real results and lasting impact for every client.",
 ];
+
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
