@@ -95,7 +95,7 @@ const Hero = () => {
                     scale:   { duration: 0.6, delay: 0.5 + i * 0.08, ease: [0.22, 1, 0.36, 1] },
                     y:       { duration: 4, delay: floatDelay, repeat: Infinity, ease: "easeInOut" },
                   }}
-                  style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, -50%)" }}
+                  style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, calc(-50% - 50px))" }}
                   className="absolute z-20 flex flex-col items-center gap-1.5 group cursor-default"
                 >
                   <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
