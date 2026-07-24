@@ -11,12 +11,12 @@ type Skill = {
 };
 
 const skills: Skill[] = [
-  { icon: Globe,        label: "Website Design",           pos: { top: "2%",   left: "-20%" }, floatDelay: 0 },
-  { icon: Palette,      label: "Graphic Design",           pos: { top: "40%",  left: "-28%" }, floatDelay: 0.4 },
-  { icon: Film,         label: "Video Editing",            pos: { bottom: "2%",left: "-14%" }, floatDelay: 0.8 },
-  { icon: ShoppingBag,  label: "E-Commerce",               pos: { top: "4%",   right: "-20%" }, floatDelay: 0.2 },
-  { icon: Zap,          label: "Performance Optimisation", pos: { top: "44%",  right: "-30%" }, floatDelay: 0.6 },
-  { icon: Code2,        label: "Vibe Coding",              pos: { bottom: "2%",right: "-14%" }, floatDelay: 1.0 },
+  { icon: Globe,        label: "Website Design",           pos: { top: "-6%",  left: "-14%" }, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               pos: { top: "18%",  left: "-28%" }, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           pos: { top: "42%",  left: "-30%" }, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", pos: { top: "66%",  left: "-28%" }, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            pos: { bottom: "-6%",left: "-14%" }, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              pos: { bottom: "18%",left: "-28%" }, floatDelay: 1.0 },
 ];
 
 
