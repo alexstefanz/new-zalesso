@@ -85,20 +85,6 @@ const AboutSection = () => {
             </div>
           </motion.div>
 
-          <motion.div
-            {...reveal(0.25)}
-            className="h-full"
-          >
-            <div className="glass rounded-2xl sm:rounded-3xl overflow-hidden relative group h-full min-h-[280px] sm:min-h-[360px] lg:min-h-[420px]">
-              <div className="absolute inset-0 gradient-bg opacity-20 group-hover:opacity-30 transition-opacity duration-500 z-10" />
-              <img
-                src={alexAsset.url}
-                alt="Zorilă Alexandru Ștefan — Web & Graphic Designer"
-                className="w-full h-full object-cover object-top"
-                loading="lazy"
-              />
-            </div>
-          </motion.div>
         </div>
 
         {/* Right: uploaded photo */}
