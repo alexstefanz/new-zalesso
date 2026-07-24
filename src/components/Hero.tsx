@@ -11,19 +11,21 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe,        label: "Website Design",           angle: 232, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               angle: 211, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           angle: 190, floatDelay: 0.4 },
-  { icon: Zap,          label: "Performance Optimisation", angle: 169, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            angle: 149, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              angle: 128, floatDelay: 1.0 },
+  { icon: Globe,        label: "Website Design",           angle: 250, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 222, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 194, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 166, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            angle: 138, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 110, floatDelay: 1.0 },
 ];
 
-// The gradient circle in the portrait is vertically centered slightly above the
-// square container's middle because the source image is taller than wide.
+// The gradient circle behind the portrait is centered at the image middle and
+// spans roughly the image width (portrait is taller than wide, so it is
+// letterboxed in the square container). R = 42% keeps the icon tiles just on
+// the outside of the visible purple/green ring.
 const CENTER_X = 50;
-const CENTER_Y = 44;
-const RADIUS_PCT = 52;
+const CENTER_Y = 50;
+const RADIUS_PCT = 42;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
