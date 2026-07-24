@@ -10,7 +10,7 @@ const stats = [
 ];
 
 const bullets = [
-  "With 4+ years of experience, I specialize in creating intuitive, user-focused designs that solve real-world problems and deliver seamless digital experiences.",
+  "With years of experience, I specialize in creating intuitive, user-focused designs that solve real-world problems and deliver seamless digital experiences.",
   "I thrive on working closely with clients, blending creativity with strategy to bring their vision to life through thoughtful, impactful design solutions.",
 ];
 
@@ -94,6 +94,9 @@ const AboutSection = () => {
           className="lg:col-span-3 h-full"
         >
           <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8">
+            <h3 className="text-2xl sm:text-3xl font-bold gradient-text">
+              9+ years of experience
+            </h3>
             {bullets.map((text, index) => (
               <div key={index} className="flex items-start gap-3 sm:gap-4">
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full liquid-glass flex items-center justify-center shrink-0 mt-0.5">
