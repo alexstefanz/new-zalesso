@@ -25,7 +25,7 @@ const ServicesSection = () => {
           transition={{ duration: 0.8 }}
           className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 md:mb-16"
         >
-          How can I <span className="gradient-text">help you with?</span>
+          Other services I can <span className="gradient-text">help you with:</span>
         </motion.h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
