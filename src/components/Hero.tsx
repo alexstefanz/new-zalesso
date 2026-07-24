@@ -55,14 +55,14 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-24 items-center">
+      <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-32 2xl:gap-40 items-center">
           {/* Portrait + orbiting icons */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[520px] lg:h-[520px] xl:w-[600px] xl:h-[600px]"
+            className="relative mx-auto w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[520px] lg:h-[520px] xl:w-[600px] xl:h-[600px] 2xl:w-[640px] 2xl:h-[640px]"
           >
 
             {/* Portrait */}
@@ -75,9 +75,9 @@ const Hero = () => {
               }}
             />
 
-            {/* Skill icons — hidden on very small screens, shown as grid below on mobile */}
+            {/* Skill icons — semicircle to the left of the portrait */}
             <div className="hidden sm:block">
-              {skills.map(({ icon: Icon, label, pos, floatDelay }, i) => (
+              {skills.map(({ icon: Icon, label, left, top, floatDelay }, i) => (
                 <motion.div
                   key={label}
                   initial={{ opacity: 0, scale: 0.6 }}
@@ -91,13 +91,13 @@ const Hero = () => {
                     scale:   { duration: 0.6, delay: 0.5 + i * 0.08, ease: [0.22, 1, 0.36, 1] },
                     y:       { duration: 4, delay: floatDelay, repeat: Infinity, ease: "easeInOut" },
                   }}
-                  style={pos}
+                  style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, -50%)" }}
                   className="absolute z-20 flex flex-col items-center gap-1.5 group cursor-default"
                 >
-                  <div className="liquid-glass w-14 h-14 lg:w-20 lg:h-20 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
-                    <Icon className="w-5 h-5 lg:w-7 lg:h-7 text-foreground" strokeWidth={1.5} />
+                  <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
+                    <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
                   </div>
-                  <span className="text-[10px] lg:text-xs tracking-wider uppercase text-muted-foreground whitespace-nowrap">
+                  <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-muted-foreground text-center leading-tight max-w-[90px]">
                     {label}
                   </span>
 
@@ -105,6 +105,7 @@ const Hero = () => {
               ))}
             </div>
           </motion.div>
+
 
           {/* Mobile skills grid */}
           <div className="sm:hidden -mt-4 grid grid-cols-3 gap-3">
