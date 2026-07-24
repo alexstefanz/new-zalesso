@@ -19,8 +19,8 @@ const skillDefs: SkillDef[] = [
   { icon: Globe,        label: "Website Design",           angle: 225, floatDelay: 1.0 },
 ];
 
-// Radius as % of portrait container. Icons sit on a tight arc to the left of the portrait.
-const RADIUS_PCT = 60;
+// Radius as % of portrait container. Closer to the circle for a tighter arc.
+const RADIUS_PCT = 52;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
@@ -55,8 +55,8 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-32 2xl:gap-40 items-end">
+      <div className="relative z-10 w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-end">
           {/* Portrait + orbiting icons */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -127,7 +127,7 @@ const Hero = () => {
           </div>
 
           {/* Right text column */}
-          <div className="text-center lg:text-left lg:pb-[10vh]">
+          <div className="self-stretch flex flex-col justify-center text-center lg:text-left">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -140,7 +140,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="text-xs sm:text-sm lg:text-sm xl:text-base 2xl:text-lg text-muted-foreground tracking-[0.25em] uppercase mb-6 sm:mb-8 leading-relaxed"
+              className="text-xs sm:text-sm lg:text-sm xl:text-base 2xl:text-lg text-muted-foreground tracking-normal uppercase mb-6 sm:mb-8 leading-relaxed"
             >
               Web &amp; Graphic Designer
               <br />
@@ -152,7 +152,7 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.9 }}
               href="#contact"
-              className="inline-block btn-glow text-foreground font-semibold px-7 sm:px-8 lg:px-10 py-3.5 sm:py-4 lg:py-5 tracking-wider uppercase text-xs sm:text-sm lg:text-base"
+              className="inline-flex items-center justify-center self-center lg:self-start btn-glow text-foreground font-semibold px-5 py-2.5 tracking-wider uppercase text-xs"
             >
               Get a Free Consultation
             </motion.a>
