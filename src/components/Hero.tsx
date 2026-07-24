@@ -20,7 +20,7 @@ const skillDefs: SkillDef[] = [
 ];
 
 // Radius as % of portrait container. Icons sit on a semicircle to the left of the portrait.
-const RADIUS_PCT = 62;
+const RADIUS_PCT = 54;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
@@ -56,14 +56,15 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-32 2xl:gap-40 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-32 2xl:gap-40 items-end">
           {/* Portrait + orbiting icons */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto aspect-square w-[min(78vh,85vw)] sm:w-[min(80vh,60vw)] lg:w-[min(82vh,46vw)]"
+            className="relative mx-auto aspect-square w-[min(92vh,90vw)] sm:w-[min(94vh,64vw)] lg:w-[min(96vh,50vw)] -mb-[6vh]"
           >
+
 
             {/* Portrait */}
             <img
@@ -126,12 +127,12 @@ const Hero = () => {
           </div>
 
           {/* Right text column */}
-          <div className="text-center lg:text-left">
+          <div className="text-center lg:text-left lg:pb-[10vh]">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6 whitespace-nowrap"
+              className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-semibold tracking-tight gradient-text-animated mb-3 sm:mb-4 whitespace-nowrap"
             >
               Alex Ștefan Z.
             </motion.h1>
@@ -139,12 +140,13 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="text-sm sm:text-base lg:text-xl xl:text-2xl 2xl:text-3xl text-muted-foreground tracking-[0.25em] uppercase mb-8 sm:mb-10 lg:mb-12 leading-relaxed"
+              className="text-xs sm:text-sm lg:text-sm xl:text-base 2xl:text-lg text-muted-foreground tracking-[0.25em] uppercase mb-6 sm:mb-8 leading-relaxed"
             >
               Web &amp; Graphic Designer
               <br />
               based in Iași, Romania
             </motion.p>
+
             <motion.a
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
