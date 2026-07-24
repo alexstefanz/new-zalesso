@@ -1,41 +1,24 @@
-Plan: restructurare completă a secțiunii Hero pentru layout bottom-center cu iconițe flancând cercul.
+Plan: Replace the hero portrait and adjust the layout around the new rectangular image.
 
-### 1. Schimbare layout de bază (`src/components/Hero.tsx`)
-- Înlocuim grid-ul `lg:grid-cols-[2.5fr_1fr]` cu un container flex vertical.
-- Secțiunea hero: `h-screen min-h-[720px] flex flex-col justify-end items-center overflow-hidden noise`.
-- Container interior: `max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-12` comun pentru imagine + iconițe.
+## What we build
+1. Swap the portrait image to the uploaded `Alex_circle_fade.png` (natural 1274×1517 rectangular gradient), served via Lovable Assets.
+2. Enlarge the portrait by ~15% while keeping the same responsive bounds.
+3. Lower the portrait so the top of the subject no longer overlaps the fixed glass navbar.
+4. Move the 6 skill icons from the previous circular arc to a clean left/right layout (3 icons on each side of the image).
+5. Keep the bottom text/CTA readable, even if the enlarged portrait now reaches that area.
 
-### 2. Portret bottom-center
-- Portretul înfășurat într-un container `relative aspect-square` centrat pe orizontală și aliniat la baza banner-ului (`items-end`).
-- Dimensiune bazată pe viewport: `w-[min(72vh,55vw)]` (sau similar), cu `max-w` controlat ca să nu atingă header-ul și să lase loc pentru textul din bottom.
-- Eliminăm `translate-x-[15%]` și `-mb-[10vh]` — imaginea rămâne centrată.
-- Păstrăm animația de intrare fade/scale pentru portret.
+## Files changed
+- `src/components/Hero.tsx` — replace asset import, update container aspect ratio, size, vertical offset, and icon positioning.
+- `src/assets/alex-circle-fade.png.asset.json` — new CDN pointer.
+- Delete `src/assets/alex-circle.png.asset.json` once the old image is no longer referenced.
 
-### 3. Iconițe pe stânga și dreapta cercului
-- 6 iconițe împărțite 3+3:
-  - **Stânga:** arc de 90° în jurul laturii stângi (ex. 225° → 135°).
-  - **Dreapta:** arc de 90° în jurul laturii drepte (ex. 315° → 45°).
-- Raza rămâne lipită de marginea cercului mov (~50–52% din container).
-- Iconițe statice (fără animație de float), la fel ca acum; păstrăm doar hover subtil.
-- Etichetele rămân sub iconițe, dimensionate `text-[9px] lg:text-[11px]`.
-- Pe mobile păstrăm grid-ul compact de 6 iconițe de sub portret.
+## Implementation details
+- **Asset:** run `lovable-assets create --file /mnt/user-uploads/Alex_circle_fade.png --filename alex-circle-fade.png > src/assets/alex-circle-fade.png.asset.json` and import the new URL in Hero.
+- **Container:** change from `aspect-square` to the image's natural `aspect-[1274/1517]`; raise the width so the height is roughly 15% larger than the previous 72vh square (e.g., width around `min(70vh,52vw)`), giving the whole portrait a 15% bigger footprint.
+- **Vertical offset:** apply a `translate-y` or top margin to the portrait container so the subject's head clears the fixed navbar at the user's viewport.
+- **Icons:** replace the trigonometric arc with fixed left/right anchor points: top, middle, and bottom positions on each side of the rectangle, just outside the image bounds.
+- **Text/CTA:** if the enlarged portrait now overlaps the bottom text, raise the text container with `z-index` and add a subtle background/blur/shadow so it stays legible.
 
-### 4. Text și CTA în partea de jos
-- Bloc text separat, centrat în bottom, cu padding-bottom consistent.
-- Linia 1: `Alex Ștefan Z.` — font bold, gradient text, `whitespace-nowrap`.
-- Linia 2: `Web & Graphic Designer based in Iași, Romania` — tracking normal, text-muted, poate fi pe două rânduri doar pe ecrane foarte mici.
-- Butonul `Get a Free Consultation` mutat împreună cu textul, dimensiune redusă ca în varianta anterioară.
-- Păstrăm animațiile de intrare fade-up pentru text și buton.
-
-### 5. Responsive
-- Desktop: imagine + iconițe flancante + text strip bottom.
-- Tablet/mobile: portret centrat, iconițe sub portret în grid, text și buton sub iconițe.
-- Verificare pe viewport-ul utilizatorului (2255×956) și pe FHD.
-
-### 6. Verificare finală
-- `bun run build` pentru validare TypeScript / Tailwind.
-- Screenshot Playwright în viewport 2255×956 pentru confirmare vizuală.
-
-### Ce nu se modifică
-- Assetul `alex-circle.png.asset.json` rămâne neschimbat.
-- Navbar-ul rămâne centrat sus în pastila liquid glass; nu atingem header-ul.
+## Verification
+- `bun run build` must pass.
+- Capture a local screenshot at 2255×956 to confirm the navbar is clear and the new layout is balanced. (Asset rendering will be visible in the Lovable preview/publish, as usual.)

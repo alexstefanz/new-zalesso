@@ -1,36 +1,24 @@
 import { motion } from "framer-motion";
 import { Globe, ShoppingBag, Palette, Film, Zap, Code2, LucideIcon } from "lucide-react";
-import alexAsset from "@/assets/alex-circle.png.asset.json";
+import alexAsset from "@/assets/alex-circle-fade.png.asset.json";
 
 type SkillDef = {
   icon: LucideIcon;
   label: string;
   side: "left" | "right";
-  angle: number; // degrees, 0 = right, 90 = top, 180 = left, 270 = bottom
+  top: string;
 };
 
 const skillDefs: SkillDef[] = [
   // Left side (top → bottom)
-  { icon: Globe, label: "Website Design", side: "left", angle: 225 },
-  { icon: ShoppingBag, label: "E-Commerce", side: "left", angle: 180 },
-  { icon: Palette, label: "Graphic Design", side: "left", angle: 135 },
+  { icon: Globe, label: "Website Design", side: "left", top: "25%" },
+  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "50%" },
+  { icon: Palette, label: "Graphic Design", side: "left", top: "75%" },
   // Right side (top → bottom)
-  { icon: Zap, label: "Performance Optimisation", side: "right", angle: 45 },
-  { icon: Film, label: "Video Editing", side: "right", angle: 0 },
-  { icon: Code2, label: "Vibe Coding", side: "right", angle: 315 },
+  { icon: Zap, label: "Performance Optimisation", side: "right", top: "25%" },
+  { icon: Film, label: "Video Editing", side: "right", top: "50%" },
+  { icon: Code2, label: "Vibe Coding", side: "right", top: "75%" },
 ];
-
-// Icon arc centred on the circle, with tiles just outside the purple/green ring.
-const CENTER_X = 50;
-const CENTER_Y = 50;
-const RADIUS_PCT = 52;
-
-const skills = skillDefs.map((s) => {
-  const rad = (s.angle * Math.PI) / 180;
-  const left = CENTER_X + Math.cos(rad) * RADIUS_PCT;
-  const top = CENTER_Y + Math.sin(rad) * RADIUS_PCT;
-  return { ...s, left, top };
-});
 
 const Hero = () => {
   return (
@@ -64,41 +52,47 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative w-[min(72vh,52vw)] max-w-[720px] aspect-square"
+            className="relative w-[min(70vh,52vw)] max-w-[720px] aspect-[1274/1517]"
           >
-            {/* Portrait */}
-            <img
-              src={alexAsset.url}
-              alt="Alex Ștefan Z. — Web & Graphic Designer"
-              className="w-full h-full object-contain relative z-10"
-              style={{
-                filter: "drop-shadow(0 20px 60px hsl(142 64% 51% / 0.25)) drop-shadow(0 -10px 60px hsl(270 76% 34% / 0.2))",
-              }}
-            />
+            {/* Inner wrapper shifted down to clear the fixed navbar */}
+            <div className="absolute inset-0 translate-y-[220px]">
+              {/* Portrait */}
+              <img
+                src={alexAsset.url}
+                alt="Alex Ștefan Z. — Web & Graphic Designer"
+                className="w-full h-full object-cover relative z-10"
+                style={{
+                  filter: "drop-shadow(0 20px 60px hsl(142 64% 51% / 0.25)) drop-shadow(0 -10px 60px hsl(270 76% 34% / 0.2))",
+                }}
+              />
 
-            {/* Desktop skill icons — left and right arcs */}
-            <div className="hidden sm:block">
-              {skills.map(({ icon: Icon, label, left, top }) => (
-                <div
-                  key={label}
-                  style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, -50%)" }}
-                  className="absolute z-20 flex flex-col items-center gap-1.5 group cursor-default"
-                >
-                  <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
-                    <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
-                  </div>
-                  <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-muted-foreground text-center leading-tight max-w-[80px] lg:max-w-[90px]">
-                    {label}
-                  </span>
-                </div>
-              ))}
+              {/* Desktop skill icons — left and right sides */}
+              <div className="hidden sm:block">
+                {skillDefs.map(({ icon: Icon, label, side, top }) => {
+                  const position = side === "left" ? { left: "-8%" } : { right: "-8%" };
+                  return (
+                    <div
+                      key={label}
+                      style={{ top, ...position }}
+                      className="absolute z-30 flex flex-col items-center gap-1.5 group cursor-default"
+                    >
+                      <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
+                        <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
+                      </div>
+                      <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-muted-foreground text-center leading-tight max-w-[80px] lg:max-w-[90px]">
+                        {label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </motion.div>
         </div>
 
         {/* Mobile skills grid */}
         <div className="sm:hidden -mt-2 grid grid-cols-3 gap-3 pt-4">
-          {skills.map(({ icon: Icon, label }) => (
+          {skillDefs.map(({ icon: Icon, label }) => (
             <div
               key={label}
               className="liquid-glass rounded-xl p-3 flex flex-col items-center gap-1.5 text-center"
@@ -112,7 +106,7 @@ const Hero = () => {
         </div>
 
         {/* Bottom text + CTA */}
-        <div className="text-center pb-10 sm:pb-12 pt-6 sm:pt-8">
+        <div className="relative z-20 w-full text-center pb-10 sm:pb-12 pt-6 sm:pt-8 bg-gradient-to-t from-background via-background/90 to-background/60 rounded-t-2xl">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
