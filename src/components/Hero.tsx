@@ -127,12 +127,12 @@ const Hero = () => {
           </div>
 
           {/* Right text column */}
-          <div className="text-center lg:text-left">
+          <div className="text-center lg:text-left lg:pb-[10vh]">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6 whitespace-nowrap"
+              className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-semibold tracking-tight gradient-text-animated mb-3 sm:mb-4 whitespace-nowrap"
             >
               Alex Ștefan Z.
             </motion.h1>
@@ -140,12 +140,13 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="text-sm sm:text-base lg:text-xl xl:text-2xl 2xl:text-3xl text-muted-foreground tracking-[0.25em] uppercase mb-8 sm:mb-10 lg:mb-12 leading-relaxed"
+              className="text-xs sm:text-sm lg:text-sm xl:text-base 2xl:text-lg text-muted-foreground tracking-[0.25em] uppercase mb-6 sm:mb-8 leading-relaxed"
             >
               Web &amp; Graphic Designer
               <br />
               based in Iași, Romania
             </motion.p>
+
             <motion.a
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
