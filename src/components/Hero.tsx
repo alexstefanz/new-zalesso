@@ -104,16 +104,19 @@ const Hero = () => {
             </p>
           </div>
           <div className="grid grid-cols-3 gap-3 pt-2 pb-4">
-            {skillDefs.map(({ icon: Icon, label }) => (
-              <div
+            {skillDefs.map(({ icon: Icon, label }, index) => (
+              <motion.div
                 key={label}
+                initial={{ opacity: 0, y: 16, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.3 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="liquid-glass rounded-xl p-3 flex flex-col items-center gap-1.5 text-center"
               >
                 <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
                 <span className="text-[9px] tracking-wider uppercase text-white leading-tight">
                   {label}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
