@@ -35,7 +35,7 @@ const AboutSection = () => {
         {/* Left: About Me text */}
         <motion.div
           {...reveal(0)}
-          className="lg:col-span-4 h-full"
+          className="lg:col-span-4 lg:row-span-2 h-full"
         >
           <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight gradient-text-animated">
