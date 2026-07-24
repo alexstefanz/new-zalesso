@@ -21,8 +21,8 @@ const skillDefs: SkillDef[] = [
 
 // Arc lipit de marginea cercului mov — urmărește curbura acestuia de la
 // vârf, prin stânga, până sub subiect (linia roșie desenată de utilizator).
-const CENTER_X = 50;
-const CENTER_Y = 50;
+const CENTER_X = 60;
+const CENTER_Y = 35;
 const RADIUS_PCT = 52;
 
 const skills = skillDefs.map((s) => {
