@@ -11,12 +11,12 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe,        label: "Website Design",           angle: 250, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               angle: 220, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           angle: 190, floatDelay: 0.4 },
-  { icon: Zap,          label: "Performance Optimisation", angle: 160, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            angle: 130, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              angle: 100, floatDelay: 1.0 },
+  { icon: Globe,        label: "Website Design",           angle: 255, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 225, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 195, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 165, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            angle: 135, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 105, floatDelay: 1.0 },
 ];
 
 // Arc lipit de marginea cercului mov — urmărește curbura acestuia de la
