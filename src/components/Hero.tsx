@@ -32,7 +32,7 @@ const skills = skillDefs.map((s) => {
 
 const Hero = () => {
   return (
-    <section className="relative h-screen min-h-[720px] flex items-end justify-center overflow-hidden noise pt-20">
+    <section className="relative h-screen min-h-[720px] flex items-center justify-center overflow-hidden noise">
       {/* Animated beam blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
