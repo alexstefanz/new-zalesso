@@ -11,13 +11,14 @@ type Skill = {
 };
 
 const skills: Skill[] = [
-  { icon: Globe,        label: "Website Design",           pos: { top: "4%",   left: "-14%" }, floatDelay: 0 },
-  { icon: Palette,      label: "Graphic Design",           pos: { top: "38%",  left: "-22%" }, floatDelay: 0.4 },
-  { icon: Film,         label: "Video Editing",            pos: { bottom: "6%",left: "-10%" }, floatDelay: 0.8 },
-  { icon: ShoppingBag,  label: "E-Commerce",               pos: { top: "6%",   right: "-14%" }, floatDelay: 0.2 },
-  { icon: Zap,          label: "Performance Optimisation", pos: { top: "42%",  right: "-24%" }, floatDelay: 0.6 },
-  { icon: Code2,        label: "Vibe Coding",              pos: { bottom: "4%",right: "-10%" }, floatDelay: 1.0 },
+  { icon: Globe,        label: "Website Design",           pos: { top: "2%",   left: "-20%" }, floatDelay: 0 },
+  { icon: Palette,      label: "Graphic Design",           pos: { top: "40%",  left: "-28%" }, floatDelay: 0.4 },
+  { icon: Film,         label: "Video Editing",            pos: { bottom: "2%",left: "-14%" }, floatDelay: 0.8 },
+  { icon: ShoppingBag,  label: "E-Commerce",               pos: { top: "4%",   right: "-20%" }, floatDelay: 0.2 },
+  { icon: Zap,          label: "Performance Optimisation", pos: { top: "44%",  right: "-30%" }, floatDelay: 0.6 },
+  { icon: Code2,        label: "Vibe Coding",              pos: { bottom: "2%",right: "-14%" }, floatDelay: 1.0 },
 ];
+
 
 const Hero = () => {
   return (
@@ -44,15 +45,16 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-10 pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <div className="relative z-10 w-full max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-24 items-center">
           {/* Portrait + orbiting icons */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] lg:w-[420px] lg:h-[420px]"
+            className="relative mx-auto w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[520px] lg:h-[520px] xl:w-[600px] xl:h-[600px]"
           >
+
             {/* Portrait */}
             <img
               src={alexAsset.url}
@@ -82,12 +84,13 @@ const Hero = () => {
                   style={pos}
                   className="absolute z-20 flex flex-col items-center gap-1.5 group cursor-default"
                 >
-                  <div className="liquid-glass w-14 h-14 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
-                    <Icon className="w-5 h-5 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
+                  <div className="liquid-glass w-14 h-14 lg:w-20 lg:h-20 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
+                    <Icon className="w-5 h-5 lg:w-7 lg:h-7 text-foreground" strokeWidth={1.5} />
                   </div>
-                  <span className="text-[10px] lg:text-[11px] tracking-wider uppercase text-muted-foreground whitespace-nowrap">
+                  <span className="text-[10px] lg:text-xs tracking-wider uppercase text-muted-foreground whitespace-nowrap">
                     {label}
                   </span>
+
                 </motion.div>
               ))}
             </div>
@@ -117,7 +120,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6"
+              className="text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6"
             >
               Alex Ștefan Z.
             </motion.h1>
@@ -125,7 +128,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="text-sm sm:text-base lg:text-lg text-muted-foreground tracking-[0.25em] uppercase mb-8 sm:mb-10 leading-relaxed"
+              className="text-sm sm:text-base lg:text-xl xl:text-2xl text-muted-foreground tracking-[0.25em] uppercase mb-8 sm:mb-10 lg:mb-12 leading-relaxed"
             >
               Web &amp; Graphic Designer
               <br />
@@ -136,10 +139,11 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.9 }}
               href="#contact"
-              className="inline-block btn-glow text-foreground font-semibold px-7 sm:px-8 py-3.5 sm:py-4 tracking-wider uppercase text-xs sm:text-sm"
+              className="inline-block btn-glow text-foreground font-semibold px-7 sm:px-8 lg:px-10 py-3.5 sm:py-4 lg:py-5 tracking-wider uppercase text-xs sm:text-sm lg:text-base"
             >
               Get a Free Consultation
             </motion.a>
+
           </div>
         </div>
       </div>
