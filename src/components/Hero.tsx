@@ -11,13 +11,13 @@ type SkillDef = {
 
 const skillDefs: SkillDef[] = [
   // Left side (top → bottom)
-  { icon: Globe, label: "Website Design", side: "left", top: "20%" },
+  { icon: Globe, label: "Website Design", side: "left", top: "25%" },
   { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "50%" },
-  { icon: Palette, label: "Graphic Design", side: "left", top: "80%" },
+  { icon: Palette, label: "Graphic Design", side: "left", top: "75%" },
   // Right side (top → bottom)
-  { icon: Zap, label: "Performance Optimisation", side: "right", top: "20%" },
+  { icon: Zap, label: "Performance Optimisation", side: "right", top: "25%" },
   { icon: Film, label: "Video Editing", side: "right", top: "50%" },
-  { icon: Code2, label: "Vibe Coding", side: "right", top: "80%" },
+  { icon: Code2, label: "Vibe Coding", side: "right", top: "75%" },
 ];
 
 const Hero = () => {
