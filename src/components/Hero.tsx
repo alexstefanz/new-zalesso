@@ -102,7 +102,7 @@ const Hero = () => {
                 className="liquid-glass rounded-xl p-3 flex flex-col items-center gap-1.5 text-center"
               >
                 <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
-                <span className="text-[9px] tracking-wider uppercase text-muted-foreground leading-tight">
+                <span className="text-[9px] tracking-wider uppercase text-white leading-tight">
                   {label}
                 </span>
               </div>
