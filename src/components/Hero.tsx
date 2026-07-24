@@ -48,10 +48,10 @@ const Hero = () => {
         {/* Portrait + flanking icons */}
         <div className="flex-1 flex items-end justify-center w-full">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 0.9, y: 46 }}
+            animate={{ opacity: 1, scale: 1, y: 46 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1517] translate-y-[250px]"
+            className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1517]"
           >
             <img
               src={alexAsset.url}
