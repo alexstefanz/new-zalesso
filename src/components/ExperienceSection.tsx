@@ -6,7 +6,7 @@ const experiences = [
   {
     role: "Web Designer / E-commerce Specialist",
     company: "Advance Online",
-    location: "London, UK",
+    location: "Remote",
     period: "July 2020 – Present",
     description:
       "Creating SEO optimised websites for different clients throughout London. Main tasks: design and develop websites using Elementor, create logos, maintenance and debug.",
