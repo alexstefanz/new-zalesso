@@ -10,9 +10,10 @@ const stats = [
 ];
 
 const bullets = [
-  "With years of experience, I specialize in creating intuitive, user-focused designs that solve real-world problems and deliver seamless digital experiences.",
-  "I thrive on working closely with clients, blending creativity with strategy to bring their vision to life through thoughtful, impactful design solutions.",
+  "Over the years, I've delivered hundreds of projects across web design, e-commerce, branding, and video — each one crafted to help brands stand out and perform.",
+  "From launching modern websites and online stores to designing graphic assets and optimizing performance, my work focuses on real results and lasting impact for every client.",
 ];
+
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -46,7 +47,7 @@ const AboutSection = () => {
               About Me
             </h2>
             <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed">
-              I'm specialize in turning complex problems into elegant solutions. My approach blends creativity with strategic thinking to deliver designs that not only look great but work seamlessly. Ready to start your next project?
+              Hi, I'm Alex — a Web & Graphic Designer based in Iași, Romania. I help brands and businesses grow through thoughtful websites, e-commerce stores, and visual identities that turn ideas into real, measurable results.
             </p>
             <button
               onClick={scrollToContact}
