@@ -131,7 +131,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6"
+              className="text-4xl sm:text-5xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6"
             >
               Alex Ștefan Z.
             </motion.h1>
@@ -139,7 +139,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="text-sm sm:text-base lg:text-xl xl:text-2xl text-muted-foreground tracking-[0.25em] uppercase mb-8 sm:mb-10 lg:mb-12 leading-relaxed"
+              className="text-sm sm:text-base lg:text-xl xl:text-2xl 2xl:text-3xl text-muted-foreground tracking-[0.25em] uppercase mb-8 sm:mb-10 lg:mb-12 leading-relaxed"
             >
               Web &amp; Graphic Designer
               <br />
