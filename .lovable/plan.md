@@ -1,8 +1,32 @@
-Plan de ajustare pentru iconițele din hero
+## Obiectiv
+Reașez cele 6 iconițe astfel încât să urmărească exact linia roșie desenată: un arc care îmbrățișează marginea stângă a cercului mov, pornind din dreapta-sus a cercului, curbând spre stânga la mijloc și revenind spre dreapta-jos sub subiect.
 
-1. Măsurăm în screenshot-ul actual raportul dintre diametrul vizibil al cercului mov și înălțimea portretului, pentru a determina arcul exact pe care trebuie să stea iconițele.
-2. În `src/components/Hero.tsx` recalculăm array-ul `skillDefs` cu un arc mult mai larg (de exemplu 115°–245°) și o rază care să ajungă exact pe marginea exterioară a cercului mov, nu doar lângă portret.
-3. Distribuim cele 6 iconițe uniform pe acel arc (pași egali de unghi), astfel încât să nu mai fie grupate în partea de jos.
-4. Translăm întregul arc în sus (ajustăm offset vertical / top-ul containerului) pentru ca iconițele superioare să urce, păstrând totuși o distanță sigură față de header-ul fix.
-5. Adăugăm breakpoint-uri responsive: pe ecrane mari păstrăm arcul complet, pe ecrane mai mici reducem raza și dimensiunea iconițelor pentru a nu intra în header.
-6. Verificăm rezultatul cu Playwright la 1920×1080 și la viewport-ul actual 2255×956 pentru a ne asigura că arcul e congruent cu cercul mov și că nu depășește marginile.
+## Ce se schimbă în `src/components/Hero.tsx`
+
+1. **Extindem arcul pe aproape jumătate de cerc** (nu doar pe latura stângă):
+   - Globe (sus) → unghi ~260° (aproape de vârful cercului, ușor spre stânga)
+   - E-Commerce → ~225°
+   - Graphic Design → ~195°
+   - Performance Optimisation → ~165°
+   - Video Editing → ~135°
+   - Vibe Coding (jos) → ~100° (sub subiect, ușor spre dreapta față de centru)
+
+2. **Reducem raza la ~52%** ca iconițele să stea lipite de conturul cercului mov, nu în afara lui (așa cum arată linia roșie care merge fix pe marginea cercului).
+
+3. **Menținem `CENTER_X = 50`, `CENTER_Y = 50`** — centrul geometric al cercului din portret.
+
+## Rezultat vizual
+
+```text
+        [Globe]
+     [E-Comm]  \
+   [Graphic]    ) ← arc lipit de marginea mov
+   [Perf]      /
+     [Video]  /
+        [Vibe]   ← sub subiect
+```
+
+Iconițele vor forma o curbă continuă congruentă cu partea mov a cercului, exact ca linia roșie.
+
+## Verificare
+Confirm cu un screenshot Playwright la 2255×956 că traiectoria iconițelor se suprapune peste marginea cercului mov și că iconița de sus (Globe) rămâne sub header, iar cea de jos (Vibe Coding) nu depășește baza portretului.

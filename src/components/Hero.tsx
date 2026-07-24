@@ -11,19 +11,19 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe,        label: "Website Design",           angle: 230, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               angle: 212, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           angle: 194, floatDelay: 0.4 },
-  { icon: Zap,          label: "Performance Optimisation", angle: 176, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            angle: 158, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              angle: 140, floatDelay: 1.0 },
+  { icon: Globe,        label: "Website Design",           angle: 260, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 225, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 195, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 165, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            angle: 135, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 100, floatDelay: 1.0 },
 ];
 
-// Arc anchored on the upper-left diagonal, orbiting well outside the gradient
-// circle so the icons never overlap the subject's face/body.
+// Arc lipit de marginea cercului mov — urmărește curbura acestuia de la
+// vârf, prin stânga, până sub subiect (linia roșie desenată de utilizator).
 const CENTER_X = 50;
 const CENTER_Y = 50;
-const RADIUS_PCT = 60;
+const RADIUS_PCT = 52;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
