@@ -11,21 +11,19 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe,        label: "Website Design",           angle: 248, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               angle: 224, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           angle: 200, floatDelay: 0.4 },
+  { icon: Globe,        label: "Website Design",           angle: 230, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 212, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 194, floatDelay: 0.4 },
   { icon: Zap,          label: "Performance Optimisation", angle: 176, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            angle: 152, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              angle: 128, floatDelay: 1.0 },
+  { icon: Film,         label: "Video Editing",            angle: 158, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 140, floatDelay: 1.0 },
 ];
 
-// The gradient circle behind the portrait is centered at the image middle and
-// spans roughly the image width (portrait is taller than wide, so it is
-// letterboxed in the square container). R = 48% keeps the icon tiles just
-// outside the visible purple/green ring without overlapping the subject.
+// Arc anchored on the upper-left diagonal, orbiting well outside the gradient
+// circle so the icons never overlap the subject's face/body.
 const CENTER_X = 50;
 const CENTER_Y = 50;
-const RADIUS_PCT = 48;
+const RADIUS_PCT = 60;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
