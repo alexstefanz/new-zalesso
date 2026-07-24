@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 
@@ -143,13 +144,41 @@ const ProjectPage = () => {
     );
   }
 
+  const canonical = `https://new-zalesso.lovable.app/project/${project.slug}`;
+  const metaDescription = project.description.length > 160
+    ? `${project.description.slice(0, 157)}...`
+    : project.description;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <Helmet>
+        <title>{`${project.name} — ZALESSO`}</title>
+        <meta name="description" content={metaDescription} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={`${project.name} — ZALESSO`} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content={`https://new-zalesso.lovable.app${project.image}`} />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: project.name,
+            description: project.description,
+            image: `https://new-zalesso.lovable.app${project.image}`,
+            url: canonical,
+            creator: { "@type": "Person", name: "Alexandru Ștefan Z." },
+            dateCreated: project.year,
+            locationCreated: project.location,
+          })}
+        </script>
+      </Helmet>
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
           <Link to="/" className="flex items-center">
-            <img src="/logo.png" alt="ZALESSO" className="h-10 w-auto" />
+            <img src="/logo.png" alt="ZALESSO Creative Studio Logo" className="h-10 w-auto" />
           </Link>
           <Link
             to="/#portfolio"
@@ -160,6 +189,8 @@ const ProjectPage = () => {
           </Link>
         </div>
       </nav>
+
+      <main>
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24">

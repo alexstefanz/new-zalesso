@@ -37,10 +37,11 @@ const ContactSection = () => {
         >
           <form onSubmit={(e) => e.preventDefault()} className="space-y-4 sm:space-y-6">
             <div>
-              <label className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
+              <label htmlFor="contact-name" className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
                 Your Name
               </label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
                 value={form.name}
@@ -50,10 +51,11 @@ const ContactSection = () => {
               />
             </div>
             <div>
-              <label className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
+              <label htmlFor="contact-email" className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
                 Email
               </label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
                 value={form.email}
@@ -63,10 +65,11 @@ const ContactSection = () => {
               />
             </div>
             <div>
-              <label className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
+              <label htmlFor="contact-message" className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
                 Your Message
               </label>
               <textarea
+                id="contact-message"
                 name="message"
                 value={form.message}
                 onChange={handleChange}
