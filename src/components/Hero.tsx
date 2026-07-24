@@ -20,7 +20,7 @@ const skillDefs: SkillDef[] = [
 ];
 
 // Radius as % of portrait container. Icons sit on a semicircle to the left of the portrait.
-const RADIUS_PCT = 62;
+const RADIUS_PCT = 54;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;
