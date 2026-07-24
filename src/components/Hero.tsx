@@ -62,7 +62,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto aspect-square w-[min(92vh,90vw)] sm:w-[min(94vh,64vw)] lg:w-[min(96vh,50vw)] -mb-[6vh]"
+            className="relative mx-auto lg:mx-0 aspect-square w-[min(92vh,90vw)] sm:w-[min(94vh,64vw)] lg:w-full -mb-[6vh]"
           >
 
 
@@ -132,7 +132,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-semibold tracking-tight gradient-text-animated mb-3 sm:mb-4 whitespace-nowrap"
+              className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl 2xl:text-5xl font-semibold tracking-tight gradient-text-animated mb-3 sm:mb-4 whitespace-nowrap"
             >
               Alex Ștefan Z.
             </motion.h1>
