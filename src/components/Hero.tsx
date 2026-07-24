@@ -52,10 +52,10 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative w-[min(70vh,52vw)] max-w-[720px] aspect-[1274/1517]"
+            className="relative w-[min(77vh,57vw)] max-w-[790px] aspect-[1274/1517]"
           >
             {/* Inner wrapper shifted down to clear the fixed navbar */}
-            <div className="absolute inset-0 translate-y-[220px]">
+            <div className="absolute inset-0 translate-y-[100px]">
               {/* Portrait */}
               <img
                 src={alexAsset.url}
@@ -106,7 +106,7 @@ const Hero = () => {
         </div>
 
         {/* Bottom text + CTA */}
-        <div className="relative z-20 w-full text-center pb-10 sm:pb-12 pt-6 sm:pt-8 bg-gradient-to-t from-background via-background/90 to-background/60 rounded-t-2xl">
+        <div className="relative z-20 w-full text-center pb-4 pt-4 sm:pb-5 sm:pt-5">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
