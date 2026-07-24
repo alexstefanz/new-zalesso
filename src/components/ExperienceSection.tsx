@@ -1,27 +1,34 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const experiences = [
   {
-    role: "Web Designer",
-    company: "GoDaddy",
-    period: "April 2017 – July 2020",
+    role: "Web Designer / E-commerce Specialist",
+    company: "Advance Online",
+    location: "London, UK",
+    period: "July 2020 – Present",
     description:
-      "First contact with the Web Design world. Developed my code skills, learned about wordpress and duda mobile, improved my graphic design skills and UX/UI",
+      "Creating SEO optimised websites for different clients throughout London. Main tasks: design and develop websites using Elementor, create logos, maintenance and debug.",
+    tags: ["Web", "SEO", "E-commerce"],
   },
   {
     role: "Graphic Designer / Video Editor",
     company: "Magnitude Dance",
+    location: "Remote",
     period: "February 2015 – Present",
     description:
       "Create social media content for a latino dance school: event and posts images, creating stories, editing videos and printable materials.",
+    tags: ["Graphic", "Video", "Social"],
   },
   {
-    role: "Web Designer / E-commerce Specialist",
-    company: "Advance Online",
-    period: "July 2020 – Present",
+    role: "Web Designer",
+    company: "GoDaddy",
+    location: "Remote",
+    period: "April 2017 – July 2020",
     description:
-      "Creating SEO optimised websites for different clients throughout London. Main tasks: design and develop websites using Elementor, create logos, maintenance and debug.",
+      "First contact with the Web Design world. Developed my code skills, learned about wordpress and duda mobile, improved my graphic design skills and UX/UI.",
+    tags: ["Web", "WordPress", "UX/UI"],
   },
 ];
 
@@ -31,49 +38,88 @@ const ExperienceSection = () => {
   return (
     <section id="experience" className="py-12 sm:py-16 md:py-20 noise">
       <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 md:mb-16"
-        >
-          My <span className="gradient-text">Experience</span>
-        </motion.h2>
+        {/* Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12 sm:mb-16 md:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="inline-flex items-center gap-2 mb-5 sm:mb-6 px-3 py-1 rounded-full border border-white/10 bg-card/40">
+              <span className="w-1.5 h-1.5 rounded-full gradient-bg" />
+              <span className="text-xs tracking-widest uppercase text-muted-foreground">
+                Experiences
+              </span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight">
+              Explore My Design{" "}
+              <span className="gradient-text">Journey</span>
+            </h2>
+          </motion.div>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 sm:left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-accent/50 to-transparent" />
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="flex flex-col justify-end lg:pt-4"
+          >
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
+              Over the past 9+ years, I've had the opportunity to work on a wide
+              range of design projects, collaborating with diverse teams and
+              clients to bring creative visions to life.
+            </p>
+            <a
+              href="#contact"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-foreground underline underline-offset-4 decoration-white/30 hover:decoration-foreground transition-colors w-fit"
+            >
+              Book A Call
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </motion.div>
+        </div>
 
-          <div className="space-y-8 sm:space-y-12 md:space-y-16">
-            {experiences.map((exp, i) => (
-              <motion.div
-                key={exp.company}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
-                animate={isVisible ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.8, delay: i * 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className={`relative flex flex-col md:flex-row ${
-                  i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                } items-start md:items-center gap-4 sm:gap-6 md:gap-8`}
-              >
-                {/* Dot */}
-                <div className="absolute left-4 sm:left-6 md:left-1/2 w-2 h-2 sm:w-3 sm:h-3 rounded-full gradient-bg -translate-x-1/2 mt-2 md:mt-0 z-10 shadow-lg shadow-primary/30" />
+        {/* Rows */}
+        <div className="border-t border-white/10">
+          {experiences.map((exp, i) => (
+            <motion.div
+              key={exp.company}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.2 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center py-7 sm:py-9 md:py-10 border-b border-white/10"
+            >
+              {/* Company + date */}
+              <div className="md:col-span-4">
+                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">
+                  {exp.company}, {exp.location}
+                </h3>
+                <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                  <span className="w-1 h-1 rounded-full bg-muted-foreground/70" />
+                  {exp.period}
+                </p>
+              </div>
 
-                {/* Content */}
-                <div className={`ml-10 sm:ml-16 md:ml-0 md:w-1/2 ${i % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"}`}>
-                  <div className="glass rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8">
-                    <p className="text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-1 sm:mb-2">
-                      {exp.role}
-                    </p>
-                    <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 gradient-text">{exp.company}</h3>
-                    <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed mb-3 sm:mb-4">
-                      {exp.description}
-                    </p>
-                    <p className="text-[10px] sm:text-xs text-muted-foreground tracking-wider">{exp.period}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+              {/* Role / description */}
+              <div className="md:col-span-5">
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  <span className="text-foreground/90">{exp.role}.</span>{" "}
+                  {exp.description}
+                </p>
+              </div>
+
+              {/* Tags */}
+              <div className="md:col-span-3 flex flex-wrap gap-2 md:justify-end">
+                {exp.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm border border-white/10 bg-card/40 text-foreground/80"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
