@@ -24,7 +24,7 @@ const experiences = [
   {
     role: "Web Designer",
     company: "GoDaddy",
-    location: "Remote",
+    location: "Onsite",
     period: "April 2017 – July 2020",
     description:
       "First contact with the Web Design world. Developed my code skills, learned about wordpress and duda mobile, improved my graphic design skills and UX/UI.",
