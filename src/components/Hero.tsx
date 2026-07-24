@@ -118,7 +118,7 @@ const Hero = () => {
         transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="hidden sm:block absolute z-20 right-6 lg:right-12 bottom-6 lg:bottom-10 text-right"
       >
-        <h1 className="text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight gradient-text-animated leading-none">
+        <h1 className="text-[34px] lg:text-[42px] xl:text-[50px] font-semibold tracking-tight gradient-text-animated leading-none">
           Zorilă Alexandru Ștefan
         </h1>
         <p className="mt-3 text-xs lg:text-sm text-muted-foreground tracking-normal uppercase">
