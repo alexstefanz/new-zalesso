@@ -56,14 +56,15 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-32 2xl:gap-40 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-32 2xl:gap-40 items-end">
           {/* Portrait + orbiting icons */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto aspect-square w-[min(78vh,85vw)] sm:w-[min(80vh,60vw)] lg:w-[min(82vh,46vw)]"
+            className="relative mx-auto aspect-square w-[min(92vh,90vw)] sm:w-[min(94vh,64vw)] lg:w-[min(96vh,50vw)] -mb-[6vh]"
           >
+
 
             {/* Portrait */}
             <img
