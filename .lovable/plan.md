@@ -1,24 +1,27 @@
-Plan: Replace the hero portrait and adjust the layout around the new rectangular image.
+Rework the Hero to match the inspect-element mockup exactly.
 
-## What we build
-1. Swap the portrait image to the uploaded `Alex_circle_fade.png` (natural 1274×1517 rectangular gradient), served via Lovable Assets.
-2. Enlarge the portrait by ~15% while keeping the same responsive bounds.
-3. Lower the portrait so the top of the subject no longer overlaps the fixed glass navbar.
-4. Move the 6 skill icons from the previous circular arc to a clean left/right layout (3 icons on each side of the image).
-5. Keep the bottom text/CTA readable, even if the enlarged portrait now reaches that area.
+## Visual target (from screenshot)
+- Portrait centered horizontally, larger, sitting flush at the bottom of the section.
+- Icons flanking the circle: 3 on the left (Website Design, E-Commerce, Graphic Design) and 3 on the right (Performance Optimisation, Video Editing, Vibe Coding), positioned along the circle's edge (top / middle / bottom) — not outside a rectangle.
+- Bottom-right corner: "Alex Ștefan" in the animated green→purple gradient, large; below it, smaller uppercase subtitle "WEB & GRAPHIC DESIGNER BASED IN IAȘI, ROMANIA".
+- No centered name block, no CTA button in the hero.
+- Navbar unchanged (already centered pill).
 
 ## Files changed
-- `src/components/Hero.tsx` — replace asset import, update container aspect ratio, size, vertical offset, and icon positioning.
-- `src/assets/alex-circle-fade.png.asset.json` — new CDN pointer.
-- Delete `src/assets/alex-circle.png.asset.json` once the old image is no longer referenced.
+- `src/components/Hero.tsx` — only file touched.
 
 ## Implementation details
-- **Asset:** run `lovable-assets create --file /mnt/user-uploads/Alex_circle_fade.png --filename alex-circle-fade.png > src/assets/alex-circle-fade.png.asset.json` and import the new URL in Hero.
-- **Container:** change from `aspect-square` to the image's natural `aspect-[1274/1517]`; raise the width so the height is roughly 15% larger than the previous 72vh square (e.g., width around `min(70vh,52vw)`), giving the whole portrait a 15% bigger footprint.
-- **Vertical offset:** apply a `translate-y` or top margin to the portrait container so the subject's head clears the fixed navbar at the user's viewport.
-- **Icons:** replace the trigonometric arc with fixed left/right anchor points: top, middle, and bottom positions on each side of the rectangle, just outside the image bounds.
-- **Text/CTA:** if the enlarged portrait now overlaps the bottom text, raise the text container with `z-index` and add a subtle background/blur/shadow so it stays legible.
+1. **Portrait**: keep the same asset, center it horizontally (remove any translate-x), enlarge to roughly `w-[min(88vh,60vw)]`, anchor to the bottom of the section (no translate-y push-down; use `items-end` on the container). Aspect ratio stays `1274/1517`.
+2. **Icons**: switch from rectangle-edge anchors back to circle-edge placement. Use fixed positions relative to the portrait wrapper:
+   - Left column at ~`left: -2%`, tops `18% / 50% / 82%`.
+   - Right column at ~`right: -2%`, tops `18% / 50% / 82%`.
+   - Keep current liquid-glass tile styling and labels underneath.
+3. **Bottom-right text block**: absolutely positioned inside the hero at `bottom` / `right` with padding. Contains:
+   - `<h1>` "Alex Ștefan" using `gradient-text-animated`, large (`text-5xl xl:text-6xl`), right-aligned.
+   - `<p>` subtitle "WEB & GRAPHIC DESIGNER BASED IN IAȘI, ROMANIA", uppercase, small, muted.
+4. **Remove**: centered name/subtitle/CTA block currently at the bottom. No CTA button in the hero anymore.
+5. **Mobile**: keep the existing 3-col mobile skills grid; place the name/subtitle centered above it since bottom-right doesn't work on narrow screens.
 
 ## Verification
-- `bun run build` must pass.
-- Capture a local screenshot at 2255×956 to confirm the navbar is clear and the new layout is balanced. (Asset rendering will be visible in the Lovable preview/publish, as usual.)
+- `bun run build` passes.
+- Playwright screenshot at 1920×1080 and 2255×956 to confirm the layout matches the reference.
