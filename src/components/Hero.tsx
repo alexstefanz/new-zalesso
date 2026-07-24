@@ -62,7 +62,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto aspect-square w-[min(90vh,90vw)] sm:w-[min(90vh,60vw)] lg:w-[min(95vh,50vw)]"
+            className="relative mx-auto aspect-square w-[min(68vh,85vw)] sm:w-[min(68vh,55vw)] lg:w-[min(72vh,42vw)]"
           >
 
             {/* Portrait */}
