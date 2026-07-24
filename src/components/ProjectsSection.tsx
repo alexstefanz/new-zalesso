@@ -70,44 +70,37 @@ const ProjectsSection = () => {
         </div>
       </div>
 
-      {/* Full-bleed slider that aligns with container on the left */}
-      <div
-        className="w-full"
-        style={{
-          paddingLeft: "max(1rem, calc((100vw - 80rem) / 2 + 2rem))",
-        }}
-      >
-        <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-4 sm:gap-6">
-            {projectsData.map((project, i) => (
-              <motion.div
-                key={project.slug}
-                initial={{ opacity: 0, y: 40 }}
-                animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="shrink-0 basis-[85%] sm:basis-[calc((100%-1.5rem)/2.25)] lg:basis-[calc((100%-3rem)/3.25)]"
-              >
-                <Link to={`/project/${project.slug}`} className="block group relative rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer">
-                  <div className="aspect-video overflow-hidden bg-card">
-                    <img
-                      src={project.image}
-                      alt={project.name}
-                      className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 gradient-bg" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-                    <p className="text-[10px] sm:text-xs text-muted-foreground tracking-widest uppercase mb-1">
-                      {project.location}
-                    </p>
-                    <h3 className="text-lg sm:text-xl font-semibold">{project.name}</h3>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
+      {/* Full-width slider */}
+      <div className="w-full overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-4 sm:gap-6">
+          {projectsData.map((project, i) => (
+            <motion.div
+              key={project.slug}
+              initial={{ opacity: 0, y: 40 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="shrink-0 basis-[85vw] sm:basis-[45vw] lg:basis-[calc(100vw/3.25)]"
+            >
+              <Link to={`/project/${project.slug}`} className="block group relative rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer">
+                <div className="aspect-video overflow-hidden bg-card">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 gradient-bg" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+                  <p className="text-[10px] sm:text-xs text-muted-foreground tracking-widest uppercase mb-1">
+                    {project.location}
+                  </p>
+                  <h3 className="text-lg sm:text-xl font-semibold">{project.name}</h3>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </div>
 
