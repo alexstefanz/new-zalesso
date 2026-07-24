@@ -21,7 +21,7 @@ const skills: Skill[] = [
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden noise pt-24 pb-16 sm:pt-28">
+    <section className="relative h-screen min-h-[720px] flex items-center justify-center overflow-hidden noise">
       {/* Animated beam blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
@@ -44,7 +44,7 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="relative z-10 w-full max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-10 pt-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Portrait + orbiting icons */}
           <motion.div
