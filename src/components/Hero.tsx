@@ -73,7 +73,7 @@ const Hero = () => {
             <img
               src={alexAsset.url}
               alt="Alex Ștefan Z. — Web & Graphic Designer"
-              className="w-full h-full object-contain relative z-10 translate-x-[15%] scale-[1.15]"
+              className="w-full h-full object-contain relative z-10 translate-x-[15%]"
               style={{
                 filter: "drop-shadow(0 20px 60px hsl(142 64% 51% / 0.25)) drop-shadow(0 -10px 60px hsl(270 76% 34% / 0.2))",
               }}
