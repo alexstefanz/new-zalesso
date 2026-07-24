@@ -2,13 +2,6 @@ import { motion } from "framer-motion";
 import { Globe, ShoppingBag, Palette, Film, Zap, Code2, LucideIcon } from "lucide-react";
 import alexAsset from "@/assets/alex-circle.png.asset.json";
 
-type Skill = {
-  icon: LucideIcon;
-  label: string;
-  // Position around the portrait (percent relative to portrait container)
-  pos: { top?: string; bottom?: string; left?: string; right?: string };
-  floatDelay: number;
-};
 
 type SkillDef = {
   icon: LucideIcon;
