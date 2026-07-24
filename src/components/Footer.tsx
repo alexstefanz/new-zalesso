@@ -7,7 +7,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
           <div>
             <a href="#" className="inline-block">
-              <img src="/logo.png?v=3" alt="ZALESSO" className="h-4 sm:h-5 w-auto" />
+              <img src="/logo.png?v=3" alt="ZALESSO Creative Studio Logo" className="h-4 sm:h-5 w-auto" />
             </a>
           </div>
 

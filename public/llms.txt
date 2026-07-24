@@ -1,0 +1,22 @@
+# ZALESSO
+
+> Portfolio of Alexandru Ștefan Z., a Web & Graphic Designer based in Iași, Romania, offering custom website design, branding, and SEO services.
+
+## Pages
+
+- [Home](/): About, services, featured portfolio, experience, and contact.
+
+## Projects
+
+- [LGBT Sundhed](/project/lgbt-sundhed): Health platform for the LGBTQ+ community in Denmark.
+- [La Cimpoesu](/project/la-cimpoesu): Traditional Romanian restaurant website.
+- [Fire Stopping](/project/fire-stopping): Fire safety and prevention services website.
+- [AWR Lease Services](/project/awr-lease-services): Corporate leasing solutions platform.
+- [Evans Battlefield Tours](/project/evans-battlefield-tours): Historical battlefield tour company site.
+- [Top Steel Center](/project/top-steel-center): Industrial steel supplier website.
+- [Magnitude Dance](/project/magnitude-dance): Dance studio site with schedules and events.
+- [O Mana Pentru Tine](/project/o-mana-pentru-tine): Non-profit community support site.
+- [One Star](/project/one-star): Creative agency portfolio.
+- [Prima Construct](/project/prima-construct): Construction company website.
+- [Reload Media](/project/reload-media): Digital media agency site.
+- [Tazu Dance](/project/tazu-dance): Dance school website.
