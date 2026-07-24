@@ -15,13 +15,15 @@ const bullets = [
   "I thrive on working closely with clients, blending creativity with strategy to bring their vision to life through thoughtful, impactful design solutions.",
 ];
 
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 const AboutSection = () => {
   const { ref, isVisible } = useScrollReveal();
 
   const reveal = (delay: number) => ({
     initial: { opacity: 0, y: 40 },
     animate: isVisible ? { opacity: 1, y: 0 } : {},
-    transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.8, delay, ease },
   });
 
   return (
