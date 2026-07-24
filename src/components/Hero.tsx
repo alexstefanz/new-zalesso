@@ -2,22 +2,32 @@ import { motion } from "framer-motion";
 import { Globe, ShoppingBag, Palette, Film, Zap, Code2, LucideIcon } from "lucide-react";
 import alexAsset from "@/assets/alex-circle.png.asset.json";
 
-type Skill = {
+
+type SkillDef = {
   icon: LucideIcon;
   label: string;
-  // Position around the portrait (percent relative to portrait container)
-  pos: { top?: string; bottom?: string; left?: string; right?: string };
+  angle: number; // degrees, 180 = far left, 90 = top, 270 = bottom
   floatDelay: number;
 };
 
-const skills: Skill[] = [
-  { icon: Globe,        label: "Website Design",           pos: { top: "-6%",  left: "-12%" }, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               pos: { top: "18%",  left: "-32%" }, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           pos: { top: "36%",  left: "-32%" }, floatDelay: 0.4 },
-  { icon: Zap,          label: "Performance Optimisation", pos: { top: "54%",  left: "-12%" }, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            pos: { bottom: "-6%",left: "-12%" }, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              pos: { bottom: "18%",left: "-32%" }, floatDelay: 1.0 },
+const skillDefs: SkillDef[] = [
+  { icon: Globe,        label: "Website Design",           angle: 120, floatDelay: 0 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 144, floatDelay: 0.2 },
+  { icon: Palette,      label: "Graphic Design",           angle: 168, floatDelay: 0.4 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 192, floatDelay: 0.6 },
+  { icon: Film,         label: "Video Editing",            angle: 216, floatDelay: 0.8 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 240, floatDelay: 1.0 },
 ];
+
+// Radius as % of portrait container. Icons sit on a semicircle to the left of the portrait.
+const RADIUS_PCT = 66;
+
+const skills = skillDefs.map((s) => {
+  const rad = (s.angle * Math.PI) / 180;
+  const left = 50 + Math.cos(rad) * RADIUS_PCT;
+  const top = 50 + Math.sin(rad) * RADIUS_PCT;
+  return { ...s, left, top };
+});
 
 
 const Hero = () => {
@@ -45,14 +55,14 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1250px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-24 items-center">
+      <div className="relative z-10 w-full max-w-[1600px] 2xl:max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-32 2xl:gap-40 items-center">
           {/* Portrait + orbiting icons */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[520px] lg:h-[520px] xl:w-[600px] xl:h-[600px]"
+            className="relative mx-auto w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[520px] lg:h-[520px] xl:w-[600px] xl:h-[600px] 2xl:w-[640px] 2xl:h-[640px]"
           >
 
             {/* Portrait */}
@@ -65,9 +75,9 @@ const Hero = () => {
               }}
             />
 
-            {/* Skill icons — hidden on very small screens, shown as grid below on mobile */}
+            {/* Skill icons — semicircle to the left of the portrait */}
             <div className="hidden sm:block">
-              {skills.map(({ icon: Icon, label, pos, floatDelay }, i) => (
+              {skills.map(({ icon: Icon, label, left, top, floatDelay }, i) => (
                 <motion.div
                   key={label}
                   initial={{ opacity: 0, scale: 0.6 }}
@@ -81,13 +91,13 @@ const Hero = () => {
                     scale:   { duration: 0.6, delay: 0.5 + i * 0.08, ease: [0.22, 1, 0.36, 1] },
                     y:       { duration: 4, delay: floatDelay, repeat: Infinity, ease: "easeInOut" },
                   }}
-                  style={pos}
+                  style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, -50%)" }}
                   className="absolute z-20 flex flex-col items-center gap-1.5 group cursor-default"
                 >
-                  <div className="liquid-glass w-14 h-14 lg:w-20 lg:h-20 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
-                    <Icon className="w-5 h-5 lg:w-7 lg:h-7 text-foreground" strokeWidth={1.5} />
+                  <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
+                    <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
                   </div>
-                  <span className="text-[10px] lg:text-xs tracking-wider uppercase text-muted-foreground whitespace-nowrap">
+                  <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-muted-foreground text-center leading-tight max-w-[90px]">
                     {label}
                   </span>
 
@@ -95,6 +105,7 @@ const Hero = () => {
               ))}
             </div>
           </motion.div>
+
 
           {/* Mobile skills grid */}
           <div className="sm:hidden -mt-4 grid grid-cols-3 gap-3">
@@ -120,7 +131,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6"
+              className="text-4xl sm:text-5xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-semibold tracking-tight gradient-text-animated mb-4 sm:mb-6"
             >
               Alex Ștefan Z.
             </motion.h1>
@@ -128,7 +139,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
-              className="text-sm sm:text-base lg:text-xl xl:text-2xl text-muted-foreground tracking-[0.25em] uppercase mb-8 sm:mb-10 lg:mb-12 leading-relaxed"
+              className="text-sm sm:text-base lg:text-xl xl:text-2xl 2xl:text-3xl text-muted-foreground tracking-[0.25em] uppercase mb-8 sm:mb-10 lg:mb-12 leading-relaxed"
             >
               Web &amp; Graphic Designer
               <br />
