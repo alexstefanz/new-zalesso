@@ -51,7 +51,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1517] translate-y-[80px]"
+            className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1517] translate-y-[150px]"
           >
             <img
               src={alexAsset.url}
