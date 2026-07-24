@@ -289,6 +289,7 @@ const ProjectPage = () => {
           </Link>
         </div>
       </section>
+      </main>
     </div>
   );
 };
