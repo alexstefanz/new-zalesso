@@ -88,7 +88,7 @@ const Hero = () => {
         {/* Mobile skills grid + name */}
         <div className="sm:hidden w-full">
           <div className="text-center pb-3">
-            <h1 className="text-4xl font-semibold tracking-tight gradient-text-animated">
+            <h1 className="text-[25px] font-semibold tracking-tight gradient-text-animated">
               Zorilă Alexandru Ștefan
             </h1>
             <p className="text-[10px] tracking-normal uppercase text-muted-foreground mt-1">
