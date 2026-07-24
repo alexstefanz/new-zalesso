@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Plus, TrendingUp, ArrowUpRight } from "lucide-react";
-import alexAsset from "@/assets/alex-circle-fade.png.asset.json";
 import aboutPortraitAsset from "@/assets/about-portrait.png.asset.json";
 
 const stats = [
