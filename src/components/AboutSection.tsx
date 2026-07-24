@@ -50,7 +50,7 @@ const AboutSection = () => {
             </p>
             <button
               onClick={scrollToContact}
-              className="self-start liquid-glass rounded-full px-6 py-3 text-sm sm:text-base font-medium text-white transition-transform duration-300 hover:scale-[1.03]"
+              className="self-start btn-glow rounded-full px-6 py-3 text-sm sm:text-base font-medium text-white transition-transform duration-300 hover:scale-[1.03]"
             >
               Book a consultation
             </button>
