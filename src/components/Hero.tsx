@@ -106,7 +106,7 @@ const Hero = () => {
         </div>
 
         {/* Bottom text + CTA */}
-        <div className="relative z-15 w-full text-center pb-10 sm:pb-12 pt-6 sm:pt-8 bg-gradient-to-t from-background via-background/90 to-background/60 rounded-t-2xl">
+        <div className="relative z-20 w-full text-center pb-10 sm:pb-12 pt-6 sm:pt-8 bg-gradient-to-t from-background via-background/90 to-background/60 rounded-t-2xl">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
