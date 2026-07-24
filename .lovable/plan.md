@@ -1,31 +1,8 @@
-## Problem
+Plan de ajustare pentru iconițele din hero
 
-In the current hero, the 6 service icons are clustered on angles 140°–220° (only an 80° spread) at radius 54%. That makes them stack almost vertically on the left edge of the portrait instead of tracing the circle's curve. The arc reads as a flat column, not a semicircle.
-
-## Fix (Hero.tsx only)
-
-1. **Widen the angular spread** so icons follow the curve top-to-bottom:
-   - New angles evenly spaced across a ~180° arc on the left half of the circle: `110°, 138°, 166°, 194°, 222°, 250°` (top → bottom).
-   - Order kept top→bottom: Vibe Coding, Video Editing, Performance Optimisation, Graphic Design, E-Commerce, Website Design (matches the reference screenshot).
-
-2. **Tune the radius** so each icon sits just outside the visible circle edge (portrait is `object-contain` in an aspect-square box, so the circle radius ≈ 50% of the container):
-   - `RADIUS_PCT = 56` — a hair outside the circle, consistent for every icon.
-
-3. **Keep everything else intact**: portrait size, text column, floating animation, liquid-glass tiles, labels. No layout, typography, or color changes.
-
-### Technical detail
-
-```ts
-// src/components/Hero.tsx
-const skillDefs = [
-  { icon: Code2,       label: "Vibe Coding",              angle: 110, floatDelay: 0   },
-  { icon: Film,        label: "Video Editing",            angle: 138, floatDelay: 0.2 },
-  { icon: Zap,         label: "Performance Optimisation", angle: 166, floatDelay: 0.4 },
-  { icon: Palette,     label: "Graphic Design",           angle: 194, floatDelay: 0.6 },
-  { icon: ShoppingBag, label: "E-Commerce",               angle: 222, floatDelay: 0.8 },
-  { icon: Globe,       label: "Website Design",           angle: 250, floatDelay: 1.0 },
-];
-const RADIUS_PCT = 56;
-```
-
-Result: icons form a clean, evenly-distributed arc hugging the left half of the circle, from upper-left down to lower-left — matching the reference layout.
+1. Măsurăm în screenshot-ul actual raportul dintre diametrul vizibil al cercului mov și înălțimea portretului, pentru a determina arcul exact pe care trebuie să stea iconițele.
+2. În `src/components/Hero.tsx` recalculăm array-ul `skillDefs` cu un arc mult mai larg (de exemplu 115°–245°) și o rază care să ajungă exact pe marginea exterioară a cercului mov, nu doar lângă portret.
+3. Distribuim cele 6 iconițe uniform pe acel arc (pași egali de unghi), astfel încât să nu mai fie grupate în partea de jos.
+4. Translăm întregul arc în sus (ajustăm offset vertical / top-ul containerului) pentru ca iconițele superioare să urce, păstrând totuși o distanță sigură față de header-ul fix.
+5. Adăugăm breakpoint-uri responsive: pe ecrane mari păstrăm arcul complet, pe ecrane mai mici reducem raza și dimensiunea iconițelor pentru a nu intra în header.
+6. Verificăm rezultatul cu Playwright la 1920×1080 și la viewport-ul actual 2255×956 pentru a ne asigura că arcul e congruent cu cercul mov și că nu depășește marginile.
