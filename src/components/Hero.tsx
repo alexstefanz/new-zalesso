@@ -11,16 +11,16 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe,        label: "Website Design",           angle: 140, floatDelay: 0 },
-  { icon: ShoppingBag,  label: "E-Commerce",               angle: 156, floatDelay: 0.2 },
-  { icon: Palette,      label: "Graphic Design",           angle: 172, floatDelay: 0.4 },
-  { icon: Zap,          label: "Performance Optimisation", angle: 188, floatDelay: 0.6 },
-  { icon: Film,         label: "Video Editing",            angle: 204, floatDelay: 0.8 },
-  { icon: Code2,        label: "Vibe Coding",              angle: 220, floatDelay: 1.0 },
+  { icon: Code2,        label: "Vibe Coding",              angle: 110, floatDelay: 0 },
+  { icon: Film,         label: "Video Editing",            angle: 138, floatDelay: 0.2 },
+  { icon: Zap,          label: "Performance Optimisation", angle: 166, floatDelay: 0.4 },
+  { icon: Palette,      label: "Graphic Design",           angle: 194, floatDelay: 0.6 },
+  { icon: ShoppingBag,  label: "E-Commerce",               angle: 222, floatDelay: 0.8 },
+  { icon: Globe,        label: "Website Design",           angle: 250, floatDelay: 1.0 },
 ];
 
 // Radius as % of portrait container. Icons sit on a semicircle to the left of the portrait.
-const RADIUS_PCT = 54;
+const RADIUS_PCT = 56;
 
 const skills = skillDefs.map((s) => {
   const rad = (s.angle * Math.PI) / 180;

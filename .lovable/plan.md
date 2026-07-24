@@ -1,38 +1,31 @@
-## Reposition icons in a semicircle + widen hero banner
+## Problem
 
-### Hero container (`src/components/Hero.tsx`)
-- Change hero inner wrapper from `max-w-[1250px]` to a wider fluid width (`max-w-[1600px] 2xl:max-w-[1800px]`) with larger horizontal padding, so both columns get more breathing room.
-- Increase column gap on large screens (`xl:gap-32 2xl:gap-40`) and keep the two-column grid.
+In the current hero, the 6 service icons are clustered on angles 140°–220° (only an 80° spread) at radius 54%. That makes them stack almost vertically on the left edge of the portrait instead of tracing the circle's curve. The arc reads as a flat column, not a semicircle.
 
-### Icons arranged in a true left semicircle
-Position the 6 skill icons on a semicircle to the **left** of the portrait using trig-based coordinates instead of hand-tuned percentages. Angles distributed evenly on the left half (from ~120° to ~240°, i.e. covering top-left → far-left → bottom-left):
+## Fix (Hero.tsx only)
 
-```text
-        (1) 120°
-   (2) 150°
-(3) 180°  ← portrait center
-   (4) 210°
-        (5) 240°
-        (6) middle-outer
+1. **Widen the angular spread** so icons follow the curve top-to-bottom:
+   - New angles evenly spaced across a ~180° arc on the left half of the circle: `110°, 138°, 166°, 194°, 222°, 250°` (top → bottom).
+   - Order kept top→bottom: Vibe Coding, Video Editing, Performance Optimisation, Graphic Design, E-Commerce, Website Design (matches the reference screenshot).
+
+2. **Tune the radius** so each icon sits just outside the visible circle edge (portrait is `object-contain` in an aspect-square box, so the circle radius ≈ 50% of the container):
+   - `RADIUS_PCT = 56` — a hair outside the circle, consistent for every icon.
+
+3. **Keep everything else intact**: portrait size, text column, floating animation, liquid-glass tiles, labels. No layout, typography, or color changes.
+
+### Technical detail
+
+```ts
+// src/components/Hero.tsx
+const skillDefs = [
+  { icon: Code2,       label: "Vibe Coding",              angle: 110, floatDelay: 0   },
+  { icon: Film,        label: "Video Editing",            angle: 138, floatDelay: 0.2 },
+  { icon: Zap,         label: "Performance Optimisation", angle: 166, floatDelay: 0.4 },
+  { icon: Palette,     label: "Graphic Design",           angle: 194, floatDelay: 0.6 },
+  { icon: ShoppingBag, label: "E-Commerce",               angle: 222, floatDelay: 0.8 },
+  { icon: Globe,       label: "Website Design",           angle: 250, floatDelay: 1.0 },
+];
+const RADIUS_PCT = 56;
 ```
 
-Implementation:
-- Replace the `pos` object with `angle` (degrees) per skill.
-- Compute position with `left = 50% + cos(angle) * radius`, `top = 50% + sin(angle) * radius`, translated by `-50%, -50%` so the icon center sits on the arc.
-- Radius sized as a percentage of the portrait container (≈ 62–68%) so it scales naturally with the portrait's responsive width.
-- 6 icons evenly spaced across the 120°→240° arc (step = 24°).
-
-### Icon sizing so all 6 fit cleanly
-- Reduce icon tile from `w-14 h-14 lg:w-20 lg:h-20` to `w-12 h-12 lg:w-16 lg:h-16` and inner glyph to `w-4 h-4 lg:w-6 lg:h-6`.
-- Keep the label under each tile but shrink to `text-[9px] lg:text-[11px]` and constrain width (`max-w-[90px]`) with `text-center` so long labels like "Performance Optimisation" don't collide with neighbors.
-
-### Portrait
-- Keep portrait sizes but allow it to grow slightly at 2xl (`2xl:w-[640px] 2xl:h-[640px]`) now that the banner is wider.
-
-### Right column typography
-- Bump name to `2xl:text-9xl` and subtitle to `2xl:text-3xl` to balance the wider layout.
-
-### Mobile
-- Unchanged: mobile still shows the 3-column icon grid below the portrait.
-
-No changes to Navbar, content, or business logic.
+Result: icons form a clean, evenly-distributed arc hugging the left half of the circle, from upper-left down to lower-left — matching the reference layout.
