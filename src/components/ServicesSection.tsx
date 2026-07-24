@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Globe, Palette, Share2, ShoppingCart, Smartphone, Search, TrendingUp, Wrench } from "lucide-react";
+import { Globe, Palette, Printer, Share2, Smartphone, Search, TrendingUp, Wrench } from "lucide-react";
 
 const services = [
   { icon: Globe, title: "Custom Website Design and Development" },
   { icon: Palette, title: "Graphic Design & Branding" },
   { icon: Share2, title: "Social Media Designs" },
-  { icon: ShoppingCart, title: "E-commerce site creation and optimization" },
+  { icon: Printer, title: "Printable materials" },
   { icon: Smartphone, title: "Responsive and mobile-friendly design" },
   { icon: Search, title: "SEO Audit" },
   { icon: TrendingUp, title: "SEO optimization and performance enhancement" },
