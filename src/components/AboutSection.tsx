@@ -58,7 +58,7 @@ const AboutSection = () => {
         </motion.div>
 
         {/* Center: stats */}
-        <div className="lg:col-span-5 grid grid-cols-1 gap-4 sm:gap-6">
+        <div className="lg:col-span-4 grid grid-cols-1 gap-4 sm:gap-6">
           <motion.div
             {...reveal(0.15)}
             className="h-full"
@@ -91,7 +91,7 @@ const AboutSection = () => {
         {/* Right: experience bullets */}
         <motion.div
           {...reveal(0.35)}
-          className="lg:col-span-3 h-full"
+          className="lg:col-span-4 h-full"
         >
           <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8">
             <h3 className="text-2xl sm:text-3xl font-bold gradient-text">
