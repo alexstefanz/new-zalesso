@@ -193,4 +193,10 @@
     mask-composite: exclude;
     pointer-events: none;
   }
+
+  .noise-hero::after {
+    opacity: 0.08;
+    background-size: 200px 200px;
+  }
 }
+

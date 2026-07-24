@@ -21,7 +21,7 @@ const skillDefs: SkillDef[] = [
 
 const Hero = () => {
   return (
-    <section className="relative h-screen min-h-[720px] flex flex-col items-center overflow-hidden noise pt-24 sm:pt-28">
+    <section className="relative h-screen min-h-[720px] flex flex-col items-center overflow-hidden noise noise-hero pt-24 sm:pt-28">
       {/* Animated beam blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
