@@ -65,7 +65,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative mx-auto lg:mx-0 aspect-square w-[min(92vh,90vw)] sm:w-[min(94vh,64vw)] lg:w-full -mb-[6vh]"
+            className="relative mx-auto lg:mx-0 aspect-square w-[min(92vh,90vw)] sm:w-[min(94vh,64vw)] lg:w-full -mb-[10vh]"
           >
 
 
@@ -73,7 +73,7 @@ const Hero = () => {
             <img
               src={alexAsset.url}
               alt="Alex Ștefan Z. — Web & Graphic Designer"
-              className="w-full h-full object-contain relative z-10"
+              className="w-full h-full object-contain relative z-10 translate-x-[15%]"
               style={{
                 filter: "drop-shadow(0 20px 60px hsl(142 64% 51% / 0.25)) drop-shadow(0 -10px 60px hsl(270 76% 34% / 0.2))",
               }}
