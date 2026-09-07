@@ -1,28 +1,33 @@
-Rework `src/components/ExperienceSection.tsx` to match the attached reference layout, keeping the dark theme and existing content.
+# Plan: Smooth the hero icon animations
 
-## Layout
+## Problem
+The 6 floating skill icons in `src/components/Hero.tsx` feel laggy. Two things drive the lag:
 
-Top area — two-column header:
-- Left column: small "● Experiences" eyebrow chip, then large heading "Explore My Design Journey" (keep gradient accent on "Journey").
-- Right column: intro paragraph ("Over the past 9+ years, I've had the opportunity to work on a wide range of design projects, collaborating with diverse teams and clients to bring creative visions to life.") and a "Book A Call ↗" underlined link below.
+1. **Backdrop-filter re-blur per frame** — each icon uses the `liquid-glass` class (`backdrop-filter: blur(30px)` in `src/index.css`). As the icons continuously float via framer-motion `y: [0, -6, 0]`, the browser re-computates the 30px backdrop blur on every frame for 6 elements simultaneously. That is the dominant cost.
+2. **JS-driven animation loop** — the continuous float is orchestrated by framer-motion on the main thread. Transform-only loops run smoother as pure CSS keyframes on the compositor thread.
 
-Below the header — a vertical list of experience rows. Each row is a 4-column grid separated by thin horizontal dividers:
-1. Company + location (bold), with a bullet-prefixed date range underneath.
-2. Role / short description text (muted).
-3. Tags on the right (pill-shaped badges, e.g. "Web", "Design", "E-commerce", "Graphic", "Video").
+## Changes
 
-Rows use the existing three `experiences` entries. No timeline dots / center line. Preserve dark theme: use `bg-card/40` pill tags with `border-white/10`, muted foreground text, subtle `border-white/10` dividers between rows.
+### 1. Move the float loop to a GPU/CSS keyframe (`tailwind.config.ts` + `src/index.css`)
+- Add a `float` keyframe (`0%/100%: translateY(0)`, `50%: translateY(-6px)`) and an `animate-float` utility in `tailwind.config.ts`.
+- Apply `animate-float` with a per-icon `animationDelay` (inline style) instead of framer-motion's infinite `y` loop.
+- Keep the **entrance** animation (opacity/scale/entrance `y`) on framer-motion — that's a one-off and cheap.
 
-## Content mapping
-Keep existing data. Add a `location` and `tags` field per entry:
-- GoDaddy → location "Remote", tags ["Web", "WordPress", "UX/UI"]
-- Magnitude Dance → location "Remote", tags ["Graphic", "Video", "Social"]
-- Advance Online → location "London, UK", tags ["Web", "SEO", "E-commerce"]
+### 2. Promote icon containers to GPU layers (`src/components/Hero.tsx`)
+- Add `will-change-transform translate-z-0 backface-hidden` (or inline `will-change: transform; transform: translateZ(0)`) to each icon motion.div so the float transform composites off the main thread.
+- Add the same to the `liquid-glass` inner div so its own layer is stable.
 
-## Motion
-Keep `useScrollReveal` + framer-motion; fade/slide-up the header and stagger each row.
+### 3. Lighten the `liquid-glass` cost (`src/index.css`)
+- Reduce `backdrop-filter: blur(30px)` → `blur(18px)` on the icon tiles (keep 30px on static glass elsewhere by scoping a lighter variant, e.g. `.liquid-glass-sm` for the icons). Less blur = cheaper per-frame backdrop sampling.
+- Trim redundant `box-shadow` layers on the icon variant.
 
-## Technical notes
-- Only edits `src/components/ExperienceSection.tsx`.
-- Uses semantic tokens (`text-foreground`, `text-muted-foreground`, `border-white/10`, `gradient-text`) — no hardcoded colors.
-- Book A Call link routes to `#contact`.
+### 4. Stagger via delay only
+- Per-icon `animationDelay` keeps the desync without per-frame JS. Keep delays similar to current (`delay + 0.3`).
+
+## Files touched
+- `src/components/Hero.tsx` — swap float from framer-motion to CSS `animate-float`, add GPU-layer hints, use lighter glass class on icons.
+- `src/index.css` — add `.liquid-glass-sm` (lighter blur) utility.
+- `tailwind.config.ts` — add `float` keyframe + `animate-float` animation.
+
+## Result
+Icons keep the same look and floating feel, but the loop runs on the compositor thread and the backdrop blur is cheaper, removing the visible stutter.
