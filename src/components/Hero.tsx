@@ -70,17 +70,20 @@ const Hero = () => {
                 return (
                   <motion.div
                     key={label}
-                    style={{ top, ...position, transform: "translateY(-50%)" }}
-                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                    animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
-                    transition={{
-                      opacity: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
-                      scale: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
-                      y: { duration: 3.5 + index * 0.2, repeat: Infinity, ease: "easeInOut", delay: delay + 0.3 },
+                    style={{
+                      top,
+                      ...position,
+                      transform: "translateY(-50%) translateZ(0)",
+                      willChange: "transform",
+                      backfaceVisibility: "hidden",
+                      animationDelay: `${delay + 0.3}s`,
                     }}
-                    className="absolute z-30 flex flex-col items-center gap-1.5 group cursor-default"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute z-30 flex flex-col items-center gap-1.5 group cursor-default animate-float"
                   >
-                    <div className="liquid-glass w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
+                    <div className="liquid-glass-sm w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
                       <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
                     </div>
                     <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-white text-center leading-tight max-w-[80px] lg:max-w-[90px]">
