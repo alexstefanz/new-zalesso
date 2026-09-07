@@ -198,5 +198,35 @@
     opacity: 0.08;
     background-size: 200px 200px;
   }
+
+  /* Lighter glass for animated icon tiles — cheaper per-frame backdrop sampling */
+  .liquid-glass-sm {
+    background: hsl(var(--glass-bg) / 0.3);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid hsl(var(--glass-border) / 0.2);
+    box-shadow:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.05),
+      0 8px 24px hsl(0 0% 0% / 0.3),
+      0 0 40px hsl(var(--gradient-start) / 0.04);
+    position: relative;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  .liquid-glass-sm::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(var(--gradient-start) / 0.3), hsl(var(--gradient-end) / 0.2), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 }
+
 

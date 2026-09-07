@@ -87,6 +87,10 @@ export default {
         "border-rotate": {
           to: { "--angle": "360deg" },
         },
+        "float": {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-6px)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -96,6 +100,7 @@ export default {
         "beam-1": "beam-1 10s ease-in-out infinite",
         "beam-2": "beam-2 12s ease-in-out infinite",
         "border-rotate": "border-rotate 3s linear infinite",
+        "float": "float 4s ease-in-out infinite",
       },
     },
   },
