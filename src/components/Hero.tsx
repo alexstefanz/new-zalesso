@@ -68,28 +68,33 @@ const Hero = () => {
                 const position = side === "left" ? { left: offset } : { right: offset };
                 const delay = 0.4 + index * 0.1;
                 return (
-                  <motion.div
+                  {/* Positioning layer — static, owns the -50% centering */}
+                  <div
                     key={label}
-                    style={{
-                      top,
-                      ...position,
-                      transform: "translateY(-50%) translateZ(0)",
-                      willChange: "transform",
-                      backfaceVisibility: "hidden",
-                      animationDelay: `${delay + 0.3}s`,
-                    }}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute z-30 flex flex-col items-center gap-1.5 group cursor-default animate-float"
+                    style={{ top, ...position, transform: "translateY(-50%)", willChange: "transform" }}
+                    className="absolute z-30"
                   >
-                    <div className="liquid-glass-sm w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
-                      <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
-                    </div>
-                    <span className="text-[9px] lg:text-[11px] tracking-wider uppercase text-white text-center leading-tight max-w-[80px] lg:max-w-[90px]">
-                      {label}
-                    </span>
-                  </motion.div>
+                    {/* Entrance layer — framer-motion opacity/scale only */}
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex flex-col items-center gap-1.5 group cursor-default"
+                    >
+                      {/* Float layer — pure CSS transform on the compositor */}
+                      <div
+                        className="animate-float"
+                        style={{ animationDelay: `${delay + 0.3}s`, willChange: "transform", backfaceVisibility: "hidden", transform: "translateZ(0)" }}
+                      >
+                        <div className="liquid-glass-sm w-12 h-12 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_hsl(142_64%_51%/0.35)]">
+                          <Icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground" strokeWidth={1.5} />
+                        </div>
+                        <span className="mt-1.5 text-[9px] lg:text-[11px] tracking-wider uppercase text-white text-center leading-tight max-w-[80px] lg:max-w-[90px]">
+                          {label}
+                        </span>
+                      </div>
+                    </motion.div>
+                  </div>
                 );
               })}
             </div>
