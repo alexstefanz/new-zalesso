@@ -68,7 +68,6 @@ const Hero = () => {
                 const position = side === "left" ? { left: offset } : { right: offset };
                 const delay = 0.4 + index * 0.1;
                 return (
-                  {/* Positioning layer — static, owns the -50% centering */}
                   <div
                     key={label}
                     style={{ top, ...position, transform: "translateY(-50%)", willChange: "transform" }}
