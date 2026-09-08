@@ -10,7 +10,7 @@ const experiences = [
     period: "July 2020 – Present",
     description:
       "Creating SEO optimised websites for different clients throughout London. Main tasks: design and develop websites using Elementor, create logos, maintenance and debug.",
-    tags: ["Web", "SEO", "E-commerce"],
+    tags: ["WordPress WooCommerce", "Responsiveness", "Quality Check", "Branding", "Debugging", "Maintenance"],
   },
   {
     role: "Graphic Designer / Video Editor",
@@ -19,7 +19,7 @@ const experiences = [
     period: "February 2015 – Present",
     description:
       "Create social media content for a latino dance school: event and posts images, creating stories, editing videos and printable materials.",
-    tags: ["Graphic", "Video", "Social"],
+    tags: ["Graphic Design", "Video Editing", "Social Media", "Being Part of the Community"],
   },
   {
     role: "Web Designer",
@@ -28,7 +28,7 @@ const experiences = [
     period: "April 2017 – July 2020",
     description:
       "First contact with the Web Design world. Developed my code skills, learned about wordpress and duda mobile, improved my graphic design skills and UX/UI.",
-    tags: ["Web", "WordPress", "UX/UI"],
+    tags: ["Web design basics", "HTML", "CSS", "JavaScript", "Responsiveness", "Quality Check", "Maintenance"],
   },
 ];
 
