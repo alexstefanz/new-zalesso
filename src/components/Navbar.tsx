@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Portfolio", href: "#portfolio" },
+  { label: "Portfolio", href: "/portfolio", isRoute: true },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "My Experience", href: "#experience" },
@@ -24,15 +25,25 @@ const Navbar = () => {
         aria-label="Primary"
       >
         <div className="liquid-glass rounded-full px-2 py-2 flex items-center gap-1 pointer-events-auto">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative px-4 lg:px-5 py-2 rounded-full text-xs lg:text-[13px] tracking-widest uppercase text-muted-foreground hover:text-foreground transition-all duration-300 hover:bg-foreground/5"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.isRoute ? (
+              <Link
+                key={link.href}
+                to={link.href}
+                className="relative px-4 lg:px-5 py-2 rounded-full text-xs lg:text-[13px] tracking-widest uppercase text-muted-foreground hover:text-foreground transition-all duration-300 hover:bg-foreground/5"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="relative px-4 lg:px-5 py-2 rounded-full text-xs lg:text-[13px] tracking-widest uppercase text-muted-foreground hover:text-foreground transition-all duration-300 hover:bg-foreground/5"
+              >
+                {link.label}
+              </a>
+            )
+          )}
         </div>
       </motion.nav>
 
@@ -67,16 +78,27 @@ const Navbar = () => {
             >
 
               <div className="px-6 py-5 flex flex-col gap-4 min-w-[220px]">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {navLinks.map((link) =>
+                  link.isRoute ? (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  )
+                )}
               </div>
             </motion.div>
           )}
