@@ -181,7 +181,7 @@ const ProjectPage = () => {
             <img src="/logo.png" alt="ZALESSO Creative Studio Logo" className="h-10 w-auto" />
           </Link>
           <Link
-            to="/#portfolio"
+            to="/portfolio"
             className="flex items-center gap-2 text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft size={16} />
@@ -281,7 +281,7 @@ const ProjectPage = () => {
       <section className="pb-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <Link
-            to="/#portfolio"
+            to="/portfolio"
             className="inline-flex items-center gap-2 text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors border-b border-muted-foreground/30 hover:border-foreground/50 pb-1"
           >
             <ArrowLeft size={16} />
