@@ -111,14 +111,12 @@ const ProjectsSection = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="mt-8 sm:mt-12 text-center"
         >
-          <a
-            href="https://www.zalesso.ro/portfolio/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/portfolio"
             className="inline-block text-xs sm:text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors border-b border-muted-foreground/30 hover:border-foreground/50 pb-1"
           >
             See Portfolio
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>
