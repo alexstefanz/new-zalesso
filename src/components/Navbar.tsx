@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Portfolio", href: "#portfolio" },
+  { label: "Portfolio", href: "/portfolio", isRoute: true },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "My Experience", href: "#experience" },
