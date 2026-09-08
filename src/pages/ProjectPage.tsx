@@ -6,8 +6,6 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import fireStoppingImg from "@/assets/portfolio/fire_stopping.png";
 import lacimpoesuImg from "@/assets/portfolio/lacimpoesu.png";
 import lgbtSundhedImg from "@/assets/portfolio/lgbt_sundhed.png";
-import awrImg from "@/assets/portfolio/awr.png";
-import evansImg from "@/assets/portfolio/evans.png";
 import topSteelImg from "@/assets/portfolio/top_steel.png";
 import magnitudeImg from "@/assets/portfolio/magnitude.png";
 import oManaImg from "@/assets/portfolio/o_mana_pentru_tine.png";
@@ -46,24 +44,6 @@ export const projectsData = [
     services: ["Web Design", "Development", "SEO"],
     year: "2023",
     url: "https://firestopping.ro/"
-  },
-  { 
-    slug: "awr-lease-services", 
-    name: "AWR Lease Services", 
-    location: "Timisoara, RO", 
-    image: awrImg,
-    description: "Corporate leasing solutions platform offering comprehensive fleet management and vehicle leasing services for businesses.",
-    services: ["Web Design", "Development", "Branding"],
-    year: "2024"
-  },
-  { 
-    slug: "evans-battlefield-tours", 
-    name: "Evans Battlefield Tours", 
-    location: "UK", 
-    image: evansImg,
-    description: "Historical battlefield tour company website offering immersive experiences across European war sites and memorials.",
-    services: ["Web Design", "Development"],
-    year: "2023"
   },
   { 
     slug: "top-steel-center", 
