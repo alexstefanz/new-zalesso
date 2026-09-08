@@ -24,7 +24,8 @@ export const projectsData = [
     image: lgbtSundhedImg,
     description: "A comprehensive health platform designed for the LGBTQ+ community in Denmark, providing resources, support, and healthcare information.",
     services: ["Web Design", "Development", "Branding"],
-    year: "2024"
+    year: "2024",
+    url: "https://lgbtsundhed.dk/"
   },
   { 
     slug: "la-cimpoesu", 
@@ -33,7 +34,8 @@ export const projectsData = [
     image: lacimpoesuImg,
     description: "Traditional Romanian restaurant website showcasing authentic cuisine, featuring online reservations and an elegant menu presentation.",
     services: ["Web Design", "Development"],
-    year: "2023"
+    year: "2023",
+    url: "https://lacimpoesu.ro/"
   },
   { 
     slug: "fire-stopping", 
@@ -42,7 +44,8 @@ export const projectsData = [
     image: fireStoppingImg,
     description: "Professional fire safety and prevention services company website, highlighting their expertise in fire stopping solutions.",
     services: ["Web Design", "Development", "SEO"],
-    year: "2023"
+    year: "2023",
+    url: "https://firestopping.ro/"
   },
   { 
     slug: "awr-lease-services", 
@@ -69,7 +72,8 @@ export const projectsData = [
     image: topSteelImg,
     description: "Industrial steel supply company website showcasing their product range and manufacturing capabilities.",
     services: ["Web Design", "Development", "Branding"],
-    year: "2023"
+    year: "2023",
+    url: "https://topsteel.ro/"
   },
   { 
     slug: "magnitude-dance", 
@@ -78,7 +82,8 @@ export const projectsData = [
     image: magnitudeImg,
     description: "Professional dance studio website featuring class schedules, instructor profiles, and event registrations.",
     services: ["Web Design", "Development"],
-    year: "2024"
+    year: "2024",
+    url: "https://magnitudedance.ro/"
   },
   { 
     slug: "o-mana-pentru-tine", 
@@ -87,7 +92,8 @@ export const projectsData = [
     image: oManaImg,
     description: "Non-profit organization website dedicated to community support and charitable initiatives in Romania.",
     services: ["Web Design", "Development", "Branding"],
-    year: "2023"
+    year: "2023",
+    url: "https://omanapentrutine.ro/"
   },
   { 
     slug: "one-star", 
@@ -194,7 +200,21 @@ const ProjectPage = () => {
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
+          {project.url && (
+            <motion.a
+              href={project.url}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="absolute top-0 right-6 lg:right-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium text-foreground glass border border-white/10 hover:border-white/25 hover:bg-white/10 transition-all duration-300"
+            >
+              See full project
+              <ExternalLink size={15} />
+            </motion.a>
+          )}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
