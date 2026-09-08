@@ -102,7 +102,8 @@ export const projectsData = [
     image: oneStarImg,
     description: "Creative agency portfolio showcasing innovative design work and digital marketing solutions.",
     services: ["Web Design", "Development"],
-    year: "2024"
+    year: "2024",
+    url: "https://one-star.ro/"
   },
   { 
     slug: "prima-construct", 
@@ -111,7 +112,8 @@ export const projectsData = [
     image: primaImg,
     description: "Construction company website highlighting their building projects, services, and expertise in the construction industry.",
     services: ["Web Design", "Development", "SEO"],
-    year: "2023"
+    year: "2023",
+    url: "https://primaconstruct.ro/"
   },
   { 
     slug: "reload-media", 
@@ -120,7 +122,8 @@ export const projectsData = [
     image: reloadImg,
     description: "Digital media agency website showcasing their creative services, portfolio, and media production capabilities.",
     services: ["Web Design", "Development", "Branding"],
-    year: "2024"
+    year: "2024",
+    url: "https://reload.ro/"
   },
   { 
     slug: "tazu-dance", 
@@ -129,7 +132,8 @@ export const projectsData = [
     image: tazuDanceImg,
     description: "Dance school website featuring class offerings, performance schedules, and student registration portal.",
     services: ["Web Design", "Development"],
-    year: "2023"
+    year: "2023",
+    url: "https://tazudance.ro/"
   },
 ];
 
