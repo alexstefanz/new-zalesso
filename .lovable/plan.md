@@ -1,28 +1,32 @@
-Rework `src/components/ExperienceSection.tsx` to match the attached reference layout, keeping the dark theme and existing content.
+# Plan: Add "See full project" nofollow buttons to project pages
 
-## Layout
+## Goal
+Add a "See full project" external link button to individual project pages for the 6 projects that have a live website URL. The link uses `rel="nofollow noopener noreferrer"` and `target="_blank"` so search engines and the client sites can't tell the link is promotional.
 
-Top area — two-column header:
-- Left column: small "● Experiences" eyebrow chip, then large heading "Explore My Design Journey" (keep gradient accent on "Journey").
-- Right column: intro paragraph ("Over the past 9+ years, I've had the opportunity to work on a wide range of design projects, collaborating with diverse teams and clients to bring creative visions to life.") and a "Book A Call ↗" underlined link below.
+## Changes
 
-Below the header — a vertical list of experience rows. Each row is a 4-column grid separated by thin horizontal dividers:
-1. Company + location (bold), with a bullet-prefixed date range underneath.
-2. Role / short description text (muted).
-3. Tags on the right (pill-shaped badges, e.g. "Web", "Design", "E-commerce", "Graphic", "Video").
+### 1. `src/pages/ProjectPage.tsx` — add `url` to project data
+Add an optional `url?: string` field to the project type and populate it for the 6 projects with links:
 
-Rows use the existing three `experiences` entries. No timeline dots / center line. Preserve dark theme: use `bg-card/40` pill tags with `border-white/10`, muted foreground text, subtle `border-white/10` dividers between rows.
+- `lgbt-sundhed` → https://lgbtsundhed.dk/
+- `la-cimpoesu` → https://lacimpoesu.ro/
+- `fire-stopping` → https://firestopping.ro/
+- `top-steel-center` → https://topsteel.ro/
+- `magnitude-dance` → https://magnitudedance.ro/
+- `o-mana-pentru-tine` → https://omanapentrutine.ro/
 
-## Content mapping
-Keep existing data. Add a `location` and `tags` field per entry:
-- GoDaddy → location "Remote", tags ["Web", "WordPress", "UX/UI"]
-- Magnitude Dance → location "Remote", tags ["Graphic", "Video", "Social"]
-- Advance Online → location "London, UK", tags ["Web", "SEO", "E-commerce"]
+The other 6 projects get no `url` and no button.
 
-## Motion
-Keep `useScrollReveal` + framer-motion; fade/slide-up the header and stagger each row.
+### 2. `src/pages/ProjectPage.tsx` — render the button
+In the hero section (upper-right area), conditionally render a button when `project.url` exists:
 
-## Technical notes
-- Only edits `src/components/ExperienceSection.tsx`.
-- Uses semantic tokens (`text-foreground`, `text-muted-foreground`, `border-white/10`, `gradient-text`) — no hardcoded colors.
-- Book A Call link routes to `#contact`.
+- Label: "See full project" with an `ExternalLink` icon (already imported)
+- `href={project.url}`
+- `target="_blank"`
+- `rel="nofollow noopener noreferrer"`
+- Styled to match the site's pill/button aesthetic (liquid glass, subtle hover)
+- Positioned in the upper-right of the hero section, below the fixed navbar
+
+## Out of scope
+- No changes to the Portfolio grid page — button only appears on the single project detail page.
+- No changes to projects without a URL.
