@@ -90,8 +90,14 @@ const ExperienceSection = () => {
             >
               {/* Company + date */}
               <div className="md:col-span-4">
+                <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full border border-white/10 bg-card/40">
+                  <span className="w-1.5 h-1.5 rounded-full gradient-bg" />
+                  <span className="text-xs tracking-widest uppercase text-muted-foreground">
+                    {exp.location}
+                  </span>
+                </div>
                 <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">
-                  {exp.company}, {exp.location}
+                  {exp.company}
                 </h3>
                 <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
                   <span className="w-1 h-1 rounded-full bg-muted-foreground/70" />
