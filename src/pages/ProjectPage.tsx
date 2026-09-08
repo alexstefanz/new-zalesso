@@ -24,7 +24,8 @@ export const projectsData = [
     image: lgbtSundhedImg,
     description: "A comprehensive health platform designed for the LGBTQ+ community in Denmark, providing resources, support, and healthcare information.",
     services: ["Web Design", "Development", "Branding"],
-    year: "2024"
+    year: "2024",
+    url: "https://lgbtsundhed.dk/"
   },
   { 
     slug: "la-cimpoesu", 
