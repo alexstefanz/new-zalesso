@@ -34,7 +34,8 @@ export const projectsData = [
     image: lacimpoesuImg,
     description: "Traditional Romanian restaurant website showcasing authentic cuisine, featuring online reservations and an elegant menu presentation.",
     services: ["Web Design", "Development"],
-    year: "2023"
+    year: "2023",
+    url: "https://lacimpoesu.ro/"
   },
   { 
     slug: "fire-stopping", 
@@ -43,7 +44,8 @@ export const projectsData = [
     image: fireStoppingImg,
     description: "Professional fire safety and prevention services company website, highlighting their expertise in fire stopping solutions.",
     services: ["Web Design", "Development", "SEO"],
-    year: "2023"
+    year: "2023",
+    url: "https://firestopping.ro/"
   },
   { 
     slug: "awr-lease-services", 
@@ -70,7 +72,8 @@ export const projectsData = [
     image: topSteelImg,
     description: "Industrial steel supply company website showcasing their product range and manufacturing capabilities.",
     services: ["Web Design", "Development", "Branding"],
-    year: "2023"
+    year: "2023",
+    url: "https://topsteel.ro/"
   },
   { 
     slug: "magnitude-dance", 
@@ -79,7 +82,8 @@ export const projectsData = [
     image: magnitudeImg,
     description: "Professional dance studio website featuring class schedules, instructor profiles, and event registrations.",
     services: ["Web Design", "Development"],
-    year: "2024"
+    year: "2024",
+    url: "https://magnitudedance.ro/"
   },
   { 
     slug: "o-mana-pentru-tine", 
@@ -88,7 +92,8 @@ export const projectsData = [
     image: oManaImg,
     description: "Non-profit organization website dedicated to community support and charitable initiatives in Romania.",
     services: ["Web Design", "Development", "Branding"],
-    year: "2023"
+    year: "2023",
+    url: "https://omanapentrutine.ro/"
   },
   { 
     slug: "one-star", 
