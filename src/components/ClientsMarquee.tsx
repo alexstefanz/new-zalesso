@@ -11,7 +11,7 @@ const clients = [
   { name: "Magnitude Dance", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Magnitude-Dance.png" },
   { name: "Prima Construct", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Prima-Construct.png" },
   { name: "Top Steel Center", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Top-Steel-Center-1.png" },
-  { name: "Advance Online", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Advance-Online1.png" },
+  { name: "Advance Online", logo: "/images/clients/advance-online.png" },
   { name: "Tazu Dance", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Tazu-Dance-1.png" },
   { name: "La Cimpoesu", logo: "https://zalesso.ro/wp-content/uploads/2025/02/La-Cimpoesu-1.png" },
   { name: "Fire Stopping", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Fire-Stopping-1.png" },
@@ -19,7 +19,12 @@ const clients = [
   { name: "Salon Alissia", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Salon-Alissia.png" },
   { name: "Wash Deluxe", logo: "https://zalesso.ro/wp-content/uploads/2025/05/wash-deluxe.png" },
   { name: "O Mana Pentru Tine", logo: "https://zalesso.ro/wp-content/uploads/2025/05/O-Mana-Pentru-Tine.png" },
-  { name: "One Star", logo: "https://zalesso.ro/wp-content/uploads/2025/10/one-star-1.png" },
+  { name: "One Star", logo: "/images/clients/one-star.png" },
+  { name: "ENOA Dance Art", logo: "/images/clients/enoa-dance-art.png" },
+  { name: "DAR Media", logo: "/images/clients/dar-media.png" },
+  { name: "Gourmet Gift", logo: "/images/clients/gourmet-gift.png" },
+  { name: "Rentli", logo: "/images/clients/rentli.png" },
+  { name: "Venven Festival", logo: "/images/clients/venven-festival.png" },
 ];
 
 const ClientsMarquee = () => {
