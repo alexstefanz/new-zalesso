@@ -51,12 +51,12 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9, y: 46 }}
             animate={{ opacity: 1, scale: 1, y: 46 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1517]"
+            className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1481]"
           >
             <img
               src={alexAsset.url}
               alt="Zorilă Alexandru Ștefan — Web & Graphic Designer"
-              className="w-full h-full object-cover relative z-10"
+              className="w-full h-full object-contain relative z-10"
               style={{
                 filter: "drop-shadow(0 20px 60px hsl(142 64% 51% / 0.25)) drop-shadow(0 -10px 60px hsl(270 76% 34% / 0.2))",
               }}
