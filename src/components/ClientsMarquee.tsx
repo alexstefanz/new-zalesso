@@ -15,8 +15,6 @@ const clients = [
   { name: "Tazu Dance", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Tazu-Dance-1.png" },
   { name: "La Cimpoesu", logo: "https://zalesso.ro/wp-content/uploads/2025/02/La-Cimpoesu-1.png" },
   { name: "Fire Stopping", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Fire-Stopping-1.png" },
-  { name: "Lumio Energy", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Lumio-Energy-1.png" },
-  { name: "Maparom Invest", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Maparom-Invest.png" },
   { name: "Reload Media", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Reload-Media-1.png" },
   { name: "Salon Alissia", logo: "https://zalesso.ro/wp-content/uploads/2025/02/Salon-Alissia.png" },
   { name: "Wash Deluxe", logo: "https://zalesso.ro/wp-content/uploads/2025/05/wash-deluxe.png" },
