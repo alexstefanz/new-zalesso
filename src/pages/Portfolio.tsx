@@ -6,7 +6,7 @@ import { projectsData } from "@/pages/ProjectPage";
 import Footer from "@/components/Footer";
 
 const Portfolio = () => {
-  const canonical = "https://new-zalesso.lovable.app/portfolio";
+  const canonical = "https://zalesso.ro/portfolio";
 
   return (
     <div className="min-h-screen bg-background text-foreground noise">

@@ -16,10 +16,10 @@ const Index = () => {
       <Helmet>
         <title>ZALESSO — Web & Graphic Designer</title>
         <meta name="description" content="Premium portfolio of Alexandru Ștefan Z. — Web & Graphic Designer based in Iași, Romania." />
-        <link rel="canonical" href="https://new-zalesso.lovable.app/" />
+        <link rel="canonical" href="https://zalesso.ro/" />
         <meta property="og:title" content="ZALESSO — Web & Graphic Designer" />
         <meta property="og:description" content="Bringing your ideas to life. Premium web & graphic design portfolio." />
-        <meta property="og:url" content="https://new-zalesso.lovable.app/" />
+        <meta property="og:url" content="https://zalesso.ro/" />
         <meta property="og:type" content="website" />
       </Helmet>
       <Navbar />

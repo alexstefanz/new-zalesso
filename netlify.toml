@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Temporary: the hero image still lives on Lovable's asset storage.
+# Remove once the image is added to the repo.
+[[redirects]]
+  from = "/__l5e/assets-v1/*"
+  to = "https://new-zalesso.lovable.app/__l5e/assets-v1/:splat"
+  status = 200
+  force = true
+
+# Single-page app fallback for /portfolio and /project/* routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

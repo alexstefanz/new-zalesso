@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://new-zalesso.lovable.app/sitemap.xml
+Sitemap: https://zalesso.ro/sitemap.xml

@@ -134,7 +134,7 @@ const ProjectPage = () => {
     );
   }
 
-  const canonical = `https://new-zalesso.lovable.app/project/${project.slug}`;
+  const canonical = `https://zalesso.ro/project/${project.slug}`;
   const metaDescription = project.description.length > 160
     ? `${project.description.slice(0, 157)}...`
     : project.description;
@@ -149,14 +149,14 @@ const ProjectPage = () => {
         <meta property="og:description" content={metaDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content={`https://new-zalesso.lovable.app${project.image}`} />
+        <meta property="og:image" content={`https://zalesso.ro${project.image}`} />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "CreativeWork",
             name: project.name,
             description: project.description,
-            image: `https://new-zalesso.lovable.app${project.image}`,
+            image: `https://zalesso.ro${project.image}`,
             url: canonical,
             creator: { "@type": "Person", name: "Alexandru Ștefan Z." },
             dateCreated: project.year,
