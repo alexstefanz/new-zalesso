@@ -13,7 +13,9 @@ const ContactSection = () => {
     e.preventDefault();
     setStatus("sending");
     try {
-      const res = await fetch("/__forms.html", {
+      // On zalesso.ro (Hostico) the form goes to contact.php; on Netlify previews to Netlify Forms.
+      const endpoint = window.location.hostname.endsWith("netlify.app") ? "/__forms.html" : "/contact.php";
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams(new FormData(e.currentTarget) as unknown as Record<string, string>).toString(),
