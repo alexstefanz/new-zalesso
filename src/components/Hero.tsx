@@ -54,7 +54,7 @@ const Hero = () => {
             className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1481]"
           >
             <img
-              src={alexAsset.url}
+              src={`https://new-zalesso.lovable.app${alexAsset.url}`}
               alt="Zorilă Alexandru Ștefan — Web & Graphic Designer"
               className="w-full h-full object-contain relative z-10"
               style={{

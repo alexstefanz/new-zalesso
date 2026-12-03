@@ -3,16 +3,16 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 
-import fireStoppingImg from "@/assets/portfolio/fire_stopping.png";
-import lacimpoesuImg from "@/assets/portfolio/lacimpoesu.png";
-import lgbtSundhedImg from "@/assets/portfolio/lgbt_sundhed.png";
-import topSteelImg from "@/assets/portfolio/top_steel.png";
-import magnitudeImg from "@/assets/portfolio/magnitude.png";
-import oManaImg from "@/assets/portfolio/o_mana_pentru_tine.png";
-import oneStarImg from "@/assets/portfolio/one_star.png";
-import primaImg from "@/assets/portfolio/prima.png";
-import reloadImg from "@/assets/portfolio/reload.png";
-import tazuDanceImg from "@/assets/portfolio/tazu_dance.png";
+import fireStoppingImg from "@/assets/portfolio/fire_stopping.webp";
+import lacimpoesuImg from "@/assets/portfolio/lacimpoesu.webp";
+import lgbtSundhedImg from "@/assets/portfolio/lgbt_sundhed.webp";
+import topSteelImg from "@/assets/portfolio/top_steel.webp";
+import magnitudeImg from "@/assets/portfolio/magnitude.webp";
+import oManaImg from "@/assets/portfolio/o_mana_pentru_tine.webp";
+import oneStarImg from "@/assets/portfolio/one_star.webp";
+import primaImg from "@/assets/portfolio/prima.webp";
+import reloadImg from "@/assets/portfolio/reload.webp";
+import tazuDanceImg from "@/assets/portfolio/tazu_dance.webp";
 
 export const projectsData = [
   { 
