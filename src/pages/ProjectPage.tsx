@@ -35,7 +35,7 @@ export const projectsData: Project[] = [
   {
     slug: "gourmet-gift",
     name: "Gourmet Gift",
-    location: "Iasi, RO",
+    location: "Constanta, RO",
     image: gourmetGiftImg,
     description: "E-commerce store for corporate gifts and Christmas gift baskets, with B2B quote requests, volume discounts and nationwide delivery.",
     services: ["Web Design", "E-commerce", "Development"],
