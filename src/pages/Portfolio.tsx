@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { projectsData } from "@/pages/ProjectPage";
 import Footer from "@/components/Footer";
 
@@ -65,31 +65,59 @@ const Portfolio = () => {
               {projectsData.map((project, i) => (
                 <motion.div
                   key={project.slug}
+                  className="h-full"
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: Math.min(i, 8) * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <Link
-                    to={`/project/${project.slug}`}
-                    className="block group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/5 hover:border-white/15 transition-colors"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden bg-card">
+                  <article className="group h-full flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden border border-white/5 hover:border-white/15 bg-card/40 transition-colors">
+                    <Link
+                      to={`/project/${project.slug}`}
+                      className="block relative aspect-[4/3] overflow-hidden bg-card"
+                      aria-label={`${project.name} — view project`}
+                    >
                       <img
                         src={project.image}
                         alt={`${project.name} project preview`}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
-                    </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/25 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-500" />
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 gradient-bg" />
-                    <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+                      <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 gradient-bg" />
+                    </Link>
+                    <div className="flex flex-col flex-1 p-5 sm:p-6">
                       <p className="text-[10px] sm:text-xs text-muted-foreground tracking-widest uppercase mb-1">
                         {project.location}
                       </p>
-                      <h2 className="text-lg sm:text-xl font-semibold">{project.name}</h2>
+                      <h2 className="text-lg sm:text-xl font-semibold mb-2">
+                        <Link to={`/project/${project.slug}`} className="hover:text-primary transition-colors">
+                          {project.name}
+                        </Link>
+                      </h2>
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-5">
+                        {project.description}
+                      </p>
+                      <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+                        <Link
+                          to={`/project/${project.slug}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                        >
+                          View project
+                          <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+                        </Link>
+                        {project.url && (
+                          <a
+                            href={project.url}
+                            target="_blank"
+                            rel="nofollow noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                          >
+                            {project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                            <ExternalLink size={13} />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </Link>
+                  </article>
                 </motion.div>
               ))}
             </div>
