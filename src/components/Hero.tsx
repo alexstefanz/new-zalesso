@@ -21,7 +21,7 @@ const skillDefs: SkillDef[] = [
 
 const Hero = () => {
   return (
-    <section className="relative h-screen min-h-[720px] flex flex-col items-center overflow-hidden noise noise-hero pt-24 sm:pt-28">
+    <section className="relative min-h-[100svh] sm:h-screen sm:min-h-[720px] flex flex-col items-center overflow-hidden noise noise-hero pt-[88px] sm:pt-28">
       {/* Animated beam blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
@@ -44,7 +44,7 @@ const Hero = () => {
         />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center justify-end w-full h-full mx-auto px-4 sm:px-6 lg:px-12">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-end w-full h-full mx-auto px-4 sm:px-6 lg:px-12">
         {/* Name above the portrait (tablets, portrait and landscape) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -111,24 +111,26 @@ const Hero = () => {
         {/* Mobile skills grid + name */}
         <div className="sm:hidden w-full">
           <div className="text-center pb-3">
-            <p className="text-[25px] font-semibold tracking-tight gradient-text-animated">
+            <p className="text-[30px] min-[380px]:text-[32px] leading-tight font-semibold tracking-tight gradient-text-animated">
               Zorilă Alexandru Ștefan
             </p>
-            <p className="text-[10px] tracking-normal uppercase text-muted-foreground mt-1">
+            <p className="text-[12px] tracking-wide uppercase text-muted-foreground mt-1.5">
               Web &amp; Graphic Designer based in Iași, Romania
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-3 pt-2 pb-4">
+          <div className="grid grid-cols-2 gap-3 pt-2 pb-5">
             {skillDefs.map(({ icon: Icon, label }, index) => (
               <motion.div
                 key={label}
                 initial={{ opacity: 0, y: 16, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.3 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="liquid-glass rounded-xl p-3 flex flex-col items-center gap-1.5 text-center"
+                className="liquid-glass rounded-xl px-3 py-3.5 flex items-center gap-3 text-left"
               >
-                <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
-                <span className="text-[9px] tracking-wider uppercase text-white leading-tight">
+                <span className="shrink-0 w-10 h-10 rounded-lg bg-foreground/10 flex items-center justify-center">
+                  <Icon className="w-5 h-5 text-foreground" strokeWidth={1.75} />
+                </span>
+                <span className="text-[12px] font-medium tracking-wide uppercase text-white leading-snug">
                   {label}
                 </span>
               </motion.div>
