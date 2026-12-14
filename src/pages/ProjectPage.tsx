@@ -13,8 +13,77 @@ import oneStarImg from "@/assets/portfolio/one_star.webp";
 import primaImg from "@/assets/portfolio/prima.webp";
 import reloadImg from "@/assets/portfolio/reload.webp";
 import tazuDanceImg from "@/assets/portfolio/tazu_dance.webp";
+import gourmetGiftImg from "@/assets/portfolio/gourmet_gift.webp";
+import rentliImg from "@/assets/portfolio/rentli.webp";
+import venvenImg from "@/assets/portfolio/venven.webp";
+import silviuGatuImg from "@/assets/portfolio/silviu_gatu.webp";
+import alexDiaconuImg from "@/assets/portfolio/alex_diaconu.webp";
+import liviuBranImg from "@/assets/portfolio/liviu_bran.webp";
 
-export const projectsData = [
+type Project = {
+  slug: string;
+  name: string;
+  location: string;
+  image: string;
+  description: string;
+  services: string[];
+  year?: string;
+  url?: string;
+};
+
+export const projectsData: Project[] = [
+  {
+    slug: "gourmet-gift",
+    name: "Gourmet Gift",
+    location: "Iasi, RO",
+    image: gourmetGiftImg,
+    description: "E-commerce store for corporate gifts and Christmas gift baskets, with B2B quote requests, volume discounts and nationwide delivery.",
+    services: ["Web Design", "E-commerce", "Development"],
+    year: "2026",
+  },
+  {
+    slug: "rentli",
+    name: "Rentli",
+    location: "Iasi, RO",
+    image: rentliImg,
+    description: "Rental marketplace for renting anything across Romania, with verified listings, identity verification and secure payments via Stripe.",
+    services: ["Web App", "UI/UX Design", "Development"],
+    url: "https://rentli.ro/",
+  },
+  {
+    slug: "venven-festival",
+    name: "VenVen Festival",
+    location: "Iasi, RO",
+    image: venvenImg,
+    description: "Website for a four-day Latin dance festival in Iași, with lineup, ticket sales and bilingual EN/RO content.",
+    services: ["Web Design", "Development", "Branding"],
+    year: "2026",
+  },
+  {
+    slug: "silviu-gatu",
+    name: "Avocat Silviu Gațu",
+    location: "Iasi, RO",
+    image: silviuGatuImg,
+    description: "Law firm website for a lawyer in Iași, presenting practice areas such as criminal, commercial, civil, family and labour law, with consultation requests.",
+    services: ["Web Design", "Development", "SEO"],
+    url: "https://silviugatu.ro/",
+  },
+  {
+    slug: "alex-diaconu",
+    name: "Avocat Alex Diaconu",
+    location: "Iasi, RO",
+    image: alexDiaconuImg,
+    description: "Website for a lawyer in Iași offering personalized legal solutions, remote consultations, a blog and FAQ section.",
+    services: ["Web Design", "Development", "SEO"],
+  },
+  {
+    slug: "liviu-bran",
+    name: "Liviu Bran",
+    location: "Iasi, RO",
+    image: liviuBranImg,
+    description: "Website for the Liviu Bran law office in Iași, covering legal services, corporate legal consulting, the team and media appearances.",
+    services: ["Web Design", "Development", "SEO"],
+  },
   { 
     slug: "lgbt-sundhed", 
     name: "LGBT Sundhed", 
@@ -60,7 +129,7 @@ export const projectsData = [
     name: "Magnitude Dance", 
     location: "Iasi, RO", 
     image: magnitudeImg,
-    description: "Professional dance studio website featuring class schedules, instructor profiles, and event registrations.",
+    description: "Website for a Latin dance school and community in Iași (salsa, bachata, kizomba), with today's class schedule, active enrollments and WhatsApp contact.",
     services: ["Web Design", "Development"],
     year: "2024",
     url: "https://magnitudedance.ro/"
@@ -80,8 +149,8 @@ export const projectsData = [
     name: "One Star", 
     location: "Iasi, RO", 
     image: oneStarImg,
-    description: "Creative agency portfolio showcasing innovative design work and digital marketing solutions.",
-    services: ["Web Design", "Development"],
+    description: "Online fashion store for evening dresses, outfits, suits and shoes, with collections, wishlist and WhatsApp support.",
+    services: ["Web Design", "E-commerce", "Development"],
     year: "2024",
     url: "https://one-star.ro/"
   },
@@ -159,7 +228,7 @@ const ProjectPage = () => {
             image: `https://zalesso.ro${project.image}`,
             url: canonical,
             creator: { "@type": "Person", name: "Alexandru Ștefan Z." },
-            dateCreated: project.year,
+            ...(project.year ? { dateCreated: project.year } : {}),
             locationCreated: project.location,
           })}
         </script>
@@ -256,16 +325,18 @@ const ProjectPage = () => {
               </ul>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
-                Year
-              </h3>
-              <p className="text-lg">{project.year}</p>
-            </motion.div>
+            {project.year && (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
+                  Year
+                </h3>
+                <p className="text-lg">{project.year}</p>
+              </motion.div>
+            )}
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}

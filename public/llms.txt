@@ -8,6 +8,12 @@
 
 ## Projects
 
+- [Gourmet Gift](/project/gourmet-gift): Corporate gifts and Christmas gift baskets e-commerce store.
+- [Rentli](/project/rentli): Rental marketplace for renting anything in Romania.
+- [VenVen Festival](/project/venven-festival): Latin dance festival website in Iași.
+- [Avocat Silviu Gațu](/project/silviu-gatu): Law firm website in Iași.
+- [Avocat Alex Diaconu](/project/alex-diaconu): Lawyer website in Iași.
+- [Liviu Bran](/project/liviu-bran): Law office website in Iași.
 - [LGBT Sundhed](/project/lgbt-sundhed): Health platform for the LGBTQ+ community in Denmark.
 - [La Cimpoesu](/project/la-cimpoesu): Traditional Romanian restaurant website.
 - [Fire Stopping](/project/fire-stopping): Fire safety and prevention services website.
@@ -16,7 +22,7 @@
 - [Top Steel Center](/project/top-steel-center): Industrial steel supplier website.
 - [Magnitude Dance](/project/magnitude-dance): Dance studio site with schedules and events.
 - [O Mana Pentru Tine](/project/o-mana-pentru-tine): Non-profit community support site.
-- [One Star](/project/one-star): Creative agency portfolio.
+- [One Star](/project/one-star): Online fashion store for evening dresses and outfits.
 - [Prima Construct](/project/prima-construct): Construction company website.
 - [Reload Media](/project/reload-media): Digital media agency site.
 - [Tazu Dance](/project/tazu-dance): Dance school website.
