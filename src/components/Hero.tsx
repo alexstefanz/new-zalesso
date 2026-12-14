@@ -45,13 +45,28 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 flex flex-col items-center justify-end w-full h-full mx-auto px-4 sm:px-6 lg:px-12">
+        {/* Name above the portrait (tablets, portrait and landscape) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden sm:block xl:hidden text-center pb-2"
+        >
+          <p className="text-[34px] lg:text-[44px] font-semibold tracking-tight gradient-text-animated leading-none">
+            Zorilă Alexandru Ștefan
+          </p>
+          <p className="mt-3 text-xs lg:text-sm text-muted-foreground tracking-normal uppercase">
+            Web &amp; Graphic Designer based in Iași, Romania
+          </p>
+        </motion.div>
+
         {/* Portrait + flanking icons */}
-        <div className="flex-1 flex items-end justify-center w-full">
+        <div className="flex-1 flex items-end justify-center w-full sm:translate-y-[46px]">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 46 }}
-            animate={{ opacity: 1, scale: 1, y: 46 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1481]"
+            className="relative w-[min(88vw,52vh)] sm:w-[min(62vh,80vw)] xl:w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1481]"
           >
             <img
               src={`https://new-zalesso.lovable.app${alexAsset.url}`}
@@ -96,9 +111,9 @@ const Hero = () => {
         {/* Mobile skills grid + name */}
         <div className="sm:hidden w-full">
           <div className="text-center pb-3">
-            <h1 className="text-[25px] font-semibold tracking-tight gradient-text-animated">
+            <p className="text-[25px] font-semibold tracking-tight gradient-text-animated">
               Zorilă Alexandru Ștefan
-            </h1>
+            </p>
             <p className="text-[10px] tracking-normal uppercase text-muted-foreground mt-1">
               Web &amp; Graphic Designer based in Iași, Romania
             </p>
@@ -127,9 +142,9 @@ const Hero = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden sm:block absolute z-20 right-6 lg:right-12 bottom-6 lg:bottom-10 text-right"
+        className="absolute z-20 right-6 lg:right-12 bottom-6 lg:bottom-10 text-right sr-only xl:not-sr-only xl:absolute"
       >
-        <h1 className="text-[34px] lg:text-[42px] xl:text-[50px] font-semibold tracking-tight gradient-text-animated leading-none">
+        <h1 className="text-[42px] xl:text-[50px] font-semibold tracking-tight gradient-text-animated leading-none">
           Zorilă Alexandru Ștefan
         </h1>
         <p className="mt-3 text-xs lg:text-sm text-muted-foreground tracking-normal uppercase">
