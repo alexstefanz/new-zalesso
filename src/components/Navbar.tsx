@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "Portfolio", href: "/portfolio", isRoute: true },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "My Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "My Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const WHATSAPP_URL = "https://wa.me/40743588802";
@@ -21,6 +21,19 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Lock page scroll and close on Escape while the off-canvas menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
 
   return (
     <>
@@ -89,42 +102,79 @@ const Navbar = () => {
           </div>
         </div>
 
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-              className="mt-2 liquid-glass rounded-2xl overflow-hidden pointer-events-auto"
-            >
-              <div className="px-6 py-5 flex flex-col gap-5">
-                {navLinks.map((link) =>
-                  link.isRoute ? (
-                    <Link
-                      key={link.href}
-                      to={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="text-base tracking-widest uppercase text-foreground/80 hover:text-foreground transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  ) : (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="text-base tracking-widest uppercase text-foreground/80 hover:text-foreground transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  )
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.nav>
+
+      {/* Mobile off-canvas menu — slides in from the left */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+            <motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="absolute inset-0 bg-background/70 backdrop-blur-sm"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              key="panel"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute left-0 top-0 bottom-0 w-[82vw] max-w-sm bg-card/95 backdrop-blur-xl border-r border-white/10 shadow-2xl flex flex-col"
+            >
+              <div className="flex items-center justify-between pl-6 pr-3 pt-5 pb-4 border-b border-white/10">
+                <img src="/logo.png?v=3" alt="ZALESSO" className="h-6 w-auto max-w-[55vw] object-contain object-left" />
+                <button
+                  onClick={() => setMobileOpen(false)}
+                  className="w-11 h-11 rounded-xl flex items-center justify-center bg-foreground/10 border border-foreground/15 text-foreground active:scale-95 transition-transform"
+                  aria-label="Close menu"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+              <nav className="flex-1 overflow-y-auto px-6 py-6 flex flex-col">
+                {navLinks.map((link, i) => {
+                  const cls =
+                    "py-4 border-b border-white/5 text-lg tracking-widest uppercase text-foreground/80 hover:text-foreground transition-colors";
+                  return (
+                    <motion.div
+                      key={link.href}
+                      initial={{ opacity: 0, x: -16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}
+                      className="flex flex-col"
+                    >
+                      {link.isRoute ? (
+                        <Link to={link.href} onClick={() => setMobileOpen(false)} className={cls}>
+                          {link.label}
+                        </Link>
+                      ) : (
+                        <a href={link.href} onClick={() => setMobileOpen(false)} className={cls}>
+                          {link.label}
+                        </a>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </nav>
+              <div className="p-6 border-t border-white/10">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#25D366] hover:brightness-110 transition"
+                >
+                  <WhatsAppIcon className="w-5 h-5" />
+                  Chat on WhatsApp
+                </a>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 };
