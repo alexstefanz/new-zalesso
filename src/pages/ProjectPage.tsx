@@ -28,6 +28,9 @@ import venvenMLineupImg from "@/assets/portfolio/venven_m_lineup.webp";
 import venvenMPassesImg from "@/assets/portfolio/venven_m_passes.webp";
 import venvenMFaqImg from "@/assets/portfolio/venven_m_faq.webp";
 
+const shots = import.meta.glob("../assets/portfolio/*_[dm][0-9].webp", { eager: true, import: "default" }) as Record<string, string>;
+const shot = (name: string) => shots[`../assets/portfolio/${name}.webp`];
+
 type Project = {
   slug: string;
   name: string;
@@ -53,8 +56,21 @@ export const projectsData: Project[] = [
     location: "Constanta, RO",
     image: gourmetGiftImg,
     description: "E-commerce store for corporate gifts and Christmas gift baskets, with B2B quote requests, volume discounts and nationwide delivery.",
+    url: "https://cosuri.gourmetgift.ro/",
     services: ["Web Design", "E-commerce", "Development"],
     year: "2026",
+    challenge:
+      "Gourmet Gift sells gift baskets to two very different audiences — companies ordering dozens of personalised corporate gifts and people buying a single basket — and needed a shop that works for both, especially in the busy Christmas season.",
+    approach:
+      "A premium dark-and-gold storefront built around seasonal collections (Gold, Black, Silver and more), a budget filter and recommended Christmas baskets with VAT-exclusive B2B pricing and discounts. Corporate buyers get a dedicated Business Portal and a personalisation section (logo, card, packaging), while a gift finder helps anyone choose by recipient, budget and alcohol preference. On mobile, a bottom navigation bar keeps the shop, search and cart one tap away.",
+    gallery: [
+      { src: shot("gourmet_gift_d1"), alt: "Gourmet Gift desktop — gift collections", device: "desktop" },
+      { src: shot("gourmet_gift_d2"), alt: "Gourmet Gift desktop — recommended Christmas gift baskets", device: "desktop" },
+      { src: shot("gourmet_gift_d3"), alt: "Gourmet Gift desktop — corporate personalisation and gift finder", device: "desktop" },
+      { src: shot("gourmet_gift_m1"), alt: "Gourmet Gift mobile — hero", device: "mobile" },
+      { src: shot("gourmet_gift_m2"), alt: "Gourmet Gift mobile — collections", device: "mobile" },
+      { src: shot("gourmet_gift_m3"), alt: "Gourmet Gift mobile — recommended baskets", device: "mobile" },
+    ],
   },
   {
     slug: "rentli",
@@ -64,6 +80,17 @@ export const projectsData: Project[] = [
     description: "Rental marketplace for renting anything across Romania, with verified listings, identity verification and secure payments via Stripe.",
     services: ["Web App", "UI/UX Design", "Development"],
     url: "https://rentli.ro/",
+    challenge:
+      "Rentli lets people rent almost anything from each other across Romania, which only works if owners and renters can trust each other and payments are safe.",
+    approach:
+      "A marketplace web app with search, verified listings and a clear six-step rental flow tracked in each user's dashboard. Identity verification and 3D Secure payments run through Stripe, a digital handover report with photos documents the condition of every item, and built-in chat keeps the conversation on the platform. The mobile layout uses an app-style bottom bar with a central button for adding a listing.",
+    gallery: [
+      { src: shot("rentli_d1"), alt: "Rentli desktop — popular rentals", device: "desktop" },
+      { src: shot("rentli_d2"), alt: "Rentli desktop — how a rental works", device: "desktop" },
+      { src: shot("rentli_m1"), alt: "Rentli mobile — hero and search", device: "mobile" },
+      { src: shot("rentli_m2"), alt: "Rentli mobile — popular rentals", device: "mobile" },
+      { src: shot("rentli_m3"), alt: "Rentli mobile — six-step rental flow", device: "mobile" },
+    ],
   },
   {
     slug: "venven-festival",
@@ -95,6 +122,18 @@ export const projectsData: Project[] = [
     description: "Law firm website for a lawyer in Iași, presenting practice areas such as criminal, commercial, civil, family and labour law, with consultation requests.",
     services: ["Web Design", "Development", "SEO"],
     url: "https://silviugatu.ro/",
+    challenge:
+      "A law firm in Iași needed a website that explains its practice areas clearly and turns visitors into consultation requests, while building trust from the first screen.",
+    approach:
+      "A classic dark-green and gold design with dedicated sections for criminal, commercial, civil, family, labour and contravention law. Key figures (years of practice, cases handled, clients, success rate) and a 'why choose us' section build credibility, followed by professional affiliations, an FAQ and consultation calls to action, with a WhatsApp button always within reach.",
+    gallery: [
+      { src: shot("silviu_gatu_d1"), alt: "Avocat Silviu Gațu desktop — practice areas", device: "desktop" },
+      { src: shot("silviu_gatu_d2"), alt: "Avocat Silviu Gațu desktop — track record and consultation call to action", device: "desktop" },
+      { src: shot("silviu_gatu_d3"), alt: "Avocat Silviu Gațu desktop — why choose the firm and affiliations", device: "desktop" },
+      { src: shot("silviu_gatu_m1"), alt: "Avocat Silviu Gațu mobile — hero", device: "mobile" },
+      { src: shot("silviu_gatu_m2"), alt: "Avocat Silviu Gațu mobile — practice areas", device: "mobile" },
+      { src: shot("silviu_gatu_m3"), alt: "Avocat Silviu Gațu mobile — why choose the firm", device: "mobile" },
+    ],
   },
   {
     slug: "alex-diaconu",
@@ -102,7 +141,19 @@ export const projectsData: Project[] = [
     location: "Iasi, RO",
     image: alexDiaconuImg,
     description: "Website for a lawyer in Iași offering personalized legal solutions, remote consultations, a blog and FAQ section.",
+    url: "https://alexdiaconu.ro/",
     services: ["Web Design", "Development", "SEO"],
+    challenge:
+      "Alex Diaconu works with clients across several counties in north-east Romania, so the website had to make remote legal assistance as easy to start as an in-office meeting.",
+    approach:
+      "A navy-and-gold site presenting each practice area — including tax and contravention law — with its main services, plus a section on remote legal assistance for Iași, Neamț, Suceava, Vaslui and Botoșani. It also covers his approach, fees, a blog and an FAQ, with a contact form, map and sticky contact buttons on mobile.",
+    gallery: [
+      { src: shot("alex_diaconu_d1"), alt: "Avocat Alex Diaconu desktop — practice areas", device: "desktop" },
+      { src: shot("alex_diaconu_d2"), alt: "Avocat Alex Diaconu desktop — approach and remote legal assistance", device: "desktop" },
+      { src: shot("alex_diaconu_m1"), alt: "Avocat Alex Diaconu mobile — hero", device: "mobile" },
+      { src: shot("alex_diaconu_m2"), alt: "Avocat Alex Diaconu mobile — practice areas", device: "mobile" },
+      { src: shot("alex_diaconu_m3"), alt: "Avocat Alex Diaconu mobile — remote legal assistance", device: "mobile" },
+    ],
   },
   {
     slug: "liviu-bran",
@@ -110,7 +161,19 @@ export const projectsData: Project[] = [
     location: "Iasi, RO",
     image: liviuBranImg,
     description: "Website for the Liviu Bran law office in Iași, covering legal services, corporate legal consulting, the team and media appearances.",
+    url: "https://www.liviubran.ro/",
     services: ["Web Design", "Development", "SEO"],
+    challenge:
+      "An established law office with around 30 years of practice and a team of six lawyers needed a website that reflects its experience and serves both individuals and companies.",
+    approach:
+      "A clean, editorial layout covering practice areas (criminal, civil, labour, real estate, commercial, and consulting for companies and NGOs), a dedicated corporate consulting section, the team and media appearances. A simple four-step 'how we work together' section explains the process from the first consultation onward.",
+    gallery: [
+      { src: shot("liviu_bran_d1"), alt: "Liviu Bran desktop — practice areas", device: "desktop" },
+      { src: shot("liviu_bran_d2"), alt: "Liviu Bran desktop — how we work, in 4 steps", device: "desktop" },
+      { src: shot("liviu_bran_m1"), alt: "Liviu Bran mobile — hero", device: "mobile" },
+      { src: shot("liviu_bran_m2"), alt: "Liviu Bran mobile — practice areas", device: "mobile" },
+      { src: shot("liviu_bran_m3"), alt: "Liviu Bran mobile — how we work", device: "mobile" },
+    ],
   },
   { 
     slug: "lgbt-sundhed", 
@@ -120,37 +183,81 @@ export const projectsData: Project[] = [
     description: "A comprehensive health platform designed for the LGBTQ+ community in Denmark, providing resources, support, and healthcare information.",
     services: ["Web Design", "Development", "Branding"],
     year: "2024",
-    url: "https://lgbtsundhed.dk/"
+    url: "https://lgbtsundhed.dk/",
+    challenge:
+      "LGBT+ Danmark and Yngre Læger, at the request of the Danish Health Authority, needed one trustworthy place with health information for LGBT+ people and for the healthcare professionals who treat them.",
+    approach:
+      "A distinctive design with large outline display typography and warm colours, organising the content for both audiences. The site includes topic pages, a newsletter signup and contact information, and stays fully readable on mobile.",
+    gallery: [
+      { src: shot("lgbt_sundhed_d1"), alt: "LGBT Sundhed desktop — about section with outline display type", device: "desktop" },
+      { src: shot("lgbt_sundhed_d2"), alt: "LGBT Sundhed desktop — newsletter and questions", device: "desktop" },
+      { src: shot("lgbt_sundhed_m1"), alt: "LGBT Sundhed mobile — home with the two audiences", device: "mobile" },
+      { src: shot("lgbt_sundhed_m2"), alt: "LGBT Sundhed mobile — about", device: "mobile" },
+      { src: shot("lgbt_sundhed_m3"), alt: "LGBT Sundhed mobile — newsletter and contact", device: "mobile" },
+    ],
   },
   { 
     slug: "la-cimpoesu", 
     name: "La Cimpoesu", 
     location: "Iasi, RO", 
     image: lacimpoesuImg,
-    description: "Traditional Romanian restaurant website showcasing authentic cuisine, featuring online reservations and an elegant menu presentation.",
+    description: "Website and online shop for a producer of traditional smoked meat, with Christmas packages ordered via WhatsApp and its own shops and restaurants.",
     services: ["Web Design", "Development"],
     year: "2023",
-    url: "https://lacimpoesu.ro/"
+    url: "https://lacimpoesu.ro/",
+    challenge:
+      "La Cimpoesu produces traditional smoked meat and wanted to sell online, promote its seasonal Christmas packages and point people to its own shops and restaurants.",
+    approach:
+      "A warm, rustic design with an online shop and cart for its beef, sheep, pork and fish products, a product grid by category, and Christmas packages (250, 300 and 500 lei) ordered directly via WhatsApp. Sections for the shops, restaurants and farm complete the story, and a sticky contact bar on mobile makes ordering by phone or WhatsApp easy.",
+    gallery: [
+      { src: shot("la_cimpoesu_d1"), alt: "La Cimpoesu desktop — traditional products", device: "desktop" },
+      { src: shot("la_cimpoesu_d2"), alt: "La Cimpoesu desktop — shops and restaurants", device: "desktop" },
+      { src: shot("la_cimpoesu_m1"), alt: "La Cimpoesu mobile — christmas packages", device: "mobile" },
+      { src: shot("la_cimpoesu_m2"), alt: "La Cimpoesu mobile — products", device: "mobile" },
+      { src: shot("la_cimpoesu_m3"), alt: "La Cimpoesu mobile — shops and restaurants", device: "mobile" },
+    ],
   },
   { 
     slug: "fire-stopping", 
     name: "Fire Stopping", 
     location: "Iasi, RO", 
     image: fireStoppingImg,
-    description: "Professional fire safety and prevention services company website, highlighting their expertise in fire stopping solutions.",
+    description: "Bilingual website for a fire protection and anticorrosion engineering company, with its services and representative projects in Romania and abroad.",
     services: ["Web Design", "Development", "SEO"],
     year: "2023",
-    url: "https://firestopping.ro/"
+    url: "https://firestopping.ro/",
+    challenge:
+      "Fire Stopping Engineering works on large commercial and industrial sites, and its website needed to present a technical service range and serious references to clients in Romania and abroad.",
+    approach:
+      "A bilingual RO/EN site that groups fire protection and anticorrosion services in a tabbed layout — from consulting and materials to passive fire protection and smoke ducts — next to representative projects with their locations, such as ANAF Brașov, Palas Campus, Leroy Merlin and Galleria Mall Stara Zagora. A portfolio and careers section round it out.",
+    gallery: [
+      { src: shot("fire_stopping_d1"), alt: "Fire Stopping desktop — fire protection services", device: "desktop" },
+      { src: shot("fire_stopping_d2"), alt: "Fire Stopping desktop — representative projects", device: "desktop" },
+      { src: shot("fire_stopping_m1"), alt: "Fire Stopping mobile — hero", device: "mobile" },
+      { src: shot("fire_stopping_m2"), alt: "Fire Stopping mobile — services", device: "mobile" },
+      { src: shot("fire_stopping_m3"), alt: "Fire Stopping mobile — representative projects", device: "mobile" },
+    ],
   },
   { 
     slug: "top-steel-center", 
     name: "Top Steel Center", 
     location: "Iasi, RO", 
     image: topSteelImg,
-    description: "Industrial steel supply company website showcasing their product range and manufacturing capabilities.",
+    description: "Website for a rebar processing factory, presenting its robotised production, products and services, with quick quote requests.",
     services: ["Web Design", "Development", "Branding"],
     year: "2023",
-    url: "https://topsteel.ro/"
+    url: "https://topsteel.ro/",
+    challenge:
+      "Top Steel Center runs a rebar processing factory and needed to show contractors what its modern, robotised production can do — and make requesting a quote simple.",
+    approach:
+      "An industrial design with strong photography of the factory, presenting rebar processing, pile reinforcement cages, cutting and drilling services and the product range. Clear quote request calls to action and a sticky contact bar on mobile keep the path to an offer short.",
+    gallery: [
+      { src: shot("top_steel_center_d1"), alt: "Top Steel Center desktop — about the factory and products", device: "desktop" },
+      { src: shot("top_steel_center_d2"), alt: "Top Steel Center desktop — rebar processing content", device: "desktop" },
+      { src: shot("top_steel_center_m1"), alt: "Top Steel Center mobile — hero slider", device: "mobile" },
+      { src: shot("top_steel_center_m2"), alt: "Top Steel Center mobile — about the factory", device: "mobile" },
+      { src: shot("top_steel_center_m3"), alt: "Top Steel Center mobile — equipment and quote request", device: "mobile" },
+    ],
   },
   { 
     slug: "magnitude-dance", 
@@ -160,17 +267,39 @@ export const projectsData: Project[] = [
     description: "Website for a Latin dance school and community in Iași (salsa, bachata, kizomba), with today's class schedule, active enrollments and WhatsApp contact.",
     services: ["Web Design", "Development"],
     year: "2024",
-    url: "https://magnitudedance.ro/"
+    url: "https://magnitudedance.ro/",
+    challenge:
+      "Magnitude Dance is a Latin dance school and community in Iași, and its students needed one place to check today's classes, upcoming parties and prices — and new dancers needed an easy way to sign up.",
+    approach:
+      "A vibrant purple design with a hero that shows today's classes by room and time, upcoming events and parties, and course cards for salsa, bachata, kizomba, wedding dance and more. Membership and pricing cards have a 'reserve your spot' button that opens WhatsApp, and a floating WhatsApp button stays on every screen.",
+    gallery: [
+      { src: shot("magnitude_dance_d1"), alt: "Magnitude Dance desktop — dance courses", device: "desktop" },
+      { src: shot("magnitude_dance_d2"), alt: "Magnitude Dance desktop — memberships and prices", device: "desktop" },
+      { src: shot("magnitude_dance_m1"), alt: "Magnitude Dance mobile — hero with today's classes", device: "mobile" },
+      { src: shot("magnitude_dance_m2"), alt: "Magnitude Dance mobile — courses", device: "mobile" },
+      { src: shot("magnitude_dance_m3"), alt: "Magnitude Dance mobile — memberships and prices", device: "mobile" },
+    ],
   },
   { 
     slug: "o-mana-pentru-tine", 
     name: "O Mana Pentru Tine", 
     location: "Iasi, RO", 
     image: oManaImg,
-    description: "Non-profit organization website dedicated to community support and charitable initiatives in Romania.",
+    description: "Website for an association supporting disadvantaged children, built to drive donations and tax redirection.",
     services: ["Web Design", "Development", "Branding"],
     year: "2023",
-    url: "https://omanapentrutine.ro/"
+    url: "https://omanapentrutine.ro/",
+    challenge:
+      "The 'O Mână pentru Tine' association supports children from disadvantaged communities and needed a website that encourages donations and the redirection of income and profit tax.",
+    approach:
+      "A bright pink-and-navy design with a strong donate call to action and the association's IBAN always visible at the top. It explains who they are and their activity, shows how people and companies can help at no cost by redirecting 3.5% of income tax or 20% of profit tax, and includes a form for doing so. A sticky contact bar makes it easy to call, email or message.",
+    gallery: [
+      { src: shot("o_mana_pentru_tine_d1"), alt: "O Mana Pentru Tine desktop — about the association and how to help", device: "desktop" },
+      { src: shot("o_mana_pentru_tine_d2"), alt: "O Mana Pentru Tine desktop — why support the cause", device: "desktop" },
+      { src: shot("o_mana_pentru_tine_m1"), alt: "O Mana Pentru Tine mobile — hero with donate call to action", device: "mobile" },
+      { src: shot("o_mana_pentru_tine_m2"), alt: "O Mana Pentru Tine mobile — how you can help", device: "mobile" },
+      { src: shot("o_mana_pentru_tine_m3"), alt: "O Mana Pentru Tine mobile — why support the cause", device: "mobile" },
+    ],
   },
   { 
     slug: "one-star", 
@@ -180,37 +309,81 @@ export const projectsData: Project[] = [
     description: "Online fashion store for evening dresses, outfits, suits and shoes, with collections, wishlist and WhatsApp support.",
     services: ["Web Design", "E-commerce", "Development"],
     year: "2024",
-    url: "https://one-star.ro/"
+    url: "https://onestar.ro/",
+    challenge:
+      "One Star sells evening dresses and occasion outfits online, so the shop had to feel elegant while making it fast to browse by occasion and pick the right size.",
+    approach:
+      "A dark, elegant storefront with an editorial serif headline, shopping by category (civil wedding, evening, long, midi and more) and featured products that show available sizes and prices right on the card. Secure payment, free shipping over 900 lei and WhatsApp support are highlighted up front, with a wishlist and account on every page.",
+    gallery: [
+      { src: shot("one_star_d1"), alt: "One Star desktop — shop by category", device: "desktop" },
+      { src: shot("one_star_d2"), alt: "One Star desktop — featured products with sizes", device: "desktop" },
+      { src: shot("one_star_m1"), alt: "One Star mobile — hero with new collection", device: "mobile" },
+      { src: shot("one_star_m2"), alt: "One Star mobile — shop by category", device: "mobile" },
+      { src: shot("one_star_m3"), alt: "One Star mobile — featured products", device: "mobile" },
+    ],
   },
   { 
     slug: "prima-construct", 
     name: "Prima Construct", 
     location: "Iasi, RO", 
     image: primaImg,
-    description: "Construction company website highlighting their building projects, services, and expertise in the construction industry.",
+    description: "Website for a construction company building civil, industrial and agricultural buildings since 2002, with services and portfolio.",
     services: ["Web Design", "Development", "SEO"],
     year: "2023",
-    url: "https://primaconstruct.ro/"
+    url: "https://primaconstruct.ro/",
+    challenge:
+      "Prima Construct has built civil, industrial and agricultural buildings since 2002 and needed a website that presents its full range of services and its experience to private and public clients.",
+    approach:
+      "A clean navy design that walks through the company's complete service — from design and permits to consulting, execution, testing and turnkey handover — with a portfolio grouped by building type and location, EU-funded projects, careers and a 'why choose us' section.",
+    gallery: [
+      { src: shot("prima_construct_d1"), alt: "Prima Construct desktop — complete solutions, from design to handover", device: "desktop" },
+      { src: shot("prima_construct_d2"), alt: "Prima Construct desktop — why choose Prima Construct", device: "desktop" },
+      { src: shot("prima_construct_m1"), alt: "Prima Construct mobile — hero with quote call to action", device: "mobile" },
+      { src: shot("prima_construct_m2"), alt: "Prima Construct mobile — service steps", device: "mobile" },
+      { src: shot("prima_construct_m3"), alt: "Prima Construct mobile — why choose Prima Construct", device: "mobile" },
+    ],
   },
   { 
     slug: "reload-media", 
     name: "Reload Media", 
     location: "Timisoara, RO", 
     image: reloadImg,
-    description: "Digital media agency website showcasing their creative services, portfolio, and media production capabilities.",
+    description: "Website for a marketing agency in Timișoara offering photo and video, 360° tours and social media management, with a video portfolio.",
     services: ["Web Design", "Development", "Branding"],
     year: "2024",
-    url: "https://reload.ro/"
+    url: "https://reload.ro/",
+    challenge:
+      "Reload is a marketing agency in Timișoara offering photo and video, 360° tours and social media management, and its website had to show the work, not just describe it.",
+    approach:
+      "A dark, energetic design with the brand's red accents, presenting the three core services, a three-step process (design, build, promote) and a video portfolio of client work. It also covers the industries they work with, an FAQ and contact, with a sticky contact bar on mobile.",
+    gallery: [
+      { src: shot("reload_media_d1"), alt: "Reload Media desktop — process: design, build, promote", device: "desktop" },
+      { src: shot("reload_media_d2"), alt: "Reload Media desktop — video portfolio", device: "desktop" },
+      { src: shot("reload_media_m1"), alt: "Reload Media mobile — services", device: "mobile" },
+      { src: shot("reload_media_m2"), alt: "Reload Media mobile — video portfolio", device: "mobile" },
+    ],
   },
   { 
     slug: "tazu-dance", 
     name: "Tazu Dance", 
     location: "Iasi, RO", 
     image: tazuDanceImg,
-    description: "Dance school website featuring class offerings, performance schedules, and student registration portal.",
+    description: "Website for a dance school in Iași, with choreographers, dance studios, membership prices, schedule and online enrolment.",
     services: ["Web Design", "Development"],
     year: "2023",
-    url: "https://tazudance.ro/"
+    url: "https://tazudance.ro/",
+    challenge:
+      "Tazu Dance is a dance school in Iași for a young, trend-driven audience, so its website had to feel as energetic as its classes and make enrolling quick.",
+    approach:
+      "A bold black design with purple gradients, a video hero and an 'Enrol' button always in the header. It presents why to choose Tazu Dance, the choreographers, the dance studios with their sizes, membership prices, the schedule, reviews and a gallery.",
+    gallery: [
+      { src: shot("tazu_dance_d1"), alt: "Tazu Dance desktop — why Tazu Dance", device: "desktop" },
+      { src: shot("tazu_dance_d2"), alt: "Tazu Dance desktop — dance studios", device: "desktop" },
+      { src: shot("tazu_dance_d3"), alt: "Tazu Dance desktop — memberships", device: "desktop" },
+      { src: shot("tazu_dance_m1"), alt: "Tazu Dance mobile — hero with video background", device: "mobile" },
+      { src: shot("tazu_dance_m2"), alt: "Tazu Dance mobile — why Tazu Dance", device: "mobile" },
+      { src: shot("tazu_dance_m3"), alt: "Tazu Dance mobile — memberships", device: "mobile" },
+    ],
   },
 ];
 
