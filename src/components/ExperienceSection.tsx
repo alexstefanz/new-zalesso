@@ -44,6 +44,7 @@ const ExperienceSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
+            className="max-md:text-center"
           >
             <div className="inline-flex items-center gap-2 mb-5 sm:mb-6 px-3 py-1 rounded-full border border-white/10 bg-card/40">
               <span className="w-1.5 h-1.5 rounded-full gradient-bg" />
@@ -61,7 +62,7 @@ const ExperienceSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="flex flex-col justify-end lg:pt-4"
+            className="flex flex-col justify-end lg:pt-4 max-md:items-center max-md:text-center"
           >
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
               Over the past 9+ years, I've had the opportunity to work on a wide
@@ -70,7 +71,7 @@ const ExperienceSection = () => {
             </p>
             <a
               href="#contact"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-foreground underline underline-offset-4 decoration-white/30 hover:decoration-foreground transition-colors w-fit"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-foreground underline underline-offset-4 decoration-white/30 hover:decoration-foreground transition-colors w-fit max-md:w-full max-md:justify-center max-md:no-underline max-md:rounded-full max-md:border max-md:border-white/15 max-md:bg-white/5 max-md:py-3"
             >
               Book A Call
               <ArrowUpRight className="w-4 h-4" />

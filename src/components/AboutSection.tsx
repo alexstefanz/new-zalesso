@@ -42,7 +42,7 @@ const AboutSection = () => {
           {...reveal(0)}
           className="lg:col-span-4 h-full"
         >
-          <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8">
+          <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8 max-md:text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
               About Me
             </h2>
@@ -51,7 +51,7 @@ const AboutSection = () => {
             </p>
             <button
               onClick={scrollToContact}
-              className="self-start btn-glow rounded-full px-6 py-3 text-sm sm:text-base font-medium text-white transition-transform duration-300 hover:scale-[1.03]"
+              className="self-start max-md:self-stretch max-md:w-full btn-glow rounded-full px-6 py-3 text-sm sm:text-base font-medium text-white transition-transform duration-300 hover:scale-[1.03]"
             >
               Book a consultation
             </button>
@@ -65,7 +65,7 @@ const AboutSection = () => {
             className="h-full"
           >
             <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between gap-6">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 max-md:justify-center">
                 <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center">
                   <TrendingUp className="w-5 h-5 text-primary-foreground" strokeWidth={1.5} />
                 </div>
@@ -75,7 +75,7 @@ const AboutSection = () => {
               </div>
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 {stats.map((stat) => (
-                  <div key={stat.label} className="flex flex-col">
+                  <div key={stat.label} className="flex flex-col max-md:items-center max-md:text-center">
                     <span className="text-3xl sm:text-4xl lg:text-5xl font-bold gradient-text">
                       {stat.value}
                     </span>
@@ -94,7 +94,7 @@ const AboutSection = () => {
           {...reveal(0.35)}
           className="lg:col-span-4 h-full"
         >
-          <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8">
+          <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8 max-md:text-center">
             <h3 className="text-2xl sm:text-3xl font-bold gradient-text">
               9+ years of experience
             </h3>

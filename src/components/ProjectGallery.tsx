@@ -54,7 +54,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
       <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-16">
         {desktopShots.length > 0 && (
           <div>
-            <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6">Desktop</h2>
+            <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6 max-md:text-center">Desktop</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {desktopShots.map((g, i) => (
                 <motion.figure
@@ -92,7 +92,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
 
         {mobileShots.length > 0 && (
           <div>
-            <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6">Mobile</h2>
+            <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6 max-md:text-center">Mobile</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
               {mobileShots.map((g, i) => (
                 <motion.figure

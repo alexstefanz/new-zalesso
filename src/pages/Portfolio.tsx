@@ -44,6 +44,7 @@ const Portfolio = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
+              className="max-md:text-center"
             >
               <p className="inline-block text-[11px] tracking-[0.2em] uppercase text-muted-foreground border border-white/10 bg-white/5 rounded-full px-3 py-1 mb-6">
                 Portfolio
@@ -51,7 +52,7 @@ const Portfolio = () => {
               <h1 className="text-4xl md:text-6xl font-bold mb-5">
                 Selected <span className="gradient-text">Projects</span>
               </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl">
+              <p className="text-lg text-muted-foreground max-w-2xl max-md:mx-auto">
                 A collection of websites, e-commerce stores and brand identities crafted for
                 clients across Europe. Click any project to see the full case.
               </p>

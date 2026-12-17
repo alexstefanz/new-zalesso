@@ -512,6 +512,7 @@ const ProjectPage = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            className="max-md:text-center"
           >
             <p className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
               Case study
@@ -519,7 +520,7 @@ const ProjectPage = () => {
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
               <span className="gradient-text">{project.name}</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl">
+            <p className="text-xl text-muted-foreground max-w-2xl max-md:mx-auto">
               {project.description}
             </p>
             {project.url && (
@@ -527,7 +528,7 @@ const ProjectPage = () => {
                 href={project.url}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-foreground glass border border-white/15 hover:border-white/30 hover:bg-white/10 transition-all duration-300"
+                className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-foreground max-md:w-full max-md:justify-center glass border border-white/15 hover:border-white/30 hover:bg-white/10 transition-all duration-300"
               >
                 Visit live website
                 <ExternalLink size={15} />
@@ -627,7 +628,7 @@ const ProjectPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.7, delay: i * 0.1 }}
-                  className="rounded-2xl border border-white/10 bg-card/40 p-6 md:p-8"
+                  className="rounded-2xl border border-white/10 bg-card/40 p-6 md:p-8 max-md:text-center"
                 >
                   <p className="text-xs tracking-widest uppercase text-primary mb-3">0{i + 1}</p>
                   <h2 className="text-xl md:text-2xl font-semibold mb-3">{block.title}</h2>
@@ -672,19 +673,19 @@ const ProjectPage = () => {
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
                 Websites, e-commerce and AI automations for small businesses. Tell me what you need and I'll get back to you quickly.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-sm:items-stretch">
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#25D366] hover:brightness-110 transition"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white max-sm:w-full max-sm:justify-center bg-[#25D366] hover:brightness-110 transition"
                 >
                   <MessageCircle size={18} />
                   Chat on WhatsApp
                 </a>
                 <Link
                   to="/#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-foreground glass border border-white/15 hover:border-white/30 hover:bg-white/10 transition"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-foreground max-sm:w-full max-sm:justify-center glass border border-white/15 hover:border-white/30 hover:bg-white/10 transition"
                 >
                   Send a message
                   <ArrowRight size={16} />
