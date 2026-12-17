@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink, MessageCircle, Quote } from "lucide-react";
 import { WHATSAPP_URL } from "@/components/Navbar";
+import ProjectGallery from "@/components/ProjectGallery";
 
 import fireStoppingImg from "@/assets/portfolio/fire_stopping.webp";
 import lacimpoesuImg from "@/assets/portfolio/lacimpoesu.webp";
@@ -28,7 +29,7 @@ import venvenMLineupImg from "@/assets/portfolio/venven_m_lineup.webp";
 import venvenMPassesImg from "@/assets/portfolio/venven_m_passes.webp";
 import venvenMFaqImg from "@/assets/portfolio/venven_m_faq.webp";
 
-const shots = import.meta.glob("../assets/portfolio/*_[dm][0-9].webp", { eager: true, import: "default" }) as Record<string, string>;
+const shots = import.meta.glob("../assets/portfolio/*_[dmxy][0-9].webp", { eager: true, import: "default" }) as Record<string, string>;
 const shot = (name: string) => shots[`../assets/portfolio/${name}.webp`];
 
 type Project = {
@@ -64,12 +65,14 @@ export const projectsData: Project[] = [
     approach:
       "A premium dark-and-gold storefront built around seasonal collections (Gold, Black, Silver and more), a budget filter and recommended Christmas baskets with VAT-exclusive B2B pricing and discounts. Corporate buyers get a dedicated Business Portal and a personalisation section (logo, card, packaging), while a gift finder helps anyone choose by recipient, budget and alcohol preference. On mobile, a bottom navigation bar keeps the shop, search and cart one tap away.",
     gallery: [
+      { src: shot("gourmet_gift_x1"), alt: "Gourmet Gift desktop — hero with Christmas collection", device: "desktop" },
       { src: shot("gourmet_gift_d1"), alt: "Gourmet Gift desktop — gift collections", device: "desktop" },
       { src: shot("gourmet_gift_d2"), alt: "Gourmet Gift desktop — recommended Christmas gift baskets", device: "desktop" },
       { src: shot("gourmet_gift_d3"), alt: "Gourmet Gift desktop — corporate personalisation and gift finder", device: "desktop" },
       { src: shot("gourmet_gift_m1"), alt: "Gourmet Gift mobile — hero", device: "mobile" },
       { src: shot("gourmet_gift_m2"), alt: "Gourmet Gift mobile — collections", device: "mobile" },
       { src: shot("gourmet_gift_m3"), alt: "Gourmet Gift mobile — recommended baskets", device: "mobile" },
+      { src: shot("gourmet_gift_y1"), alt: "Gourmet Gift mobile — gifts by budget", device: "mobile" },
     ],
   },
   {
@@ -85,11 +88,14 @@ export const projectsData: Project[] = [
     approach:
       "A marketplace web app with search, verified listings and a clear six-step rental flow tracked in each user's dashboard. Identity verification and 3D Secure payments run through Stripe, a digital handover report with photos documents the condition of every item, and built-in chat keeps the conversation on the platform. The mobile layout uses an app-style bottom bar with a central button for adding a listing.",
     gallery: [
+      { src: shot("rentli_x1"), alt: "Rentli desktop — hero with search and trust badges", device: "desktop" },
       { src: shot("rentli_d1"), alt: "Rentli desktop — popular rentals", device: "desktop" },
       { src: shot("rentli_d2"), alt: "Rentli desktop — how a rental works", device: "desktop" },
+      { src: shot("rentli_x2"), alt: "Rentli desktop — why users choose Rentli", device: "desktop" },
       { src: shot("rentli_m1"), alt: "Rentli mobile — hero and search", device: "mobile" },
       { src: shot("rentli_m2"), alt: "Rentli mobile — popular rentals", device: "mobile" },
       { src: shot("rentli_m3"), alt: "Rentli mobile — six-step rental flow", device: "mobile" },
+      { src: shot("rentli_y1"), alt: "Rentli mobile — protected payments", device: "mobile" },
     ],
   },
   {
@@ -105,6 +111,7 @@ export const projectsData: Project[] = [
     approach:
       "A bold, illustration-led design built on the festival's warm red identity and a bilingual EN/RO structure. The site includes a filterable lineup (international, national and DJs) with profiles for 25+ artists, ticket passes with early-bird pricing, a festival schedule, last year's aftermovie, an FAQ and a partners section — all mobile-first, with accounts and a built-in cart for buying passes online.",
     gallery: [
+      { src: shot("venven_festival_x1"), alt: "VenVen Festival desktop — hero", device: "desktop" },
       { src: venvenLineupImg, alt: "VenVen desktop — filterable artist lineup", device: "desktop" },
       { src: venvenPassesImg, alt: "VenVen desktop — festival passes with early-bird pricing", device: "desktop" },
       { src: venvenFaqImg, alt: "VenVen desktop — FAQ, organisers and partners", device: "desktop" },
@@ -127,12 +134,14 @@ export const projectsData: Project[] = [
     approach:
       "A classic dark-green and gold design with dedicated sections for criminal, commercial, civil, family, labour and contravention law. Key figures (years of practice, cases handled, clients, success rate) and a 'why choose us' section build credibility, followed by professional affiliations, an FAQ and consultation calls to action, with a WhatsApp button always within reach.",
     gallery: [
+      { src: shot("silviu_gatu_x1"), alt: "Avocat Silviu Gațu desktop — hero", device: "desktop" },
       { src: shot("silviu_gatu_d1"), alt: "Avocat Silviu Gațu desktop — practice areas", device: "desktop" },
       { src: shot("silviu_gatu_d2"), alt: "Avocat Silviu Gațu desktop — track record and consultation call to action", device: "desktop" },
       { src: shot("silviu_gatu_d3"), alt: "Avocat Silviu Gațu desktop — why choose the firm and affiliations", device: "desktop" },
       { src: shot("silviu_gatu_m1"), alt: "Avocat Silviu Gațu mobile — hero", device: "mobile" },
       { src: shot("silviu_gatu_m2"), alt: "Avocat Silviu Gațu mobile — practice areas", device: "mobile" },
       { src: shot("silviu_gatu_m3"), alt: "Avocat Silviu Gațu mobile — why choose the firm", device: "mobile" },
+      { src: shot("silviu_gatu_y1"), alt: "Avocat Silviu Gațu mobile — consultation form and FAQ", device: "mobile" },
     ],
   },
   {
@@ -148,11 +157,14 @@ export const projectsData: Project[] = [
     approach:
       "A navy-and-gold site presenting each practice area — including tax and contravention law — with its main services, plus a section on remote legal assistance for Iași, Neamț, Suceava, Vaslui and Botoșani. It also covers his approach, fees, a blog and an FAQ, with a contact form, map and sticky contact buttons on mobile.",
     gallery: [
+      { src: shot("alex_diaconu_x1"), alt: "Avocat Alex Diaconu desktop — hero", device: "desktop" },
       { src: shot("alex_diaconu_d1"), alt: "Avocat Alex Diaconu desktop — practice areas", device: "desktop" },
       { src: shot("alex_diaconu_d2"), alt: "Avocat Alex Diaconu desktop — approach and remote legal assistance", device: "desktop" },
+      { src: shot("alex_diaconu_x2"), alt: "Avocat Alex Diaconu desktop — strategy and remote legal assistance", device: "desktop" },
       { src: shot("alex_diaconu_m1"), alt: "Avocat Alex Diaconu mobile — hero", device: "mobile" },
       { src: shot("alex_diaconu_m2"), alt: "Avocat Alex Diaconu mobile — practice areas", device: "mobile" },
       { src: shot("alex_diaconu_m3"), alt: "Avocat Alex Diaconu mobile — remote legal assistance", device: "mobile" },
+      { src: shot("alex_diaconu_y1"), alt: "Avocat Alex Diaconu mobile — our strategy", device: "mobile" },
     ],
   },
   {
@@ -168,11 +180,14 @@ export const projectsData: Project[] = [
     approach:
       "A clean, editorial layout covering practice areas (criminal, civil, labour, real estate, commercial, and consulting for companies and NGOs), a dedicated corporate consulting section, the team and media appearances. A simple four-step 'how we work together' section explains the process from the first consultation onward.",
     gallery: [
+      { src: shot("liviu_bran_x1"), alt: "Liviu Bran desktop — hero and introduction", device: "desktop" },
       { src: shot("liviu_bran_d1"), alt: "Liviu Bran desktop — practice areas", device: "desktop" },
       { src: shot("liviu_bran_d2"), alt: "Liviu Bran desktop — how we work, in 4 steps", device: "desktop" },
+      { src: shot("liviu_bran_x2"), alt: "Liviu Bran desktop — contact form", device: "desktop" },
       { src: shot("liviu_bran_m1"), alt: "Liviu Bran mobile — hero", device: "mobile" },
       { src: shot("liviu_bran_m2"), alt: "Liviu Bran mobile — practice areas", device: "mobile" },
       { src: shot("liviu_bran_m3"), alt: "Liviu Bran mobile — how we work", device: "mobile" },
+      { src: shot("liviu_bran_y1"), alt: "Liviu Bran mobile — why choose the firm", device: "mobile" },
     ],
   },
   { 
@@ -189,11 +204,14 @@ export const projectsData: Project[] = [
     approach:
       "A distinctive design with large outline display typography and warm colours, organising the content for both audiences. The site includes topic pages, a newsletter signup and contact information, and stays fully readable on mobile.",
     gallery: [
+      { src: shot("lgbt_sundhed_x1"), alt: "LGBT Sundhed desktop — home with the two audiences", device: "desktop" },
       { src: shot("lgbt_sundhed_d1"), alt: "LGBT Sundhed desktop — about section with outline display type", device: "desktop" },
       { src: shot("lgbt_sundhed_d2"), alt: "LGBT Sundhed desktop — newsletter and questions", device: "desktop" },
+      { src: shot("lgbt_sundhed_x2"), alt: "LGBT Sundhed desktop — questions and contact", device: "desktop" },
       { src: shot("lgbt_sundhed_m1"), alt: "LGBT Sundhed mobile — home with the two audiences", device: "mobile" },
       { src: shot("lgbt_sundhed_m2"), alt: "LGBT Sundhed mobile — about", device: "mobile" },
       { src: shot("lgbt_sundhed_m3"), alt: "LGBT Sundhed mobile — newsletter and contact", device: "mobile" },
+      { src: shot("lgbt_sundhed_y1"), alt: "LGBT Sundhed mobile — contact and partners", device: "mobile" },
     ],
   },
   { 
@@ -210,11 +228,14 @@ export const projectsData: Project[] = [
     approach:
       "A warm, rustic design with an online shop and cart for its beef, sheep, pork and fish products, a product grid by category, and Christmas packages (250, 300 and 500 lei) ordered directly via WhatsApp. Sections for the shops, restaurants and farm complete the story, and a sticky contact bar on mobile makes ordering by phone or WhatsApp easy.",
     gallery: [
+      { src: shot("la_cimpoesu_x1"), alt: "La Cimpoesu desktop — christmas packages hero", device: "desktop" },
       { src: shot("la_cimpoesu_d1"), alt: "La Cimpoesu desktop — traditional products", device: "desktop" },
       { src: shot("la_cimpoesu_d2"), alt: "La Cimpoesu desktop — shops and restaurants", device: "desktop" },
+      { src: shot("la_cimpoesu_x2"), alt: "La Cimpoesu desktop — the farm principles and locations", device: "desktop" },
       { src: shot("la_cimpoesu_m1"), alt: "La Cimpoesu mobile — christmas packages", device: "mobile" },
       { src: shot("la_cimpoesu_m2"), alt: "La Cimpoesu mobile — products", device: "mobile" },
       { src: shot("la_cimpoesu_m3"), alt: "La Cimpoesu mobile — shops and restaurants", device: "mobile" },
+      { src: shot("la_cimpoesu_y1"), alt: "La Cimpoesu mobile — farm principles", device: "mobile" },
     ],
   },
   { 
@@ -231,11 +252,14 @@ export const projectsData: Project[] = [
     approach:
       "A bilingual RO/EN site that groups fire protection and anticorrosion services in a tabbed layout — from consulting and materials to passive fire protection and smoke ducts — next to representative projects with their locations, such as ANAF Brașov, Palas Campus, Leroy Merlin and Galleria Mall Stara Zagora. A portfolio and careers section round it out.",
     gallery: [
+      { src: shot("fire_stopping_x1"), alt: "Fire Stopping desktop — hero and service shortcuts", device: "desktop" },
       { src: shot("fire_stopping_d1"), alt: "Fire Stopping desktop — fire protection services", device: "desktop" },
       { src: shot("fire_stopping_d2"), alt: "Fire Stopping desktop — representative projects", device: "desktop" },
+      { src: shot("fire_stopping_x2"), alt: "Fire Stopping desktop — three steps and certified materials", device: "desktop" },
       { src: shot("fire_stopping_m1"), alt: "Fire Stopping mobile — hero", device: "mobile" },
       { src: shot("fire_stopping_m2"), alt: "Fire Stopping mobile — services", device: "mobile" },
       { src: shot("fire_stopping_m3"), alt: "Fire Stopping mobile — representative projects", device: "mobile" },
+      { src: shot("fire_stopping_y1"), alt: "Fire Stopping mobile — three simple steps", device: "mobile" },
     ],
   },
   { 
@@ -252,11 +276,14 @@ export const projectsData: Project[] = [
     approach:
       "An industrial design with strong photography of the factory, presenting rebar processing, pile reinforcement cages, cutting and drilling services and the product range. Clear quote request calls to action and a sticky contact bar on mobile keep the path to an offer short.",
     gallery: [
+      { src: shot("top_steel_center_x1"), alt: "Top Steel Center desktop — hero slider and quote call to action", device: "desktop" },
       { src: shot("top_steel_center_d1"), alt: "Top Steel Center desktop — about the factory and products", device: "desktop" },
       { src: shot("top_steel_center_d2"), alt: "Top Steel Center desktop — rebar processing content", device: "desktop" },
+      { src: shot("top_steel_center_x2"), alt: "Top Steel Center desktop — advantages of factory processing", device: "desktop" },
       { src: shot("top_steel_center_m1"), alt: "Top Steel Center mobile — hero slider", device: "mobile" },
       { src: shot("top_steel_center_m2"), alt: "Top Steel Center mobile — about the factory", device: "mobile" },
       { src: shot("top_steel_center_m3"), alt: "Top Steel Center mobile — equipment and quote request", device: "mobile" },
+      { src: shot("top_steel_center_y1"), alt: "Top Steel Center mobile — advantages of factory processing", device: "mobile" },
     ],
   },
   { 
@@ -273,11 +300,14 @@ export const projectsData: Project[] = [
     approach:
       "A vibrant purple design with a hero that shows today's classes by room and time, upcoming events and parties, and course cards for salsa, bachata, kizomba, wedding dance and more. Membership and pricing cards have a 'reserve your spot' button that opens WhatsApp, and a floating WhatsApp button stays on every screen.",
     gallery: [
+      { src: shot("magnitude_dance_x1"), alt: "Magnitude Dance desktop — hero with today's classes and events", device: "desktop" },
       { src: shot("magnitude_dance_d1"), alt: "Magnitude Dance desktop — dance courses", device: "desktop" },
       { src: shot("magnitude_dance_d2"), alt: "Magnitude Dance desktop — memberships and prices", device: "desktop" },
+      { src: shot("magnitude_dance_x2"), alt: "Magnitude Dance desktop — why Magnitude", device: "desktop" },
       { src: shot("magnitude_dance_m1"), alt: "Magnitude Dance mobile — hero with today's classes", device: "mobile" },
       { src: shot("magnitude_dance_m2"), alt: "Magnitude Dance mobile — courses", device: "mobile" },
       { src: shot("magnitude_dance_m3"), alt: "Magnitude Dance mobile — memberships and prices", device: "mobile" },
+      { src: shot("magnitude_dance_y1"), alt: "Magnitude Dance mobile — upcoming events", device: "mobile" },
     ],
   },
   { 
@@ -294,11 +324,14 @@ export const projectsData: Project[] = [
     approach:
       "A bright pink-and-navy design with a strong donate call to action and the association's IBAN always visible at the top. It explains who they are and their activity, shows how people and companies can help at no cost by redirecting 3.5% of income tax or 20% of profit tax, and includes a form for doing so. A sticky contact bar makes it easy to call, email or message.",
     gallery: [
+      { src: shot("o_mana_pentru_tine_x1"), alt: "O Mana Pentru Tine desktop — hero with donate call to action", device: "desktop" },
       { src: shot("o_mana_pentru_tine_d1"), alt: "O Mana Pentru Tine desktop — about the association and how to help", device: "desktop" },
       { src: shot("o_mana_pentru_tine_d2"), alt: "O Mana Pentru Tine desktop — why support the cause", device: "desktop" },
+      { src: shot("o_mana_pentru_tine_x2"), alt: "O Mana Pentru Tine desktop — how to get involved and contact", device: "desktop" },
       { src: shot("o_mana_pentru_tine_m1"), alt: "O Mana Pentru Tine mobile — hero with donate call to action", device: "mobile" },
       { src: shot("o_mana_pentru_tine_m2"), alt: "O Mana Pentru Tine mobile — how you can help", device: "mobile" },
       { src: shot("o_mana_pentru_tine_m3"), alt: "O Mana Pentru Tine mobile — why support the cause", device: "mobile" },
+      { src: shot("o_mana_pentru_tine_y1"), alt: "O Mana Pentru Tine mobile — how to get involved", device: "mobile" },
     ],
   },
   { 
@@ -315,11 +348,14 @@ export const projectsData: Project[] = [
     approach:
       "A dark, elegant storefront with an editorial serif headline, shopping by category (civil wedding, evening, long, midi and more) and featured products that show available sizes and prices right on the card. Secure payment, free shipping over 900 lei and WhatsApp support are highlighted up front, with a wishlist and account on every page.",
     gallery: [
+      { src: shot("one_star_x1"), alt: "One Star desktop — hero with new collection", device: "desktop" },
       { src: shot("one_star_d1"), alt: "One Star desktop — shop by category", device: "desktop" },
       { src: shot("one_star_d2"), alt: "One Star desktop — featured products with sizes", device: "desktop" },
+      { src: shot("one_star_x2"), alt: "One Star desktop — shop by size and footer", device: "desktop" },
       { src: shot("one_star_m1"), alt: "One Star mobile — hero with new collection", device: "mobile" },
       { src: shot("one_star_m2"), alt: "One Star mobile — shop by category", device: "mobile" },
       { src: shot("one_star_m3"), alt: "One Star mobile — featured products", device: "mobile" },
+      { src: shot("one_star_y1"), alt: "One Star mobile — shop by size", device: "mobile" },
     ],
   },
   { 
@@ -336,11 +372,14 @@ export const projectsData: Project[] = [
     approach:
       "A clean navy design that walks through the company's complete service — from design and permits to consulting, execution, testing and turnkey handover — with a portfolio grouped by building type and location, EU-funded projects, careers and a 'why choose us' section.",
     gallery: [
+      { src: shot("prima_construct_x1"), alt: "Prima Construct desktop — hero with quote call to action", device: "desktop" },
       { src: shot("prima_construct_d1"), alt: "Prima Construct desktop — complete solutions, from design to handover", device: "desktop" },
       { src: shot("prima_construct_d2"), alt: "Prima Construct desktop — why choose Prima Construct", device: "desktop" },
+      { src: shot("prima_construct_x2"), alt: "Prima Construct desktop — partners", device: "desktop" },
       { src: shot("prima_construct_m1"), alt: "Prima Construct mobile — hero with quote call to action", device: "mobile" },
       { src: shot("prima_construct_m2"), alt: "Prima Construct mobile — service steps", device: "mobile" },
       { src: shot("prima_construct_m3"), alt: "Prima Construct mobile — why choose Prima Construct", device: "mobile" },
+      { src: shot("prima_construct_y1"), alt: "Prima Construct mobile — partners", device: "mobile" },
     ],
   },
   { 
@@ -357,10 +396,14 @@ export const projectsData: Project[] = [
     approach:
       "A dark, energetic design with the brand's red accents, presenting the three core services, a three-step process (design, build, promote) and a video portfolio of client work. It also covers the industries they work with, an FAQ and contact, with a sticky contact bar on mobile.",
     gallery: [
+      { src: shot("reload_media_x1"), alt: "Reload Media desktop — hero and services", device: "desktop" },
       { src: shot("reload_media_d1"), alt: "Reload Media desktop — process: design, build, promote", device: "desktop" },
       { src: shot("reload_media_d2"), alt: "Reload Media desktop — video portfolio", device: "desktop" },
+      { src: shot("reload_media_x2"), alt: "Reload Media desktop — contact form", device: "desktop" },
       { src: shot("reload_media_m1"), alt: "Reload Media mobile — services", device: "mobile" },
       { src: shot("reload_media_m2"), alt: "Reload Media mobile — video portfolio", device: "mobile" },
+      { src: shot("reload_media_y1"), alt: "Reload Media mobile — fAQ", device: "mobile" },
+      { src: shot("reload_media_y2"), alt: "Reload Media mobile — industries they work with", device: "mobile" },
     ],
   },
   { 
@@ -377,12 +420,14 @@ export const projectsData: Project[] = [
     approach:
       "A bold black design with purple gradients, a video hero and an 'Enrol' button always in the header. It presents why to choose Tazu Dance, the choreographers, the dance studios with their sizes, membership prices, the schedule, reviews and a gallery.",
     gallery: [
+      { src: shot("tazu_dance_x1"), alt: "Tazu Dance desktop — video hero", device: "desktop" },
       { src: shot("tazu_dance_d1"), alt: "Tazu Dance desktop — why Tazu Dance", device: "desktop" },
       { src: shot("tazu_dance_d2"), alt: "Tazu Dance desktop — dance studios", device: "desktop" },
       { src: shot("tazu_dance_d3"), alt: "Tazu Dance desktop — memberships", device: "desktop" },
       { src: shot("tazu_dance_m1"), alt: "Tazu Dance mobile — hero with video background", device: "mobile" },
       { src: shot("tazu_dance_m2"), alt: "Tazu Dance mobile — why Tazu Dance", device: "mobile" },
       { src: shot("tazu_dance_m3"), alt: "Tazu Dance mobile — memberships", device: "mobile" },
+      { src: shot("tazu_dance_y1"), alt: "Tazu Dance mobile — dance studios", device: "mobile" },
     ],
   },
 ];
@@ -595,59 +640,9 @@ const ProjectPage = () => {
       )}
 
       {/* Gallery */}
-      {project.gallery && project.gallery.length > 0 && (() => {
-        const desktopShots = project.gallery.filter((g) => g.device !== "mobile");
-        const mobileShots = project.gallery.filter((g) => g.device === "mobile");
-        return (
-          <section className="pb-20 md:pb-28">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-16">
-              {desktopShots.length > 0 && (
-                <div>
-                  <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6">Desktop</h2>
-                  <div className="space-y-8">
-                    {desktopShots.map((g) => (
-                      <motion.figure
-                        key={g.src}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-80px" }}
-                        transition={{ duration: 0.7 }}
-                        className="rounded-2xl overflow-hidden border border-white/10 bg-card shadow-2xl"
-                      >
-                        <div className="flex items-center gap-1.5 px-4 py-3 bg-white/5 border-b border-white/10" aria-hidden="true">
-                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                        </div>
-                        <img src={g.src} alt={g.alt} className="w-full h-auto block" loading="lazy" />
-                      </motion.figure>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {mobileShots.length > 0 && (
-                <div>
-                  <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6">Mobile</h2>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-                    {mobileShots.map((g, i) => (
-                      <motion.figure
-                        key={g.src}
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-60px" }}
-                        transition={{ duration: 0.6, delay: i * 0.08 }}
-                        className="rounded-[1.75rem] p-1.5 bg-gradient-to-b from-white/15 to-white/5 border border-white/10 shadow-2xl"
-                      >
-                        <img src={g.src} alt={g.alt} className="w-full h-auto block rounded-[1.4rem]" loading="lazy" />
-                      </motion.figure>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </section>
-        );
-      })()}
+      {project.gallery && project.gallery.length > 0 && (
+        <ProjectGallery gallery={project.gallery} name={project.name} />
+      )}
 
       {/* Testimonial */}
       {project.testimonial && (
