@@ -272,15 +272,15 @@ const ProjectPage = () => {
       <main>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="pt-32 pb-12 md:pt-40 md:pb-16">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 lg:gap-16 items-end">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
             <p className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
-              {project.location}
+              Case study
             </p>
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
               <span className="gradient-text">{project.name}</span>
@@ -300,6 +300,66 @@ const ProjectPage = () => {
               </a>
             )}
           </motion.div>
+
+          {/* Project facts */}
+          <motion.aside
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="rounded-2xl border border-white/10 bg-card/50 backdrop-blur-sm divide-y divide-white/10"
+            aria-label="Project details"
+          >
+            <div className="p-5 md:p-6">
+              <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">Services</h2>
+              <ul className="flex flex-wrap gap-2">
+                {project.services.map((service) => (
+                  <li
+                    key={service}
+                    className="px-3 py-1.5 rounded-full text-sm bg-white/5 border border-white/10 text-foreground"
+                  >
+                    {service}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {(project.year || project.location) && (
+              <div className="p-5 md:p-6 grid grid-cols-2 gap-4">
+                {project.year && (
+                  <div>
+                    <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">Year</h2>
+                    <p className="text-lg font-medium">{project.year}</p>
+                  </div>
+                )}
+                <div>
+                  <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">Location</h2>
+                  <p className="text-lg font-medium">{project.location}</p>
+                </div>
+              </div>
+            )}
+
+            {project.techStack && project.techStack.length > 0 && (
+              <div className="p-5 md:p-6">
+                <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">Built with</h2>
+                <p className="text-base">{project.techStack.join(" · ")}</p>
+              </div>
+            )}
+
+            {project.url && (
+              <div className="p-5 md:p-6">
+                <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">Website</h2>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-base hover:text-primary transition-colors"
+                >
+                  {project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  <ExternalLink size={14} />
+                </a>
+              </div>
+            )}
+          </motion.aside>
         </div>
       </section>
 
@@ -318,73 +378,6 @@ const ProjectPage = () => {
               className="w-full h-auto object-contain"
             />
           </motion.div>
-        </div>
-      </section>
-
-      {/* Project Details */}
-      <section className="pb-24 md:pb-32">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
-                Services
-              </h3>
-              <ul className="space-y-2">
-                {project.services.map((service) => (
-                  <li key={service} className="text-lg">
-                    {service}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {project.year && (
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-              >
-                <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
-                  Year
-                </h3>
-                <p className="text-lg">{project.year}</p>
-              </motion.div>
-            )}
-
-            {project.techStack && project.techStack.length > 0 && (
-              <div>
-                <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
-                  Built with
-                </h3>
-                <ul className="space-y-2">
-                  {project.techStack.map((t) => (
-                    <li key={t} className="text-lg">{t}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {project.url && (
-              <div>
-                <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
-                  Website
-                </h3>
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-lg hover:text-primary transition-colors"
-                >
-                  {project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                  <ExternalLink size={15} />
-                </a>
-              </div>
-            )}
-          </div>
         </div>
       </section>
 
