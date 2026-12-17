@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -11,6 +13,18 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
+  const { hash } = useLocation();
+
+  // Scroll to a section when arriving with a hash (e.g. /#contact from a project page)
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.slice(1);
+    const timers = [100, 600, 1200].map((ms) =>
+      window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: ms === 100 ? "auto" : "smooth", block: "start" }), ms)
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [hash]);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Helmet>

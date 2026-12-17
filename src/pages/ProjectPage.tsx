@@ -1,7 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, MessageCircle, Quote } from "lucide-react";
+import { WHATSAPP_URL } from "@/components/Navbar";
 
 import fireStoppingImg from "@/assets/portfolio/fire_stopping.webp";
 import lacimpoesuImg from "@/assets/portfolio/lacimpoesu.webp";
@@ -29,6 +30,13 @@ type Project = {
   services: string[];
   year?: string;
   url?: string;
+  /** Case study blocks — each one only shows when filled in */
+  challenge?: string;
+  approach?: string;
+  result?: string;
+  techStack?: string[];
+  gallery?: { src: string; alt: string }[];
+  testimonial?: { quote: string; author: string; role?: string };
 };
 
 export const projectsData: Project[] = [
@@ -58,6 +66,10 @@ export const projectsData: Project[] = [
     description: "Website for a four-day Latin dance festival in Iași, with lineup, ticket sales and bilingual EN/RO content.",
     services: ["Web Design", "Development", "Branding"],
     year: "2026",
+    challenge:
+      "VenVen needed one place to present a four-day Latin dance festival (22–26 October 2026, Agora Center Iași) to both Romanian and international dancers — and to sell passes online.",
+    approach:
+      "A bold, illustration-led design built on the festival's warm red identity, a bilingual EN/RO structure, clear “Get tickets” and “Full lineup” calls to action, and a mobile-first layout. Visitors can create an account and buy passes through the built-in cart.",
   },
   {
     slug: "silviu-gatu",
@@ -204,6 +216,14 @@ const ProjectPage = () => {
   }
 
   const canonical = `https://zalesso.ro/project/${project.slug}`;
+  const idx = projectsData.findIndex((p) => p.slug === project.slug);
+  const prev = projectsData[(idx - 1 + projectsData.length) % projectsData.length];
+  const next = projectsData[(idx + 1) % projectsData.length];
+  const caseBlocks = [
+    { title: "The challenge", text: project.challenge },
+    { title: "What I did", text: project.approach },
+    { title: "The result", text: project.result },
+  ].filter((b): b is { title: string; text: string } => Boolean(b.text));
   const metaDescription = project.description.length > 160
     ? `${project.description.slice(0, 157)}...`
     : project.description;
@@ -253,21 +273,7 @@ const ProjectPage = () => {
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-          {project.url && (
-            <motion.a
-              href={project.url}
-              target="_blank"
-              rel="nofollow noopener noreferrer"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="absolute top-0 right-6 lg:right-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium text-foreground glass border border-white/10 hover:border-white/25 hover:bg-white/10 transition-all duration-300"
-            >
-              See full project
-              <ExternalLink size={15} />
-            </motion.a>
-          )}
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -282,6 +288,17 @@ const ProjectPage = () => {
             <p className="text-xl text-muted-foreground max-w-2xl">
               {project.description}
             </p>
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="nofollow noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-foreground glass border border-white/15 hover:border-white/30 hover:bg-white/10 transition-all duration-300"
+              >
+                Visit live website
+                <ExternalLink size={15} />
+              </a>
+            )}
           </motion.div>
         </div>
       </section>
@@ -307,7 +324,7 @@ const ProjectPage = () => {
       {/* Project Details */}
       <section className="pb-24 md:pb-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -338,30 +355,155 @@ const ProjectPage = () => {
               </motion.div>
             )}
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
-              <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
-                Location
-              </h3>
-              <p className="text-lg">{project.location}</p>
-            </motion.div>
+            {project.techStack && project.techStack.length > 0 && (
+              <div>
+                <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
+                  Built with
+                </h3>
+                <ul className="space-y-2">
+                  {project.techStack.map((t) => (
+                    <li key={t} className="text-lg">{t}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {project.url && (
+              <div>
+                <h3 className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
+                  Website
+                </h3>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-lg hover:text-primary transition-colors"
+                >
+                  {project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  <ExternalLink size={15} />
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* Back to Portfolio */}
+      {/* Case study */}
+      {caseBlocks.length > 0 && (
+        <section className="pb-20 md:pb-28">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+            <div className={`grid grid-cols-1 gap-6 ${caseBlocks.length === 3 ? "md:grid-cols-3" : caseBlocks.length === 2 ? "md:grid-cols-2" : ""}`}>
+              {caseBlocks.map((block, i) => (
+                <motion.div
+                  key={block.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.7, delay: i * 0.1 }}
+                  className="rounded-2xl border border-white/10 bg-card/40 p-6 md:p-8"
+                >
+                  <p className="text-xs tracking-widest uppercase text-primary mb-3">0{i + 1}</p>
+                  <h2 className="text-xl md:text-2xl font-semibold mb-3">{block.title}</h2>
+                  <p className="text-muted-foreground leading-relaxed">{block.text}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Gallery */}
+      {project.gallery && project.gallery.length > 0 && (
+        <section className="pb-20 md:pb-28">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {project.gallery.map((g) => (
+                <div key={g.src} className="rounded-2xl overflow-hidden border border-border bg-card">
+                  <img src={g.src} alt={g.alt} className="w-full h-auto" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Testimonial */}
+      {project.testimonial && (
+        <section className="pb-20 md:pb-28">
+          <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+            <Quote className="mx-auto mb-6 text-primary" size={36} strokeWidth={1.5} />
+            <blockquote className="text-2xl md:text-3xl font-medium leading-snug mb-6">
+              “{project.testimonial.quote}”
+            </blockquote>
+            <p className="text-muted-foreground">
+              {project.testimonial.author}
+              {project.testimonial.role && <span> · {project.testimonial.role}</span>}
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* Call to action */}
+      <section className="pb-20 md:pb-28">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 p-8 md:p-14 text-center">
+            <div className="absolute inset-0 gradient-bg opacity-15 pointer-events-none" />
+            <div className="relative">
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">
+                Have a project like <span className="gradient-text">this</span> in mind?
+              </h2>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
+                Websites, e-commerce and AI automations for small businesses. Tell me what you need and I'll get back to you quickly.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#25D366] hover:brightness-110 transition"
+                >
+                  <MessageCircle size={18} />
+                  Chat on WhatsApp
+                </a>
+                <Link
+                  to="/#contact"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-foreground glass border border-white/15 hover:border-white/30 hover:bg-white/10 transition"
+                >
+                  Send a message
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Previous / next project */}
       <section className="pb-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <Link
-            to="/portfolio"
-            className="inline-flex items-center gap-2 text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors border-b border-muted-foreground/30 hover:border-foreground/50 pb-1"
-          >
-            <ArrowLeft size={16} />
-            Back to All Projects
-          </Link>
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-8">
+            <Link to={`/project/${prev.slug}`} className="group">
+              <p className="text-xs tracking-widest uppercase text-muted-foreground mb-2 inline-flex items-center gap-2">
+                <ArrowLeft size={14} /> Previous
+              </p>
+              <p className="text-lg md:text-2xl font-semibold group-hover:text-primary transition-colors">{prev.name}</p>
+            </Link>
+            <Link to={`/project/${next.slug}`} className="group text-right">
+              <p className="text-xs tracking-widest uppercase text-muted-foreground mb-2 inline-flex items-center gap-2">
+                Next <ArrowRight size={14} />
+              </p>
+              <p className="text-lg md:text-2xl font-semibold group-hover:text-primary transition-colors">{next.name}</p>
+            </Link>
+          </div>
+          <div className="text-center mt-12">
+            <Link
+              to="/portfolio"
+              className="inline-flex items-center gap-2 text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors border-b border-muted-foreground/30 hover:border-foreground/50 pb-1"
+            >
+              <ArrowLeft size={16} />
+              Back to All Projects
+            </Link>
+          </div>
         </div>
       </section>
       </main>
