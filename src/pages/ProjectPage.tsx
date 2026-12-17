@@ -69,7 +69,7 @@ export const projectsData: Project[] = [
     challenge:
       "VenVen needed one place to present a four-day Latin dance festival (22–26 October 2026, Agora Center Iași) to both Romanian and international dancers — and to sell passes online.",
     approach:
-      "A bold, illustration-led design built on the festival's warm red identity, a bilingual EN/RO structure, clear “Get tickets” and “Full lineup” calls to action, and a mobile-first layout. Visitors can create an account and buy passes through the built-in cart.",
+      "A bold, illustration-led design built on the festival's warm red identity and a bilingual EN/RO structure. The site includes a filterable lineup (international, national and DJs) with profiles for 25+ artists, ticket passes with early-bird pricing, a festival schedule, last year's aftermovie, an FAQ and a partners section — all mobile-first, with accounts and a built-in cart for buying passes online.",
   },
   {
     slug: "silviu-gatu",
