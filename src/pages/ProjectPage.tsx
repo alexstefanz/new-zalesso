@@ -20,6 +20,13 @@ import venvenImg from "@/assets/portfolio/venven.webp";
 import silviuGatuImg from "@/assets/portfolio/silviu_gatu.webp";
 import alexDiaconuImg from "@/assets/portfolio/alex_diaconu.webp";
 import liviuBranImg from "@/assets/portfolio/liviu_bran.webp";
+import venvenLineupImg from "@/assets/portfolio/venven_lineup.webp";
+import venvenPassesImg from "@/assets/portfolio/venven_passes.webp";
+import venvenFaqImg from "@/assets/portfolio/venven_faq.webp";
+import venvenMHeroImg from "@/assets/portfolio/venven_m_hero.webp";
+import venvenMLineupImg from "@/assets/portfolio/venven_m_lineup.webp";
+import venvenMPassesImg from "@/assets/portfolio/venven_m_passes.webp";
+import venvenMFaqImg from "@/assets/portfolio/venven_m_faq.webp";
 
 type Project = {
   slug: string;
@@ -35,7 +42,7 @@ type Project = {
   approach?: string;
   result?: string;
   techStack?: string[];
-  gallery?: { src: string; alt: string }[];
+  gallery?: { src: string; alt: string; device?: "desktop" | "mobile" }[];
   testimonial?: { quote: string; author: string; role?: string };
 };
 
@@ -70,6 +77,15 @@ export const projectsData: Project[] = [
       "VenVen needed one place to present a four-day Latin dance festival (22–26 October 2026, Agora Center Iași) to both Romanian and international dancers — and to sell passes online.",
     approach:
       "A bold, illustration-led design built on the festival's warm red identity and a bilingual EN/RO structure. The site includes a filterable lineup (international, national and DJs) with profiles for 25+ artists, ticket passes with early-bird pricing, a festival schedule, last year's aftermovie, an FAQ and a partners section — all mobile-first, with accounts and a built-in cart for buying passes online.",
+    gallery: [
+      { src: venvenLineupImg, alt: "VenVen desktop — filterable artist lineup", device: "desktop" },
+      { src: venvenPassesImg, alt: "VenVen desktop — festival passes with early-bird pricing", device: "desktop" },
+      { src: venvenFaqImg, alt: "VenVen desktop — FAQ, organisers and partners", device: "desktop" },
+      { src: venvenMHeroImg, alt: "VenVen mobile — hero", device: "mobile" },
+      { src: venvenMLineupImg, alt: "VenVen mobile — lineup", device: "mobile" },
+      { src: venvenMPassesImg, alt: "VenVen mobile — Full Pass", device: "mobile" },
+      { src: venvenMFaqImg, alt: "VenVen mobile — FAQ", device: "mobile" },
+    ],
   },
   {
     slug: "silviu-gatu",
@@ -406,19 +422,59 @@ const ProjectPage = () => {
       )}
 
       {/* Gallery */}
-      {project.gallery && project.gallery.length > 0 && (
-        <section className="pb-20 md:pb-28">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {project.gallery.map((g) => (
-                <div key={g.src} className="rounded-2xl overflow-hidden border border-border bg-card">
-                  <img src={g.src} alt={g.alt} className="w-full h-auto" loading="lazy" />
+      {project.gallery && project.gallery.length > 0 && (() => {
+        const desktopShots = project.gallery.filter((g) => g.device !== "mobile");
+        const mobileShots = project.gallery.filter((g) => g.device === "mobile");
+        return (
+          <section className="pb-20 md:pb-28">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-16">
+              {desktopShots.length > 0 && (
+                <div>
+                  <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6">Desktop</h2>
+                  <div className="space-y-8">
+                    {desktopShots.map((g) => (
+                      <motion.figure
+                        key={g.src}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-80px" }}
+                        transition={{ duration: 0.7 }}
+                        className="rounded-2xl overflow-hidden border border-white/10 bg-card shadow-2xl"
+                      >
+                        <div className="flex items-center gap-1.5 px-4 py-3 bg-white/5 border-b border-white/10" aria-hidden="true">
+                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                        </div>
+                        <img src={g.src} alt={g.alt} className="w-full h-auto block" loading="lazy" />
+                      </motion.figure>
+                    ))}
+                  </div>
                 </div>
-              ))}
+              )}
+              {mobileShots.length > 0 && (
+                <div>
+                  <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6">Mobile</h2>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    {mobileShots.map((g, i) => (
+                      <motion.figure
+                        key={g.src}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-60px" }}
+                        transition={{ duration: 0.6, delay: i * 0.08 }}
+                        className="rounded-[1.75rem] p-1.5 bg-gradient-to-b from-white/15 to-white/5 border border-white/10 shadow-2xl"
+                      >
+                        <img src={g.src} alt={g.alt} className="w-full h-auto block rounded-[1.4rem]" loading="lazy" />
+                      </motion.figure>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
 
       {/* Testimonial */}
       {project.testimonial && (
