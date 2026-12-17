@@ -14,11 +14,11 @@ const skillDefs: SkillDef[] = [
   { icon: Globe, label: "Website Design", side: "left", top: "27%", offset: "-1%" },
   { icon: LayoutDashboard, label: "UI/UX Design", side: "left", top: "4.5%", offset: "17.5%" },
   { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "47%", offset: "-7%" },
-  { icon: Palette, label: "Graphic Design", side: "left", top: "68%", offset: "1%" },
+  { icon: Palette, label: "Graphic Design", side: "left", top: "65%", offset: "1%" },
   { icon: Search, label: "SEO", side: "right", top: "4.5%", offset: "17.5%" },
   { icon: Zap, label: "Performance Optimisation", side: "right", top: "27%", offset: "-1%" },
   { icon: Film, label: "Video Editing", side: "right", top: "47%", offset: "-7%" },
-  { icon: Sparkles, label: "AI & Automation", side: "right", top: "68%", offset: "1%" },
+  { icon: Sparkles, label: "AI & Automation", side: "right", top: "65%", offset: "1%" },
 ];
 
 const Hero = () => {
@@ -52,13 +52,13 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden sm:block xl:hidden text-center pb-2"
+          className="hidden sm:block xl:hidden [@media(min-width:1280px)_and_(max-height:860px)]:!block text-center pb-2"
         >
           <p className="text-[34px] lg:text-[44px] font-semibold tracking-tight gradient-text-animated leading-none">
             Zorilă Alexandru Ștefan
           </p>
           <p className="mt-3 text-xs lg:text-sm text-muted-foreground tracking-normal uppercase">
-            Web &amp; Graphic Designer based in Iași, Romania
+            Websites, E-commerce &amp; AI Automations for Small Businesses · Iași, Romania
           </p>
         </motion.div>
 
@@ -68,11 +68,11 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-            className="relative w-[min(88vw,52vh)] sm:w-[min(62vh,80vw)] xl:w-[min(78vh,54vw)] max-w-[820px] aspect-[1274/1481]"
+            className="relative w-[min(88vw,52vh)] sm:w-[min(62vh,80vw)] xl:w-[min(78vh,54vw)] [@media(min-width:1280px)_and_(max-height:860px)]:!w-[min(63vh,54vw)] max-w-[820px] aspect-[1274/1481]"
           >
             <img
               src={`https://new-zalesso.lovable.app${alexAsset.url}`}
-              alt="Zorilă Alexandru Ștefan — Web & Graphic Designer"
+              alt="Zorilă Alexandru Ștefan — Websites, E-commerce & AI Automations"
               className="w-full h-full object-contain relative z-10"
               style={{
                 filter: "drop-shadow(0 20px 60px hsl(142 64% 51% / 0.25)) drop-shadow(0 -10px 60px hsl(270 76% 34% / 0.2))",
@@ -117,7 +117,7 @@ const Hero = () => {
               Zorilă Alexandru Ștefan
             </p>
             <p className="text-[12px] tracking-wide uppercase text-muted-foreground mt-1.5">
-              Web &amp; Graphic Designer based in Iași, Romania
+              Websites, E-commerce &amp; AI Automations for Small Businesses · Iași, Romania
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 pt-2 pb-5">
@@ -146,13 +146,13 @@ const Hero = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute z-20 right-6 lg:right-12 bottom-6 lg:bottom-10 text-right sr-only xl:not-sr-only xl:absolute"
+        className="absolute z-20 right-6 lg:right-12 bottom-5 lg:bottom-6 text-right sr-only xl:not-sr-only xl:absolute [@media(min-width:1280px)_and_(max-height:860px)]:!sr-only"
       >
         <h1 className="text-[42px] xl:text-[50px] font-semibold tracking-tight gradient-text-animated leading-none">
           Zorilă Alexandru Ștefan
         </h1>
         <p className="mt-3 text-xs lg:text-sm text-muted-foreground tracking-normal uppercase">
-          Web &amp; Graphic Designer based in Iași, Romania
+          Websites, E-commerce &amp; AI Automations for Small Businesses<br />Iași, Romania
         </p>
       </motion.div>
     </section>
