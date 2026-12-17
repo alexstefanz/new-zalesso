@@ -11,14 +11,14 @@ type SkillDef = {
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe, label: "Website Design", side: "left", top: "21%", offset: "0%" },
-  { icon: LayoutDashboard, label: "UI/UX Design", side: "left", top: "0%", offset: "13%" },
-  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "45%", offset: "-8%" },
-  { icon: Palette, label: "Graphic Design", side: "left", top: "69%", offset: "3%" },
-  { icon: Search, label: "SEO", side: "right", top: "0%", offset: "13%" },
-  { icon: Zap, label: "Performance Optimisation", side: "right", top: "21%", offset: "0%" },
-  { icon: Film, label: "Video Editing", side: "right", top: "45%", offset: "-8%" },
-  { icon: Sparkles, label: "AI & Automation", side: "right", top: "69%", offset: "3%" },
+  { icon: Globe, label: "Website Design", side: "left", top: "27%", offset: "-1%" },
+  { icon: LayoutDashboard, label: "UI/UX Design", side: "left", top: "4.5%", offset: "17.5%" },
+  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "47%", offset: "-7%" },
+  { icon: Palette, label: "Graphic Design", side: "left", top: "68%", offset: "1%" },
+  { icon: Search, label: "SEO", side: "right", top: "4.5%", offset: "17.5%" },
+  { icon: Zap, label: "Performance Optimisation", side: "right", top: "27%", offset: "-1%" },
+  { icon: Film, label: "Video Editing", side: "right", top: "47%", offset: "-7%" },
+  { icon: Sparkles, label: "AI & Automation", side: "right", top: "68%", offset: "1%" },
 ];
 
 const Hero = () => {
