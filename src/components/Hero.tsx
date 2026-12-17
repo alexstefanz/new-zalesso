@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Globe, ShoppingBag, Palette, Film, Zap, Code2, LucideIcon } from "lucide-react";
+import { Globe, ShoppingBag, Palette, Film, Zap, Sparkles, LucideIcon } from "lucide-react";
 import alexAsset from "@/assets/alex-circle-fade.png.asset.json";
 
 type SkillDef = {
@@ -16,7 +16,7 @@ const skillDefs: SkillDef[] = [
   { icon: Palette, label: "Graphic Design", side: "left", top: "69%", offset: "3%" },
   { icon: Zap, label: "Performance Optimisation", side: "right", top: "21%", offset: "0%" },
   { icon: Film, label: "Video Editing", side: "right", top: "45%", offset: "-8%" },
-  { icon: Code2, label: "Vibe Coding", side: "right", top: "69%", offset: "3%" },
+  { icon: Sparkles, label: "AI & Automation", side: "right", top: "69%", offset: "3%" },
 ];
 
 const Hero = () => {
