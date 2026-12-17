@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink, MessageCircle, Quote } from "lucide-react";
-import { WHATSAPP_URL } from "@/components/Navbar";
+import Navbar, { WHATSAPP_URL } from "@/components/Navbar";
 import ProjectGallery from "@/components/ProjectGallery";
 
 import fireStoppingImg from "@/assets/portfolio/fire_stopping.webp";
@@ -487,21 +487,7 @@ const ProjectPage = () => {
           })}
         </script>
       </Helmet>
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glass">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center">
-            <img src="/logo.png" alt="ZALESSO Creative Studio Logo" className="h-10 w-auto" />
-          </Link>
-          <Link
-            to="/portfolio"
-            className="flex items-center gap-2 text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ArrowLeft size={16} />
-            Back to Portfolio
-          </Link>
-        </div>
-      </nav>
+      <Navbar />
 
       <main>
 

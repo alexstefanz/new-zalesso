@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { projectsData } from "@/pages/ProjectPage";
 import Footer from "@/components/Footer";
 
@@ -26,16 +27,7 @@ const Portfolio = () => {
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
-
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 glass">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center gap-2 text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft size={16} />
-            Back home
-          </Link>
-        </div>
-      </nav>
+      <Navbar />
 
       <main>
         <section className="pt-32 pb-12 md:pt-40 md:pb-16">
