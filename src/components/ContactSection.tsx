@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLang } from "@/lib/i18n";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState } from "react";
 import Lottie from "lottie-react";
@@ -6,6 +7,7 @@ import waveHandAnimation from "@/assets/wave-hand.json";
 
 const ContactSection = () => {
   const { ref, isVisible } = useScrollReveal();
+  const { t } = useLang();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -46,7 +48,7 @@ const ContactSection = () => {
             loop
             className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14"
           />
-          Say <span className="gradient-text">Hello</span>
+          {t("Say ", "Hai să ")}<span className="gradient-text">{t("Hello", "vorbim")}</span>
         </motion.h2>
 
         <motion.div
@@ -64,7 +66,7 @@ const ContactSection = () => {
             </p>
             <div>
               <label htmlFor="contact-name" className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
-                Your Name
+                {t("Your Name", "Numele tău")}
               </label>
               <input
                 id="contact-name"
@@ -74,7 +76,7 @@ const ContactSection = () => {
                 value={form.name}
                 onChange={handleChange}
                 className="w-full bg-secondary/50 border border-border rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
-                placeholder="John Doe"
+                placeholder={t("John Doe", "Ion Popescu")}
               />
             </div>
             <div>
@@ -89,12 +91,12 @@ const ContactSection = () => {
                 value={form.email}
                 onChange={handleChange}
                 className="w-full bg-secondary/50 border border-border rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
-                placeholder="john@example.com"
+                placeholder={t("john@example.com", "ion@exemplu.ro")}
               />
             </div>
             <div>
               <label htmlFor="contact-message" className="block text-[10px] sm:text-xs tracking-widest uppercase text-muted-foreground mb-2 sm:mb-3">
-                Your Message
+                {t("Your Message", "Mesajul tău")}
               </label>
               <textarea
                 id="contact-message"
@@ -104,7 +106,7 @@ const ContactSection = () => {
                 onChange={handleChange}
                 rows={4}
                 className="w-full bg-secondary/50 border border-border rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all resize-none"
-                placeholder="Tell me about your project..."
+                placeholder={t("Tell me about your project...", "Spune-mi despre proiectul tău...")}
               />
             </div>
             <button
@@ -112,16 +114,16 @@ const ContactSection = () => {
               disabled={status === "sending"}
               className="w-full disabled:opacity-60 btn-glow text-foreground font-semibold px-6 sm:px-8 py-3 sm:py-4 tracking-wider uppercase text-xs sm:text-sm"
             >
-              {status === "sending" ? "Sending..." : "Send Message"}
+              {status === "sending" ? t("Sending...", "Se trimite...") : t("Send Message", "Trimite mesajul")}
             </button>
             {status === "sent" && (
               <p role="status" className="text-center text-xs sm:text-sm text-primary">
-                Thanks! Your message was sent. I'll get back to you soon.
+                {t("Thanks! Your message was sent. I'll get back to you soon.", "Mulțumesc! Mesajul a fost trimis. Îți răspund în curând.")}
               </p>
             )}
             {status === "error" && (
               <p role="alert" className="text-center text-xs sm:text-sm text-destructive">
-                Something went wrong. Please email me at contact@zalesso.ro.
+                {t("Something went wrong. Please email me at contact@zalesso.ro.", "Ceva n-a mers. Scrie-mi direct la contact@zalesso.ro.")}
               </p>
             )}
           </form>

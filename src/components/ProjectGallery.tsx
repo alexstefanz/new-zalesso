@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useLang } from "@/lib/i18n";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 
@@ -19,6 +20,7 @@ const HoverOverlay = () => (
 );
 
 const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: string }) => {
+  const { t } = useLang();
   const desktopShots = gallery.filter((g) => g.device !== "mobile");
   const mobileShots = gallery.filter((g) => g.device === "mobile");
   const all = [...desktopShots, ...mobileShots];
@@ -54,7 +56,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
       <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-16">
         {desktopShots.length > 0 && (
           <div>
-            <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6 max-md:text-center">Desktop</h2>
+            <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6 max-md:text-center">{t("Desktop", "Desktop")}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {desktopShots.map((g, i) => (
                 <motion.figure
@@ -74,7 +76,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
                     type="button"
                     onClick={() => setOpen(i)}
                     className="group relative block w-full aspect-video overflow-hidden cursor-zoom-in focus:outline-none"
-                    aria-label={`Expand: ${g.alt}`}
+                    aria-label={`${t("Expand", "Mărește")}: ${g.alt}`}
                   >
                     <img
                       src={g.src}
@@ -92,7 +94,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
 
         {mobileShots.length > 0 && (
           <div>
-            <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6 max-md:text-center">Mobile</h2>
+            <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-6 max-md:text-center">{t("Mobile", "Mobil")}</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
               {mobileShots.map((g, i) => (
                 <motion.figure
@@ -107,7 +109,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
                     type="button"
                     onClick={() => setOpen(desktopShots.length + i)}
                     className="group relative block w-full aspect-[375/812] overflow-hidden rounded-[1.4rem] cursor-zoom-in focus:outline-none"
-                    aria-label={`Expand: ${g.alt}`}
+                    aria-label={`${t("Expand", "Mărește")}: ${g.alt}`}
                   >
                     <img
                       src={g.src}
@@ -135,7 +137,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
             className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 backdrop-blur-md p-4 md:p-10"
             role="dialog"
             aria-modal="true"
-            aria-label={`${name} screenshots`}
+            aria-label={`${name} — ${t("screenshots", "capturi de ecran")}`}
             onClick={close}
           >
             <motion.img
@@ -157,7 +159,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
               type="button"
               onClick={close}
               className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-              aria-label="Close"
+              aria-label={t("Close", "Închide")}
             >
               <X size={22} />
             </button>
@@ -167,7 +169,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
                   type="button"
                   onClick={(e) => { e.stopPropagation(); step(-1); }}
                   className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:gradient-bg transition-colors"
-                  aria-label="Previous image"
+                  aria-label={t("Previous image", "Imaginea anterioară")}
                 >
                   <ChevronLeft size={24} />
                 </button>
@@ -175,7 +177,7 @@ const ProjectGallery = ({ gallery, name }: { gallery: GalleryShot[]; name: strin
                   type="button"
                   onClick={(e) => { e.stopPropagation(); step(1); }}
                   className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:gradient-bg transition-colors"
-                  aria-label="Next image"
+                  aria-label={t("Next image", "Imaginea următoare")}
                 >
                   <ChevronRight size={24} />
                 </button>

@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { useLang } from "@/lib/i18n";
+import LangSwitch from "@/components/LangSwitch";
 
-const navLinks = [
-  { label: "Home", href: "/", isRoute: true },
-  { label: "Portfolio", href: "/portfolio", isRoute: true },
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "My Experience", href: "/#experience" },
-  { label: "Contact", href: "/#contact" },
+const baseLinks = [
+  { en: "Home", ro: "Acasă", href: "/", isRoute: true },
+  { en: "Portfolio", ro: "Portofoliu", href: "/portfolio", isRoute: true },
+  { en: "About", ro: "Despre", href: "/#about" },
+  { en: "Services", ro: "Servicii", href: "/#services" },
+  { en: "My Experience", ro: "Experiență", href: "/#experience" },
+  { en: "Contact", ro: "Contact", href: "/#contact" },
 ];
 
 export const WHATSAPP_URL = "https://wa.me/40743588802";
@@ -22,13 +24,15 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 
 // "Home" on the homepage itself: scroll back to the top instead of doing nothing
 const scrollTopIfHome = (href: string) => {
-  if (href === "/" && window.location.pathname === "/") {
+  if ((href === "/" || href === "/ro") && window.location.pathname === href) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 };
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { t, to } = useLang();
+  const navLinks = baseLinks.map((l) => ({ label: t(l.en, l.ro), href: to(l.href), isRoute: l.isRoute }));
 
   // Lock page scroll and close on Escape while the off-canvas menu is open
   useEffect(() => {
@@ -74,6 +78,8 @@ const Navbar = () => {
               </a>
             )
           )}
+          <span className="w-px h-5 bg-foreground/15 mx-1" aria-hidden="true" />
+          <LangSwitch className="mr-1" />
         </div>
       </motion.nav>
 
@@ -87,15 +93,16 @@ const Navbar = () => {
         aria-label="Primary mobile"
       >
         <div className="liquid-glass rounded-2xl pl-4 pr-2 py-2 flex items-center justify-between pointer-events-auto">
-          <a href="/" aria-label="ZALESSO — home" className="flex items-center">
-            <img src="/logo.png?v=3" alt="ZALESSO" className="h-6 w-auto max-w-[52vw] object-contain object-left" />
+          <a href={to("/")} aria-label="ZALESSO — home" className="flex items-center">
+            <img src="/logo.png?v=3" alt="ZALESSO" className="h-6 w-auto max-w-[36vw] object-contain object-left" />
           </a>
           <div className="flex items-center gap-2">
+            <LangSwitch />
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Scrie-mi pe WhatsApp"
+              aria-label={t("Chat on WhatsApp", "Scrie-mi pe WhatsApp")}
               className="w-11 h-11 rounded-xl flex items-center justify-center bg-[#25D366] text-white shadow-[0_0_20px_rgba(37,211,102,0.35)] active:scale-95 transition-transform"
             >
               <WhatsAppIcon className="w-6 h-6" />
@@ -103,7 +110,7 @@ const Navbar = () => {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="w-11 h-11 rounded-xl flex items-center justify-center bg-foreground/10 border border-foreground/15 text-foreground active:scale-95 transition-transform"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileOpen ? t("Close menu", "Închide meniul") : t("Open menu", "Deschide meniul")}
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -139,7 +146,7 @@ const Navbar = () => {
                 <button
                   onClick={() => setMobileOpen(false)}
                   className="w-11 h-11 rounded-xl flex items-center justify-center bg-foreground/10 border border-foreground/15 text-foreground active:scale-95 transition-transform"
-                  aria-label="Close menu"
+                  aria-label={t("Close menu", "Închide meniul")}
                 >
                   <X size={24} />
                 </button>
@@ -176,7 +183,8 @@ const Navbar = () => {
                   );
                 })}
               </nav>
-              <div className="p-6 border-t border-white/10">
+              <div className="p-6 border-t border-white/10 flex flex-col gap-4">
+                <LangSwitch className="self-center" onSwitch={() => setMobileOpen(false)} />
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
@@ -184,7 +192,7 @@ const Navbar = () => {
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-[#25D366] hover:brightness-110 transition"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
-                  Chat on WhatsApp
+                  {t("Chat on WhatsApp", "Scrie-mi pe WhatsApp")}
                 </a>
               </div>
             </motion.aside>

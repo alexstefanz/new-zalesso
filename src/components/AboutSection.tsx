@@ -1,17 +1,24 @@
 import { motion } from "framer-motion";
+import { useLang } from "@/lib/i18n";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { TrendingUp } from "lucide-react";
 
 const stats = [
-  { value: "150+", label: "websites" },
-  { value: "1400+", label: "graphic elements" },
-  { value: "200+", label: "videos" },
-  { value: "60+", label: "happy clients" },
+  { value: "150+", label: "websites", ro: "site-uri" },
+  { value: "1400+", label: "graphic elements", ro: "elemente grafice" },
+  { value: "200+", label: "videos", ro: "videoclipuri" },
+  { value: "60+", label: "happy clients", ro: "clienți mulțumiți" },
 ];
 
 const bullets = [
-  "Over the years, I've delivered hundreds of projects across web design, e-commerce, branding, and video — each one crafted to help brands stand out and perform.",
-  "From launching modern websites and online stores to designing graphic assets and optimizing performance, my work focuses on real results and lasting impact for every client.",
+  {
+    en: "Over the years, I've delivered hundreds of projects across web design, e-commerce, branding, and video — each one crafted to help brands stand out and perform.",
+    ro: "De-a lungul anilor am livrat sute de proiecte de web design, e-commerce, branding și video — fiecare gândit să ajute brandurile să iasă în evidență și să aibă rezultate.",
+  },
+  {
+    en: "From launching modern websites and online stores to designing graphic assets and optimizing performance, my work focuses on real results and lasting impact for every client.",
+    ro: "De la lansarea de site-uri moderne și magazine online până la materiale grafice și optimizarea performanței, munca mea urmărește rezultate reale și un impact de durată pentru fiecare client.",
+  },
 ];
 
 
@@ -19,6 +26,7 @@ const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const AboutSection = () => {
   const { ref, isVisible } = useScrollReveal();
+  const { t } = useLang();
 
   const reveal = (delay: number) => ({
     initial: { opacity: 0, y: 40 },
@@ -44,16 +52,19 @@ const AboutSection = () => {
         >
           <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8 max-md:text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-              About Me
+              {t("About Me", "Despre mine")}
             </h2>
             <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed">
-              Hi, I'm Alex — a Web & Graphic Designer based in Iași, Romania. I help brands and businesses grow through thoughtful websites, e-commerce stores, and visual identities that turn ideas into real, measurable results.
+              {t(
+                "Hi, I'm Alex — a Web & Graphic Designer based in Iași, Romania. I help brands and businesses grow through thoughtful websites, e-commerce stores, and visual identities that turn ideas into real, measurable results.",
+                "Salut, sunt Alex — web și graphic designer din Iași. Ajut brandurile și afacerile să crească prin site-uri, magazine online și identități vizuale gândite atent, care transformă ideile în rezultate reale, măsurabile."
+              )}
             </p>
             <button
               onClick={scrollToContact}
               className="self-start max-md:self-stretch max-md:w-full btn-glow rounded-full px-6 py-3 text-sm sm:text-base font-medium text-white transition-transform duration-300 hover:scale-[1.03]"
             >
-              Book a consultation
+              {t("Book a consultation", "Programează o consultație")}
             </button>
           </div>
         </motion.div>
@@ -70,7 +81,7 @@ const AboutSection = () => {
                   <TrendingUp className="w-5 h-5 text-primary-foreground" strokeWidth={1.5} />
                 </div>
                 <span className="text-xs sm:text-sm text-muted-foreground tracking-widest uppercase">
-                  Personal stats
+                  {t("Personal stats", "Statistici")}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
@@ -80,7 +91,7 @@ const AboutSection = () => {
                       {stat.value}
                     </span>
                     <span className="text-xs sm:text-sm text-secondary-foreground mt-1">
-                      {stat.label}
+                      {t(stat.label, stat.ro)}
                     </span>
                   </div>
                 ))}
@@ -96,9 +107,9 @@ const AboutSection = () => {
         >
           <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-start gap-6 sm:gap-8 max-md:text-center">
             <h3 className="text-2xl sm:text-3xl font-bold gradient-text">
-              9+ years of experience
+              {t("9+ years of experience", "9+ ani de experiență")}
             </h3>
-            {bullets.map((text, index) => (
+            {bullets.map((b) => t(b.en, b.ro)).map((text, index) => (
               <p
                 key={index}
                 className="text-sm sm:text-base text-secondary-foreground leading-relaxed"

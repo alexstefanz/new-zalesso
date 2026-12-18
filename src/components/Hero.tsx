@@ -1,27 +1,31 @@
 import { motion } from "framer-motion";
+import { useLang } from "@/lib/i18n";
 import { Globe, ShoppingBag, Palette, Film, Zap, Sparkles, Search, LayoutDashboard, LucideIcon } from "lucide-react";
 import alexAsset from "@/assets/alex-circle-fade.png.asset.json";
 
 type SkillDef = {
   icon: LucideIcon;
   label: string;
+  ro: string;
   side: "left" | "right";
   top: string;
   offset: string;
 };
 
 const skillDefs: SkillDef[] = [
-  { icon: Globe, label: "Website Design", side: "left", top: "27%", offset: "-1%" },
-  { icon: LayoutDashboard, label: "UI/UX Design", side: "left", top: "4.5%", offset: "17.5%" },
-  { icon: ShoppingBag, label: "E-Commerce", side: "left", top: "47%", offset: "-7%" },
-  { icon: Palette, label: "Graphic Design", side: "left", top: "65%", offset: "1%" },
-  { icon: Search, label: "SEO", side: "right", top: "4.5%", offset: "17.5%" },
-  { icon: Zap, label: "Performance Optimisation", side: "right", top: "27%", offset: "-1%" },
-  { icon: Film, label: "Video Editing", side: "right", top: "47%", offset: "-7%" },
-  { icon: Sparkles, label: "AI & Automation", side: "right", top: "65%", offset: "1%" },
+  { icon: Globe, label: "Website Design", ro: "Design web", side: "left", top: "27%", offset: "-1%" },
+  { icon: LayoutDashboard, label: "UI/UX Design", ro: "Design UI/UX", side: "left", top: "4.5%", offset: "17.5%" },
+  { icon: ShoppingBag, label: "E-Commerce", ro: "Magazine online", side: "left", top: "47%", offset: "-7%" },
+  { icon: Palette, label: "Graphic Design", ro: "Design grafic", side: "left", top: "65%", offset: "1%" },
+  { icon: Search, label: "SEO", ro: "SEO", side: "right", top: "4.5%", offset: "17.5%" },
+  { icon: Zap, label: "Performance Optimisation", ro: "Optimizare performanță", side: "right", top: "27%", offset: "-1%" },
+  { icon: Film, label: "Video Editing", ro: "Editare video", side: "right", top: "47%", offset: "-7%" },
+  { icon: Sparkles, label: "AI & Automation", ro: "AI și automatizări", side: "right", top: "65%", offset: "1%" },
 ];
 
 const Hero = () => {
+  const { t } = useLang();
+  const skills = skillDefs.map((s) => ({ ...s, label: t(s.label, s.ro) }));
   return (
     <section className="relative min-h-[100svh] sm:h-screen sm:min-h-[720px] flex flex-col items-center overflow-hidden noise noise-hero pt-[88px] sm:pt-28">
       {/* Animated beam blobs */}
@@ -58,7 +62,7 @@ const Hero = () => {
             Zorilă Alexandru Ștefan
           </p>
           <p className="mt-3 text-xs lg:text-sm text-muted-foreground tracking-normal uppercase">
-            Websites, E-commerce &amp; AI Automations for Small Businesses · Iași, Romania
+            {t("Websites, E-commerce & AI Automations for Small Businesses · Iași, Romania", "Site-uri, magazine online și automatizări AI pentru afaceri mici · Iași, România")}
           </p>
         </motion.div>
 
@@ -72,7 +76,7 @@ const Hero = () => {
           >
             <img
               src={`https://new-zalesso.lovable.app${alexAsset.url}`}
-              alt="Zorilă Alexandru Ștefan — Websites, E-commerce & AI Automations"
+              alt={t("Zorilă Alexandru Ștefan — Websites, E-commerce & AI Automations", "Zorilă Alexandru Ștefan — site-uri, magazine online și automatizări AI")}
               className="w-full h-full object-contain relative z-10"
               style={{
                 filter: "drop-shadow(0 20px 60px hsl(142 64% 51% / 0.25)) drop-shadow(0 -10px 60px hsl(270 76% 34% / 0.2))",
@@ -81,7 +85,7 @@ const Hero = () => {
 
             {/* Desktop skill icons — hugging the circle */}
             <div className="hidden sm:block">
-              {skillDefs.map(({ icon: Icon, label, side, top, offset }, index) => {
+              {skills.map(({ icon: Icon, label, side, top, offset }, index) => {
                 const position = side === "left" ? { left: offset } : { right: offset };
                 const delay = 0.4 + index * 0.1;
                 return (
@@ -117,11 +121,11 @@ const Hero = () => {
               Zorilă Alexandru Ștefan
             </p>
             <p className="text-[12px] tracking-wide uppercase text-muted-foreground mt-1.5">
-              Websites, E-commerce &amp; AI Automations for Small Businesses · Iași, Romania
+              {t("Websites, E-commerce & AI Automations for Small Businesses · Iași, Romania", "Site-uri, magazine online și automatizări AI pentru afaceri mici · Iași, România")}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 pt-2 pb-5">
-            {skillDefs.map(({ icon: Icon, label }, index) => (
+            {skills.map(({ icon: Icon, label }, index) => (
               <motion.div
                 key={label}
                 initial={{ opacity: 0, y: 16, scale: 0.9 }}
@@ -152,7 +156,7 @@ const Hero = () => {
           Zorilă Alexandru Ștefan
         </h1>
         <p className="mt-3 text-xs lg:text-sm text-muted-foreground tracking-normal uppercase">
-          Websites, E-commerce &amp; AI Automations for Small Businesses<br />Iași, Romania
+          {t("Websites, E-commerce & AI Automations for Small Businesses", "Site-uri, magazine online și automatizări AI pentru afaceri mici")}<br />{t("Iași, Romania", "Iași, România")}
         </p>
       </motion.div>
     </section>

@@ -1,4 +1,5 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useLang } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import {
   Carousel,
@@ -29,6 +30,7 @@ const clients = [
 
 const ClientsMarquee = () => {
   const { ref, isVisible } = useScrollReveal();
+  const { t } = useLang();
 
   return (
     <section className="py-12 sm:py-16 md:py-20 overflow-hidden">
@@ -39,7 +41,7 @@ const ClientsMarquee = () => {
           transition={{ duration: 0.8 }}
           className="text-3xl sm:text-4xl md:text-5xl font-bold max-md:text-center"
         >
-          Clients <span className="gradient-text">I worked with</span>
+          {t("Clients ", "Clienți ")}<span className="gradient-text">{t("I worked with", "cu care am lucrat")}</span>
         </motion.h2>
       </div>
 

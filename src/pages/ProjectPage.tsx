@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink, MessageCircle, Quote } from "lucide-react";
 import Navbar, { WHATSAPP_URL } from "@/components/Navbar";
 import ProjectGallery from "@/components/ProjectGallery";
+import { useLang, type Lang } from "@/lib/i18n";
+import { PROJECTS_RO, LOCATION_RO, SERVICE_RO, CAPTION_RO } from "@/pages/projectsRo";
 
 import fireStoppingImg from "@/assets/portfolio/fire_stopping.webp";
 import lacimpoesuImg from "@/assets/portfolio/lacimpoesu.webp";
@@ -432,31 +434,58 @@ export const projectsData: Project[] = [
   },
 ];
 
+/** A project with its text in the requested language (English is the source). */
+export const localizeProject = (p: Project, lang: Lang): Project => {
+  if (lang === "en") return p;
+  const ro = PROJECTS_RO[p.slug];
+  return {
+    ...p,
+    location: LOCATION_RO[p.location.trim()] ?? p.location,
+    services: p.services.map((s) => SERVICE_RO[s] ?? s),
+    description: ro?.description ?? p.description,
+    challenge: ro?.challenge ?? p.challenge,
+    approach: ro?.approach ?? p.approach,
+    result: ro?.result ?? p.result,
+    gallery: p.gallery?.map((g) => {
+      const m = g.alt.match(/^(.*) (desktop|mobile) — (.*)$/);
+      if (!m) return g;
+      return { ...g, alt: `${m[1]} ${m[2] === "mobile" ? "mobil" : "desktop"} — ${CAPTION_RO[m[3]] ?? m[3]}` };
+    }),
+  };
+};
+
+export const useProjects = () => {
+  const { lang } = useLang();
+  return projectsData.map((p) => localizeProject(p, lang));
+};
+
 const ProjectPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const project = projectsData.find((p) => p.slug === slug);
+  const { lang, t, to } = useLang();
+  const projects = projectsData.map((p) => localizeProject(p, lang));
+  const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
     return (
       <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-          <Link to="/" className="text-primary hover:underline">
-            Go back home
+          <h1 className="text-4xl font-bold mb-4">{t("Project Not Found", "Proiectul nu a fost găsit")}</h1>
+          <Link to={to("/")} className="text-primary hover:underline">
+            {t("Go back home", "Înapoi la pagina principală")}
           </Link>
         </div>
       </div>
     );
   }
 
-  const canonical = `https://zalesso.ro/project/${project.slug}`;
-  const idx = projectsData.findIndex((p) => p.slug === project.slug);
-  const prev = projectsData[(idx - 1 + projectsData.length) % projectsData.length];
-  const next = projectsData[(idx + 1) % projectsData.length];
+  const canonical = `https://zalesso.ro${to(`/project/${project.slug}`)}`;
+  const idx = projects.findIndex((p) => p.slug === project.slug);
+  const prev = projects[(idx - 1 + projects.length) % projects.length];
+  const next = projects[(idx + 1) % projects.length];
   const caseBlocks = [
-    { title: "The challenge", text: project.challenge },
-    { title: "What I did", text: project.approach },
-    { title: "The result", text: project.result },
+    { title: t("The challenge", "Provocarea"), text: project.challenge },
+    { title: t("What I did", "Ce am făcut"), text: project.approach },
+    { title: t("The result", "Rezultatul"), text: project.result },
   ].filter((b): b is { title: string; text: string } => Boolean(b.text));
   const metaDescription = project.description.length > 160
     ? `${project.description.slice(0, 157)}...`
@@ -465,10 +494,10 @@ const ProjectPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>{`${project.name} — ZALESSO`}</title>
+        <title>{t(`${project.name} — ZALESSO`, `${project.name} — Studiu de caz | ZALESSO`)}</title>
         <meta name="description" content={metaDescription} />
         <link rel="canonical" href={canonical} />
-        <meta property="og:title" content={`${project.name} — ZALESSO`} />
+        <meta property="og:title" content={t(`${project.name} — ZALESSO`, `${project.name} — Studiu de caz | ZALESSO`)} />
         <meta property="og:description" content={metaDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="article" />
@@ -478,6 +507,7 @@ const ProjectPage = () => {
             "@context": "https://schema.org",
             "@type": "CreativeWork",
             name: project.name,
+            inLanguage: lang,
             description: project.description,
             image: `https://zalesso.ro${project.image}`,
             url: canonical,
@@ -501,7 +531,7 @@ const ProjectPage = () => {
             className="max-md:text-center"
           >
             <p className="text-sm tracking-widest uppercase text-muted-foreground mb-4">
-              Case study
+              {t("Case study", "Studiu de caz")}
             </p>
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
               <span className="gradient-text">{project.name}</span>
@@ -516,7 +546,7 @@ const ProjectPage = () => {
                 rel="nofollow noopener noreferrer"
                 className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-foreground max-md:w-full max-md:justify-center glass border border-white/15 hover:border-white/30 hover:bg-white/10 transition-all duration-300"
               >
-                Visit live website
+                {t("Visit live website", "Vezi site-ul live")}
                 <ExternalLink size={15} />
               </a>
             )}
@@ -528,10 +558,10 @@ const ProjectPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="rounded-2xl border border-white/10 bg-card/50 backdrop-blur-sm divide-y divide-white/10"
-            aria-label="Project details"
+            aria-label={t("Project details", "Detalii proiect")}
           >
             <div className="p-5 md:p-6">
-              <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">Services</h2>
+              <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-3">{t("Services", "Servicii")}</h2>
               <ul className="flex flex-wrap gap-2">
                 {project.services.map((service) => (
                   <li
@@ -548,12 +578,12 @@ const ProjectPage = () => {
               <div className="p-5 md:p-6 grid grid-cols-2 gap-4">
                 {project.year && (
                   <div>
-                    <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">Year</h2>
+                    <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">{t("Year", "An")}</h2>
                     <p className="text-lg font-medium">{project.year}</p>
                   </div>
                 )}
                 <div>
-                  <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">Location</h2>
+                  <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">{t("Location", "Locație")}</h2>
                   <p className="text-lg font-medium">{project.location}</p>
                 </div>
               </div>
@@ -561,14 +591,14 @@ const ProjectPage = () => {
 
             {project.techStack && project.techStack.length > 0 && (
               <div className="p-5 md:p-6">
-                <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">Built with</h2>
+                <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">{t("Built with", "Tehnologii")}</h2>
                 <p className="text-base">{project.techStack.join(" · ")}</p>
               </div>
             )}
 
             {project.url && (
               <div className="p-5 md:p-6">
-                <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">Website</h2>
+                <h2 className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">{t("Website", "Site")}</h2>
                 <a
                   href={project.url}
                   target="_blank"
@@ -654,10 +684,10 @@ const ProjectPage = () => {
             <div className="absolute inset-0 gradient-bg opacity-15 pointer-events-none" />
             <div className="relative">
               <h2 className="text-3xl md:text-5xl font-bold mb-4">
-                Have a project like <span className="gradient-text">this</span> in mind?
+                {t("Have a project like ", "Ai în minte un proiect ca ")}<span className="gradient-text">{t("this", "acesta")}</span>?
               </h2>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
-                Websites, e-commerce and AI automations for small businesses. Tell me what you need and I'll get back to you quickly.
+                {t("Websites, e-commerce and AI automations for small businesses. Tell me what you need and I'll get back to you quickly.", "Site-uri, magazine online și automatizări AI pentru afaceri mici. Spune-mi de ce ai nevoie și îți răspund rapid.")}
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-sm:items-stretch">
                 <a
@@ -667,13 +697,13 @@ const ProjectPage = () => {
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white max-sm:w-full max-sm:justify-center bg-[#25D366] hover:brightness-110 transition"
                 >
                   <MessageCircle size={18} />
-                  Chat on WhatsApp
+                  {t("Chat on WhatsApp", "Scrie-mi pe WhatsApp")}
                 </a>
                 <Link
-                  to="/#contact"
+                  to={to("/#contact")}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-foreground max-sm:w-full max-sm:justify-center glass border border-white/15 hover:border-white/30 hover:bg-white/10 transition"
                 >
-                  Send a message
+                  {t("Send a message", "Trimite un mesaj")}
                   <ArrowRight size={16} />
                 </Link>
               </div>
@@ -686,26 +716,26 @@ const ProjectPage = () => {
       <section className="pb-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-8">
-            <Link to={`/project/${prev.slug}`} className="group">
+            <Link to={to(`/project/${prev.slug}`)} className="group">
               <p className="text-xs tracking-widest uppercase text-muted-foreground mb-2 inline-flex items-center gap-2">
-                <ArrowLeft size={14} /> Previous
+                <ArrowLeft size={14} /> {t("Previous", "Anterior")}
               </p>
               <p className="text-lg md:text-2xl font-semibold group-hover:text-primary transition-colors">{prev.name}</p>
             </Link>
-            <Link to={`/project/${next.slug}`} className="group text-right">
+            <Link to={to(`/project/${next.slug}`)} className="group text-right">
               <p className="text-xs tracking-widest uppercase text-muted-foreground mb-2 inline-flex items-center gap-2">
-                Next <ArrowRight size={14} />
+                {t("Next", "Următorul")} <ArrowRight size={14} />
               </p>
               <p className="text-lg md:text-2xl font-semibold group-hover:text-primary transition-colors">{next.name}</p>
             </Link>
           </div>
           <div className="text-center mt-12">
             <Link
-              to="/portfolio"
+              to={to("/portfolio")}
               className="inline-flex items-center gap-2 text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors border-b border-muted-foreground/30 hover:border-foreground/50 pb-1"
             >
               <ArrowLeft size={16} />
-              Back to All Projects
+              {t("Back to All Projects", "Înapoi la toate proiectele")}
             </Link>
           </div>
         </div>

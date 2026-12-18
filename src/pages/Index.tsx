@@ -11,9 +11,20 @@ import ExperienceSection from "@/components/ExperienceSection";
 import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import { useLang } from "@/lib/i18n";
 
 const Index = () => {
   const { hash } = useLocation();
+  const { t, to } = useLang();
+  const title = t(
+    "Websites, E-commerce & AI Automations for Small Businesses · Iași, Romania | Zorilă Alexandru Ștefan",
+    "Site-uri, magazine online și automatizări AI pentru afaceri mici · Iași | Zorilă Alexandru Ștefan"
+  );
+  const description = t(
+    "Zorilă Alexandru Ștefan builds websites, e-commerce stores and AI automations for small businesses. Based in Iași, Romania.",
+    "Zorilă Alexandru Ștefan creează site-uri, magazine online și automatizări AI pentru afaceri mici. Din Iași, România."
+  );
+  const canonical = `https://zalesso.ro${to("/")}`;
 
   // Scroll to a section when arriving with a hash (e.g. /#contact from a project page)
   useEffect(() => {
@@ -28,12 +39,12 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Helmet>
-        <title>Websites, E-commerce & AI Automations for Small Businesses · Iași, Romania | Zorilă Alexandru Ștefan</title>
-        <meta name="description" content="Zorilă Alexandru Ștefan builds websites, e-commerce stores and AI automations for small businesses. Based in Iași, Romania." />
-        <link rel="canonical" href="https://zalesso.ro/" />
-        <meta property="og:title" content="Websites, E-commerce & AI Automations for Small Businesses · Iași, Romania | Zorilă Alexandru Ștefan" />
-        <meta property="og:description" content="Zorilă Alexandru Ștefan builds websites, e-commerce stores and AI automations for small businesses. Based in Iași, Romania." />
-        <meta property="og:url" content="https://zalesso.ro/" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
         <meta property="og:type" content="website" />
       </Helmet>
       <Navbar />

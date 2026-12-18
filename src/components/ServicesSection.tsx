@@ -1,20 +1,22 @@
 import { motion } from "framer-motion";
+import { useLang } from "@/lib/i18n";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Globe, Palette, Printer, Share2, Smartphone, Search, TrendingUp, Wrench } from "lucide-react";
 
 const services = [
-  { icon: Globe, title: "Custom Website Design and Development" },
-  { icon: Palette, title: "Graphic Design & Branding" },
-  { icon: Share2, title: "Social Media Designs" },
-  { icon: Printer, title: "Printable materials" },
-  { icon: Smartphone, title: "Responsive and mobile-friendly design" },
-  { icon: Search, title: "SEO Audit" },
-  { icon: TrendingUp, title: "SEO optimization and performance enhancement" },
-  { icon: Wrench, title: "Troubleshooting and ongoing maintenance" },
+  { icon: Globe, title: "Custom Website Design and Development", ro: "Design și dezvoltare de site-uri personalizate" },
+  { icon: Palette, title: "Graphic Design & Branding", ro: "Design grafic și branding" },
+  { icon: Share2, title: "Social Media Designs", ro: "Grafică pentru social media" },
+  { icon: Printer, title: "Printable materials", ro: "Materiale de print" },
+  { icon: Smartphone, title: "Responsive and mobile-friendly design", ro: "Design responsive, adaptat pentru mobil" },
+  { icon: Search, title: "SEO Audit", ro: "Audit SEO" },
+  { icon: TrendingUp, title: "SEO optimization and performance enhancement", ro: "Optimizare SEO și îmbunătățirea performanței" },
+  { icon: Wrench, title: "Troubleshooting and ongoing maintenance", ro: "Depanare și mentenanță continuă" },
 ];
 
 const ServicesSection = () => {
   const { ref, isVisible } = useScrollReveal();
+  const { t } = useLang();
 
   return (
     <section id="services" className="py-12 sm:py-16 md:py-20 noise">
@@ -25,7 +27,7 @@ const ServicesSection = () => {
           transition={{ duration: 0.8 }}
           className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 md:mb-16 max-md:text-center"
         >
-          Other services I can <span className="gradient-text">help you with:</span>
+          {t("Other services I can ", "Alte servicii cu care ")}<span className="gradient-text">{t("help you with:", "te pot ajuta:")}</span>
         </motion.h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
@@ -41,7 +43,7 @@ const ServicesSection = () => {
                 <service.icon size={18} className="sm:w-5 sm:h-5 md:w-6 md:h-6 text-foreground" />
               </div>
               <p className="text-xs sm:text-sm font-medium leading-relaxed text-secondary-foreground group-hover:text-foreground transition-colors">
-                {service.title}
+                {t(service.title, service.ro)}
               </p>
             </motion.div>
           ))}

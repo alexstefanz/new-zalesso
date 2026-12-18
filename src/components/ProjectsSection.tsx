@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
+import { useLang } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { projectsData } from "@/pages/ProjectPage";
+import { useProjects } from "@/pages/ProjectPage";
 
 const ProjectsSection = () => {
   const { ref, isVisible } = useScrollReveal();
+  const { t, to } = useLang();
+  const projectsData = useProjects();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     loop: true,
@@ -43,7 +46,7 @@ const ProjectsSection = () => {
             transition={{ duration: 0.8 }}
             className="text-3xl sm:text-4xl md:text-5xl font-bold max-md:text-center max-md:w-full"
           >
-            Featured <span className="gradient-text">Projects</span>
+            {t("Featured ", "Proiecte ")}<span className="gradient-text">{t("Projects", "recente")}</span>
           </motion.h2>
 
           <motion.div
@@ -54,14 +57,14 @@ const ProjectsSection = () => {
           >
             <button
               onClick={scrollPrev}
-              aria-label="Previous project"
+              aria-label={t("Previous project", "Proiectul anterior")}
               className="w-11 h-11 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <button
               onClick={scrollNext}
-              aria-label="Next project"
+              aria-label={t("Next project", "Proiectul următor")}
               className="w-11 h-11 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all"
             >
               <ArrowRight className="w-5 h-5" />
@@ -81,7 +84,7 @@ const ProjectsSection = () => {
               transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="shrink-0 basis-[85vw] sm:basis-[45vw] lg:basis-[calc(100vw/3.25)]"
             >
-              <Link to={`/project/${project.slug}`} className="block group relative rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer">
+              <Link to={to(`/project/${project.slug}`)} className="block group relative rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer">
                 <div className="aspect-video overflow-hidden bg-card">
                   <img
                     src={project.image}
@@ -112,10 +115,10 @@ const ProjectsSection = () => {
           className="mt-8 sm:mt-12 text-center"
         >
           <Link
-            to="/portfolio"
+            to={to("/portfolio")}
             className="inline-block text-xs sm:text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors border-b border-muted-foreground/30 hover:border-foreground/50 pb-1"
           >
-            See Portfolio
+            {t("See Portfolio", "Vezi portofoliul")}
           </Link>
         </motion.div>
       </div>

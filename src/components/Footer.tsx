@@ -1,12 +1,14 @@
 import { Linkedin, Facebook } from "lucide-react";
+import { useLang } from "@/lib/i18n";
 
 const Footer = () => {
+  const { t, to } = useLang();
   return (
     <footer className="py-8 sm:py-12 md:py-16 border-t border-border/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
           <div>
-            <a href="#" className="inline-block">
+            <a href={to("/")} className="inline-block">
               <img src="/logo.png?v=3" alt="ZALESSO Creative Studio Logo" className="h-4 sm:h-5 w-auto" />
             </a>
           </div>
@@ -42,7 +44,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-8 sm:mt-12 text-center text-[10px] sm:text-xs text-muted-foreground tracking-wider">
-          Copyright © ZALESSO – 2026. All rights reserved.
+          {t("Copyright © ZALESSO – 2026. All rights reserved.", "Copyright © ZALESSO – 2026. Toate drepturile rezervate.")}
         </div>
       </div>
     </footer>

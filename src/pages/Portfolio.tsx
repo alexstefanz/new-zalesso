@@ -3,25 +3,29 @@ import Navbar from "@/components/Navbar";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { projectsData } from "@/pages/ProjectPage";
+import { useProjects } from "@/pages/ProjectPage";
+import { useLang } from "@/lib/i18n";
 import Footer from "@/components/Footer";
 
 const Portfolio = () => {
-  const canonical = "https://zalesso.ro/portfolio";
+  const { t, to } = useLang();
+  const projectsData = useProjects();
+  const canonical = `https://zalesso.ro${to("/portfolio")}`;
+  const title = t("Portfolio — Web & Graphic Design Projects | ZALESSO", "Portofoliu — proiecte de web și graphic design | ZALESSO");
 
   return (
     <div className="min-h-screen bg-background text-foreground noise">
       <Helmet>
-        <title>Portfolio — Web & Graphic Design Projects | ZALESSO</title>
+        <title>{title}</title>
         <meta
           name="description"
-          content="Explore selected web design, e-commerce and branding projects by Alexandru Ștefan Z. — websites built for clients across Romania, Denmark and the UK."
+          content={t("Explore selected web design, e-commerce and branding projects by Alexandru Ștefan Z. — websites built for clients across Romania, Denmark and the UK.", "Proiecte selectate de web design, e-commerce și branding realizate de Alexandru Ștefan Z. — site-uri pentru clienți din România, Danemarca și Marea Britanie.")}
         />
         <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="Portfolio — Web & Graphic Design Projects | ZALESSO" />
+        <meta property="og:title" content={title} />
         <meta
           property="og:description"
-          content="Selected web design, e-commerce and branding projects by Alexandru Ștefan Z."
+          content={t("Selected web design, e-commerce and branding projects by Alexandru Ștefan Z.", "Proiecte selectate de web design, e-commerce și branding realizate de Alexandru Ștefan Z.")}
         />
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="website" />
@@ -39,14 +43,16 @@ const Portfolio = () => {
               className="max-md:text-center"
             >
               <p className="inline-block text-[11px] tracking-[0.2em] uppercase text-muted-foreground border border-white/10 bg-white/5 rounded-full px-3 py-1 mb-6">
-                Portfolio
+                {t("Portfolio", "Portofoliu")}
               </p>
               <h1 className="text-4xl md:text-6xl font-bold mb-5">
-                Selected <span className="gradient-text">Projects</span>
+                {t("Selected ", "Proiecte ")}<span className="gradient-text">{t("Projects", "selectate")}</span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl max-md:mx-auto">
-                A collection of websites, e-commerce stores and brand identities crafted for
-                clients across Europe. Click any project to see the full case.
+                {t(
+                  "A collection of websites, e-commerce stores and brand identities crafted for clients across Europe. Click any project to see the full case.",
+                  "O selecție de site-uri, magazine online și identități de brand create pentru clienți din toată Europa. Apasă pe orice proiect ca să vezi studiul de caz complet."
+                )}
               </p>
             </motion.div>
           </div>
@@ -65,13 +71,13 @@ const Portfolio = () => {
                 >
                   <article className="group h-full flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden border border-white/5 hover:border-white/15 bg-card/40 transition-colors">
                     <Link
-                      to={`/project/${project.slug}`}
+                      to={to(`/project/${project.slug}`)}
                       className="block relative aspect-[4/3] overflow-hidden bg-card"
-                      aria-label={`${project.name} — view project`}
+                      aria-label={`${project.name} — ${t("view project", "vezi proiectul")}`}
                     >
                       <img
                         src={project.image}
-                        alt={`${project.name} project preview`}
+                        alt={`${project.name} — ${t("project preview", "previzualizare proiect")}`}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
@@ -82,7 +88,7 @@ const Portfolio = () => {
                         {project.location}
                       </p>
                       <h2 className="text-lg sm:text-xl font-semibold mb-2">
-                        <Link to={`/project/${project.slug}`} className="hover:text-primary transition-colors">
+                        <Link to={to(`/project/${project.slug}`)} className="hover:text-primary transition-colors">
                           {project.name}
                         </Link>
                       </h2>
@@ -91,10 +97,10 @@ const Portfolio = () => {
                       </p>
                       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
                         <Link
-                          to={`/project/${project.slug}`}
+                          to={to(`/project/${project.slug}`)}
                           className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary transition-colors"
                         >
-                          View project
+                          {t("View project", "Vezi proiectul")}
                           <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
                         </Link>
                         {project.url && (
