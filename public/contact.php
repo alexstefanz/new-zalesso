@@ -4,7 +4,7 @@
 
 header('Content-Type: application/json; charset=utf-8');
 
-const TO_EMAIL   = 'contact@zalesso.ro';
+const TO_EMAIL   = 'z.alexstefan@gmail.com';
 const FROM_EMAIL = 'contact@zalesso.ro';
 
 function respond(int $code, array $body): void {
