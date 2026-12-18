@@ -12,8 +12,8 @@ const Footer = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
-            <a href="tel:+40747558484" className="hover:text-foreground transition-colors">
-              +40 747 558 484
+            <a href="tel:+40743588802" className="hover:text-foreground transition-colors">
+              +40 743 588 802
             </a>
             <span className="hidden sm:inline">·</span>
             <a href="mailto:contact@zalesso.ro" className="hover:text-foreground transition-colors">
@@ -23,7 +23,7 @@ const Footer = () => {
 
           <div className="flex items-center gap-3 sm:gap-4">
             <a
-              href="https://www.linkedin.com/in/zalesso/"
+              href="https://www.linkedin.com/in/alexandru-stefan-zorila/"
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300"
