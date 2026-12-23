@@ -30,6 +30,14 @@ Options -Indexes
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+
+  # Keep project case studies (EN and RO) and their screenshots out of search engines
+  <If "%{THE_REQUEST} =~ m#^[A-Z]+\s+/(ro/)?project/#">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
+  <FilesMatch "_(d|m|x|y)[0-9]-[^.]+\.webp$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>

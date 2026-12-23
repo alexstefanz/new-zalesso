@@ -496,6 +496,7 @@ const ProjectPage = () => {
       <Helmet>
         <title>{t(`${project.name} — ZALESSO`, `${project.name} — Studiu de caz | ZALESSO`)}</title>
         <meta name="description" content={metaDescription} />
+        <meta name="robots" content="noindex, nofollow" />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={t(`${project.name} — ZALESSO`, `${project.name} — Studiu de caz | ZALESSO`)} />
         <meta property="og:description" content={metaDescription} />
