@@ -21,6 +21,7 @@ const Portfolio = () => {
           name="description"
           content={t("Explore selected web design, e-commerce and branding projects by Alexandru Ștefan Z. — websites built for clients across Romania, Denmark and the UK.", "Proiecte selectate de web design, e-commerce și branding realizate de Alexandru Ștefan Z. — site-uri pentru clienți din România, Danemarca și Marea Britanie.")}
         />
+        <meta name="robots" content="noindex, nofollow" />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={title} />
         <meta

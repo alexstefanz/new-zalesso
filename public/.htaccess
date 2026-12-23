@@ -31,8 +31,8 @@ Options -Indexes
     Header set Cache-Control "no-cache"
   </FilesMatch>
 
-  # Keep project case studies (EN and RO) and their screenshots out of search engines
-  <If "%{THE_REQUEST} =~ m#^[A-Z]+\s+/(ro/)?project/#">
+  # Keep the portfolio, project case studies (EN and RO) and their screenshots out of search engines
+  <If "%{THE_REQUEST} =~ m#^[A-Z]+\s+/(ro/)?(project/|portfolio)#">
     Header set X-Robots-Tag "noindex, nofollow"
   </If>
   <FilesMatch "_(d|m|x|y)[0-9]-[^.]+\.webp$">
